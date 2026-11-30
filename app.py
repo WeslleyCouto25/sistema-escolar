@@ -7874,6 +7874,92 @@ def _emitir_plano_base_recuperado(disc, docente, plano):
         "url_visualizar":f"/ver-documento/{codigo}","data_emissao":emissao,"data_validade":validade})
 
 
+@app.route("/mew/reemitir-plano-ensino", methods=["POST"])
+def mew_reemitir_plano_ensino():
+    """Reemite conteúdo cadastrado sem chamar o gerador de conteúdo."""
+    if not session.get("mew_admin"):
+        return jsonify({"success":False,"message":"Não autorizado."}),403
+    # Requisição exclusiva do painel, sem aceitar submissão HTML de outra origem.
+    if not request.is_json or request.headers.get("X-SIGEU-Reemissao") != "1":
+        return jsonify({"success":False,"message":"Requisição inválida."}),400
+    from zoneinfo import ZoneInfo
+    from planos_base_recuperados import obter_plano_recuperado
+    try:
+        did = int((request.get_json(silent=True) or {}).get("disciplina_id"))
+    except (TypeError, ValueError):
+        return jsonify({"success":False,"message":"Selecione uma disciplina."}),400
+    conn = get_db_connection()
+    try:
+        cur = conn.cursor()
+        cur.execute("SELECT id,nome,COALESCE(carga_horaria,80) AS carga_horaria FROM disciplinas WHERE id=%s FOR UPDATE", (did,))
+        disc = cur.fetchone()
+        if not disc:
+            return jsonify({"success":False,"message":"Disciplina não encontrada."}),404
+        base = obter_plano_recuperado(disc["nome"],disc["carga_horaria"])
+        if base:
+            # Libera o bloqueio antes de chamar o emissor transacional próprio.
+            conn.rollback()
+            return _emitir_plano_base_recuperado(disc,base["docente"],base)
+        cur.execute("""SELECT id,COALESCE(codigo,codigo_autenticacao) AS codigo,
+            conteudo_html,hash_documento,qr_code FROM documentos_autenticados
+            WHERE disciplina_id=%s AND COALESCE(tipo,tipo_documento)='plano_ensino'
+            ORDER BY id DESC LIMIT 1""",(did,))
+        anterior = cur.fetchone()
+        if not anterior:
+            raise ValueError("Esta disciplina não possui plano-base cadastrado.")
+        html = str(anterior["conteudo_html"] or "")
+        antigo = str(anterior["codigo"] or "")
+        hash_antigo = str(anterior["hash_documento"] or "")
+        qr_antigo = str(anterior["qr_code"] or "")
+        if not ("institucional-2026-v2" in html and re.fullmatch(r"FACP-[A-Z0-9]{8}",antigo)
+                and re.fullmatch(r"[a-fA-F0-9]{64}",hash_antigo) and qr_antigo.startswith("data:image/png;base64,")
+                and antigo in html and hash_antigo in html and qr_antigo in html):
+            raise ValueError("Plano anterior não está no formato compatível com reemissão sem alterações.")
+        agora = datetime.now(ZoneInfo("America/Sao_Paulo"))
+        data = agora.strftime("%d/%m/%Y")
+        emissao = agora.strftime("%d/%m/%Y %H:%M")
+        validade = (agora + timedelta(days=365*5)).strftime("%d/%m/%Y")
+        for _ in range(10):
+            codigo = gerar_codigo_simples()
+            cur.execute("SELECT 1 FROM documentos_autenticados WHERE codigo=%s OR codigo_autenticacao=%s",(codigo,codigo))
+            if not cur.fetchone():
+                break
+        else:
+            raise ValueError("Não foi possível gerar um código único.")
+        qr = gerar_qrcode_base64(f"https://sigeueducacional.com.br/validar-documento/{codigo}")
+        if not qr:
+            raise ValueError("Não foi possível gerar o QR Code.")
+        hash_doc = gerar_hash_documento(html + "|" + codigo,"ADMIN",agora.isoformat())
+        novo = html.replace(qr_antigo,qr).replace(hash_antigo,hash_doc).replace(antigo,codigo)
+        novo,n1 = re.subn(r"Plano emitido em \d{2}/\d{2}/\d{4}",lambda _: "Plano emitido em "+data,novo)
+        novo,n2 = re.subn(r"Emissão: \d{2}/\d{2}/\d{4} \d{2}:\d{2}",lambda _: "Emissão: "+emissao,novo)
+        bloco = ('<div class="signature"><strong>Reemissão administrativa SIGEU</strong>'
+                 '<span class="electronic">Via emitida pelo painel administrativo a partir do plano cadastrado. Não constitui nova assinatura pessoal.</span></div>')
+        novo,n3 = re.subn(r'<div class="signature">.*?</div>',lambda _: bloco,novo,flags=re.S)
+        if (n1,n2,n3) != (1,1,1):
+            raise ValueError("Modelo incompatível: não foi possível atualizar apenas os campos de emissão.")
+        meta = json.loads(criar_metadados_documento(None,"plano_ensino",codigo,hash_doc))
+        meta.update(origem="reemissao_administrativa",codigo_original=antigo,documento_original_id=anterior["id"],
+            data_emissao=emissao,data_validade=validade,assinatura_pessoal_nova=False)
+        cur.execute("""INSERT INTO documentos_autenticados
+            (codigo,codigo_autenticacao,aluno_id,aluno_nome,aluno_ra,tipo,tipo_documento,conteudo_html,data_geracao,
+            qr_code,hash_documento,data_emissao,data_validade,metadados,disciplina_id)
+            VALUES(%s,%s,NULL,'ADMIN - MEW','ADMIN','plano_ensino','plano_ensino',%s,%s,%s,%s,%s,%s,%s,%s)
+            RETURNING id""",(codigo,codigo,novo,emissao,qr,hash_doc,emissao,validade,json.dumps(meta,ensure_ascii=False),did))
+        doc_id=cur.fetchone()["id"]
+        conn.commit()
+        return jsonify({"success":True,"id":doc_id,"codigo":codigo,"data_emissao":emissao,"url_visualizar":f"/ver-documento/{codigo}"})
+    except ValueError as exc:
+        conn.rollback()
+        return jsonify({"success":False,"message":str(exc)}),422
+    except Exception:
+        conn.rollback()
+        app.logger.exception("Falha na reemissão documental")
+        return jsonify({"success":False,"message":"Falha na reemissão. Consulte os logs."}),500
+    finally:
+        conn.close()
+
+
 @app.route("/mew/processar-plano-ensino", methods=["POST"])
 def mew_processar_plano_ensino():
     """Gera o plano a partir apenas da disciplina cadastrada + sugestão de ementa."""
