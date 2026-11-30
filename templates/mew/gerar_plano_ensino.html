@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MEW - Gerar Plano de Ensino com IA</title>
+    <title>MEW - Emitir / Reemitir Plano de Ensino</title>
     <link rel="stylesheet" href="/static/css/mew.css">
 <style>
         :root {
@@ -446,7 +446,7 @@ body.portal07.admin-page .menu-card p{color:#586169!important}
     <div class="mew-container">
         <div class="header-mew no-print">
             <h1>
-                <i>📚</i> MEW - Gerar Plano de Ensino com IA
+                <i>📚</i> MEW - Emitir / Reemitir Plano de Ensino
             </h1>
             <div class="user-info">
                 <span><i>👤</i> Administrador</span>
@@ -461,7 +461,7 @@ body.portal07.admin-page .menu-card p{color:#586169!important}
                 <i>📝</i> Configuração do Plano de Ensino
             </div>
             <div class="info-box">
-                <i>📚</i> <strong>Emissão sem API paga:</strong> selecione uma das três disciplinas de 60h revisadas. Os conteúdos e referências estão no repositório, e o SiGEU registra o documento, o código e o QR Code. Para outras disciplinas é necessário incluir primeiro um plano-base.
+                <i>📚</i> <strong>Emissão sem API paga:</strong> selecione uma disciplina com plano-base revisado. Contabilidade Aplicada ao Setor Público (120h) e Custos Públicos (80h) permitem reemissão administrativa com data atual, novo QR Code e conteúdo preservado.
             </div>
 
             <div class="info-box" style="background: #f0fff4; border-left-color: #28a745;">
@@ -479,7 +479,7 @@ body.portal07.admin-page .menu-card p{color:#586169!important}
                     </select>
                 </div>
                 <div class="info-box" style="background:#f1f3f4; border-left-color:#59636a;">
-                    <i>📐</i> <strong>Estrutura automática:</strong> o sistema exige <b>8 unidades didáticas</b>. Nos planos elaborados por IA são previstos <b>8 a 10 tópicos por unidade</b>; os três planos-base de 60h mantêm os conteúdos e referências do PDF fornecido. A página 3 começa diretamente em Metodologia.
+                    <i>📐</i> <strong>Estrutura automática:</strong> os planos-base mantêm suas unidades, conteúdos e referências originais. A página 3 começa diretamente em Metodologia.
                 </div>
 
                 <div class="form-group">
@@ -487,7 +487,7 @@ body.portal07.admin-page .menu-card p{color:#586169!important}
                     <textarea class="form-control" id="ementa" name="ementa" rows="3"
                               placeholder="Digite apenas uma orientação de ementa. Ex.: fundamentos de resistência dos materiais, tensões e deformações, flexão, torção e aplicações em engenharia."></textarea>
                     <div class="info-box" style="margin-top: 10px; background: #f1f3f4; border-left-color: #59636a;">
-                        <i>ℹ️</i> Para as três disciplinas de 60h, o conteúdo já está preparado no código. Nenhum texto aqui será enviado à API da OpenAI.
+                        <i>ℹ️</i> Para os planos-base revisados, o conteúdo já está preparado. Nenhum texto aqui será enviado à API da OpenAI.
                     </div>
                 </div>
 
@@ -515,7 +515,7 @@ body.portal07.admin-page .menu-card p{color:#586169!important}
                         <i>📋</i> Ver Todos os Planos
                     </a>
                     <button type="button" id="novoPlanoBtn" class="btn btn-secondary">
-                        <i>➕</i> Gerar Novo Plano
+                        <i>➕</i> Emitir / Reemitir Plano
                     </button>
                 </div>
                 <div style="margin-top: 15px; padding: 10px; background: #e8f5e8; border-radius: 5px;">
@@ -567,7 +567,7 @@ body.portal07.admin-page .menu-card p{color:#586169!important}
                         <p><strong>⏱️ Carga horária:</strong> ${result.carga_horaria}</p>
                         <p><strong>👨‍🏫 Docente:</strong> ${result.docente}</p>
                         <p><strong>🔢 Unidades:</strong> ${result.numero_unidades || 8}</p>
-                        <p><strong>📚 Bibliografias:</strong> ${result.bibliografia_gerada_por_ia ? 'geradas pela IA' : 'preservadas do plano-base de 60h'}</p>
+                        <p><strong>📚 Bibliografias:</strong> ${result.bibliografia_gerada_por_ia ? 'geradas pela IA' : 'preservadas do plano-base'}</p>
                         <p><strong>🔑 Código:</strong> ${result.codigo}</p>
                         <p><strong>📅 Emissão:</strong> ${result.data_emissao}</p>
                         <p><strong>🔐 Hash:</strong> ${result.hash.substring(0, 30)}...</p>
