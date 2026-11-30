@@ -473,6 +473,23 @@ body.portal07.admin-page .menu-card p{color:#586169!important}
             </div>
         </div>
         
+        <section class="card" id="reemissao-planos">
+            <div class="card-title">Reemitir plano de ensino</div>
+            <form id="formReemitirPlano" style="display:flex;gap:12px;align-items:end;flex-wrap:wrap">
+                <div style="flex:1;min-width:220px">
+                    <label for="disciplinaReemissao" style="display:block;margin-bottom:5px">Disciplina</label>
+                    <select id="disciplinaReemissao" required style="width:100%;padding:10px">
+                        <option value="">Selecione a disciplina...</option>
+                        {% for d in disciplinas %}
+                        <option value="{{ d.id }}">{{ d.nome }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary" id="btnReemitirPlano">Reemitir plano</button>
+            </form>
+            <div id="statusReemissao" role="status" aria-live="polite" style="margin-top:10px" hidden></div>
+        </section>
+
         <div class="card">
             <div class="card-title">
                 <i>📋</i> Planos de Ensino Gerados
@@ -589,6 +606,35 @@ body.portal07.admin-page .menu-card p{color:#586169!important}
     </div>
 
     <script>
+        document.getElementById('formReemitirPlano').addEventListener('submit', async function(event) {
+            event.preventDefault();
+            const btn = document.getElementById('btnReemitirPlano');
+            if (btn.disabled) return;
+            const status = document.getElementById('statusReemissao');
+            const id = document.getElementById('disciplinaReemissao').value;
+            if (!id) return;
+            btn.disabled = true;
+            btn.textContent = 'Emitindo...';
+            status.hidden = true;
+            try {
+                const response = await fetch('/mew/reemitir-plano-ensino', {
+                    method: 'POST',
+                    credentials: 'same-origin',
+                    headers: {'Content-Type':'application/json','X-SIGEU-Reemissao':'1'},
+                    body: JSON.stringify({disciplina_id: id})
+                });
+                const result = await response.json();
+                if (!response.ok || !result.success) throw new Error(result.message || 'Não foi possível reemitir.');
+                if (!/^FACP-[A-Z0-9]{8}$/.test(result.codigo || '')) throw new Error('Código retornado inválido.');
+                window.location.assign('/ver-documento/' + encodeURIComponent(result.codigo));
+            } catch (error) {
+                status.textContent = error.message;
+                status.hidden = false;
+            } finally {
+                btn.disabled = false;
+                btn.textContent = 'Reemitir plano';
+            }
+        });
         let planoEnvioId = null;
 
         function abrirEnvioPlano(id, disciplina, codigo) {
