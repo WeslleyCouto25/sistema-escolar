@@ -7806,6 +7806,74 @@ def mew_gerar_plano_ensino():
     return render_template("mew/gerar_plano_ensino.html", hoje=hoje, disciplinas=disciplinas, selected_disciplina_id=selected_disciplina_id)
 
 
+def _emitir_plano_base_recuperado(disc, docente, plano):
+    """Reemissão administrativa autenticada, sem IA e sem alterar a via anterior."""
+    from zoneinfo import ZoneInfo
+    from documentos_institucionais import build_plan
+    from html import escape as html_escape
+    agora = datetime.now(ZoneInfo("America/Sao_Paulo"))
+    data = agora.strftime("%d/%m/%Y")
+    emissao = agora.strftime("%d/%m/%Y %H:%M")
+    validade = (agora + timedelta(days=365*5)).strftime("%d/%m/%Y")
+    disciplina_id = disc["id"]
+    conn = get_db_connection()
+    try:
+        cur = conn.cursor()
+        cur.execute("SELECT id FROM disciplinas WHERE id=%s FOR UPDATE", (disciplina_id,))
+        if not cur.fetchone():
+            raise ValueError("Disciplina não encontrada.")
+        codigo = gerar_codigo_simples()
+        for _ in range(10):
+            cur.execute("SELECT 1 FROM documentos_autenticados WHERE codigo=%s OR codigo_autenticacao=%s", (codigo,codigo))
+            if not cur.fetchone():
+                break
+            codigo = gerar_codigo_simples()
+        else:
+            raise ValueError("Não foi possível gerar um código único.")
+        base_url = "https://sigeueducacional.com.br"
+        qr = gerar_qrcode_base64(f"{base_url}/validar-documento/{codigo}")
+        if not qr:
+            raise ValueError("Não foi possível gerar QR Code.")
+        campos = {k: plano[k] for k in ("pre_requisitos","ementa","objetivo_geral","objetivos_especificos","habilidades","unidades","metodologia_html","avaliacao_html","bibliografia_basica","bibliografia_complementar")}
+        # Identificador vincula o conteúdo-base, a data e o código desta via.
+        hash_doc = gerar_hash_documento(json.dumps(campos, ensure_ascii=False, sort_keys=True) + "|" + codigo, "ADMIN", agora.isoformat())
+        html = build_plan(disciplina=plano["nome"],codigo=codigo,hash_documento=hash_doc,
+            carga_horaria=f'{plano["horas"]} horas',modalidade="EaD",docente=plano["docente"],
+            data_formatada=data,qr_code=qr,numero_unidades=len(plano["unidades"]),**campos)
+        # A emissão é administrativa. Não simula uma nova assinatura pessoal.
+        bloco = ('<div class="signature"><strong>Reemissão administrativa SIGEU</strong>'
+                 '<span class="role">Responsável indicada no plano-fonte: ' + html_escape(plano["responsavel"]) + '</span>'
+                 '<span class="electronic">Via emitida pelo painel administrativo. A autenticação eletrônica desta via não constitui nova assinatura pessoal.</span></div>')
+        html, n = re.subn(r'<div class="signature">.*?</div>', lambda _: bloco, html, flags=re.S)
+        if n != 1:
+            raise ValueError("Modelo de assinatura incompatível; emissão interrompida.")
+        html, n = re.subn(r'Emissão: \d{2}/\d{2}/\d{4} \d{2}:\d{2}', lambda _: "Emissão: " + emissao, html)
+        if n != 1 or codigo not in html or hash_doc not in html or qr not in html:
+            raise ValueError("Não foi possível conferir os elementos de autenticação.")
+        meta = json.loads(criar_metadados_documento(None,"plano_ensino",codigo,hash_doc))
+        meta.update(origem="reemissao_administrativa_plano_base_recuperado", data_emissao=emissao,
+            data_validade=validade, codigo_original=plano["original"], sha_original=plano["sha_anexo"],
+            assinatura_pessoal_nova=False, responsavel_fonte=plano["responsavel"])
+        cur.execute("""INSERT INTO documentos_autenticados
+            (codigo,codigo_autenticacao,aluno_id,aluno_nome,aluno_ra,tipo,tipo_documento,conteudo_html,data_geracao,
+             qr_code,hash_documento,data_emissao,data_validade,metadados,disciplina_id)
+            VALUES (%s,%s,NULL,'ADMIN - MEW','ADMIN','plano_ensino','plano_ensino',%s,%s,%s,%s,%s,%s,%s,%s)
+            RETURNING id""", (codigo,codigo,html,emissao,qr,hash_doc,emissao,validade,json.dumps(meta,ensure_ascii=False),disciplina_id))
+        doc_id = cur.fetchone()["id"]
+        conn.commit()
+    except Exception:
+        conn.rollback()
+        raise
+    finally:
+        conn.close()
+    return jsonify({"success":True,"id":doc_id,"codigo":codigo,"hash":hash_doc,
+        "disciplina":plano["nome"],"disciplina_id":disciplina_id,"docente":docente,
+        "carga_horaria":f'{plano["horas"]} horas',"modalidade":"EaD",
+        "numero_unidades":len(plano["unidades"]),"bibliografia_gerada_por_ia":False,
+        "origem_conteudo":"planos_base_recuperados.py","sem_chamada_ia":True,
+        "url_visualizar":f"/ver-documento/{codigo}","data_emissao":emissao,"data_validade":validade})
+
+
 @app.route("/mew/processar-plano-ensino", methods=["POST"])
 def mew_processar_plano_ensino():
     """Gera o plano a partir apenas da disciplina cadastrada + sugestão de ementa."""
@@ -7836,6 +7904,18 @@ def mew_processar_plano_ensino():
     docente = _docente_documental_disciplina(cursor, disciplina_id, disc["nome"])
     conn.commit()
     conn.close()
+
+    # Planos recuperados têm uma base permanente independente da carga de 60h.
+    from planos_base_recuperados import obter_plano_recuperado
+    try:
+        plano_recuperado = obter_plano_recuperado(disc["nome"], disc["carga_horaria"], docente)
+        if plano_recuperado:
+            return _emitir_plano_base_recuperado(disc, docente, plano_recuperado)
+    except ValueError as exc:
+        return jsonify({"success":False,"message":str(exc),"sem_chamada_ia":True}),422
+    except Exception:
+        app.logger.exception("Falha na emissão administrativa de plano recuperado")
+        return jsonify({"success":False,"message":"Falha na emissão do plano recuperado; consulte os logs.","sem_chamada_ia":True}),500
 
     from planos_referencia_60h import obter_conteudo_plano_referencia
     plano_referencia = obter_conteudo_plano_referencia(disc["nome"])
