@@ -7810,7 +7810,6 @@ def _emitir_plano_base_recuperado(disc, docente, plano):
     """Reemissão administrativa autenticada, sem IA e sem alterar a via anterior."""
     from zoneinfo import ZoneInfo
     from documentos_institucionais import build_plan
-    from html import escape as html_escape
     agora = datetime.now(ZoneInfo("America/Sao_Paulo"))
     data = agora.strftime("%d/%m/%Y")
     emissao = agora.strftime("%d/%m/%Y %H:%M")
@@ -7840,13 +7839,7 @@ def _emitir_plano_base_recuperado(disc, docente, plano):
         html = build_plan(disciplina=plano["nome"],codigo=codigo,hash_documento=hash_doc,
             carga_horaria=f'{plano["horas"]} horas',modalidade="EaD",docente=plano["docente"],
             data_formatada=data,qr_code=qr,numero_unidades=len(plano["unidades"]),**campos)
-        # A emissão é administrativa. Não simula uma nova assinatura pessoal.
-        bloco = ('<div class="signature"><strong>Reemissão administrativa SIGEU</strong>'
-                 '<span class="role">Responsável indicada no plano-fonte: ' + html_escape(plano["responsavel"]) + '</span>'
-                 '<span class="electronic">Via emitida pelo painel administrativo. A autenticação eletrônica desta via não constitui nova assinatura pessoal.</span></div>')
-        html, n = re.subn(r'<div class="signature">.*?</div>', lambda _: bloco, html, flags=re.S)
-        if n != 1:
-            raise ValueError("Modelo de assinatura incompatível; emissão interrompida.")
+        # build_plan já usa o bloco institucional padrão do emissor oficial.
         html, n = re.subn(r'Emissão: \d{2}/\d{2}/\d{4} \d{2}:\d{2}', lambda _: "Emissão: " + emissao, html)
         if n != 1 or codigo not in html or hash_doc not in html or qr not in html:
             raise ValueError("Não foi possível conferir os elementos de autenticação.")
@@ -7933,9 +7926,10 @@ def mew_reemitir_plano_ensino():
         novo = html.replace(qr_antigo,qr).replace(hash_antigo,hash_doc).replace(antigo,codigo)
         novo,n1 = re.subn(r"Plano emitido em \d{2}/\d{2}/\d{4}",lambda _: "Plano emitido em "+data,novo)
         novo,n2 = re.subn(r"Emissão: \d{2}/\d{2}/\d{4} \d{2}:\d{2}",lambda _: "Emissão: "+emissao,novo)
-        bloco = ('<div class="signature"><strong>Reemissão administrativa SIGEU</strong>'
-                 '<span class="electronic">Via emitida pelo painel administrativo a partir do plano cadastrado. Não constitui nova assinatura pessoal.</span></div>')
-        novo,n3 = re.subn(r'<div class="signature">.*?</div>',lambda _: bloco,novo,flags=re.S)
+        # Usa o mesmo bloco institucional do emissor oficial, com responsável
+        # definido pela configuração institucional vigente para o novo código.
+        from documentos_institucionais import _signature
+        novo,n3 = re.subn(r'<div class="signature">.*?</div>',lambda _: _signature(codigo).strip(),novo,flags=re.S)
         if (n1,n2,n3) != (1,1,1):
             raise ValueError("Modelo incompatível: não foi possível atualizar apenas os campos de emissão.")
         meta = json.loads(criar_metadados_documento(None,"plano_ensino",codigo,hash_doc))
