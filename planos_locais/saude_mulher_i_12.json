@@ -1,0 +1,159 @@
+{
+  "disciplina": "Saúde da Mulher I: Prevalência, Prevenção e Promoção",
+  "campos_plano": {
+    "enquadramento_curricular": "Ciências da Saúde — Atenção Integral à Saúde da Mulher e Ginecologia Preventiva",
+    "ementa_expandida": "Epidemiologia e prevalência dos agravos ginecológicos; incidência, determinantes sociais, promoção da saúde, prevenção e organização do cuidado no SUS. Anatomia, embriologia, semiologia e propedêutica ginecológica. Endocrinologia reprodutiva, fisiologia do ciclo menstrual, amenorreias, puberdade fisiológica e patológica e malformações genitais. Sexualidade, resposta sexual, planejamento reprodutivo e contracepção, inclusive na adolescência. Vulvovaginites, cervicites, IST, HPV e prevenção combinada. Sangramento uterino anormal, dismenorreia, síndrome pré-menstrual, leiomiomas, adenomiose, endometriose e patologias anexiais. Uroginecologia, prolapsos, incontinência, climatério e menopausa. Oncologia mamária e ginecológica, predisposição genética, rastreamento e diagnóstico precoce. Atenção às mulheres com necessidades específicas, vulnerabilidades e violência doméstica e sexual; ética, consentimento e proteção intersetorial.",
+    "objetivo_geral": "Integrar conhecimentos epidemiológicos, anatomofisiológicos, semiológicos e clínicos à promoção da saúde, prevenção de agravos, identificação de riscos e organização do cuidado ginecológico integral, longitudinal, humanizado e fundamentado em evidências.",
+    "objetivos_especificos": "1. Interpretar indicadores epidemiológicos e estratégias de prevenção. 2. Correlacionar anatomia, puberdade, regulação hormonal e ciclo menstrual. 3. Sistematizar a anamnese, o exame e a propedêutica ginecológica. 4. Comparar métodos contraceptivos e intervenções preventivas. 5. Diferenciar ginecopatias, IST e condições uroginecológicas prevalentes. 6. Reconhecer riscos oncológicos e genéticos e critérios de referência. 7. Planejar cuidado inclusivo e acolhimento à violência.",
+    "habilidades": "I. Interpretar indicadores e evidências clínicas. II. Organizar hipóteses diagnósticas e reconhecer sinais de alarme. III. Selecionar métodos de investigação conforme indicação. IV. Comparar estratégias de prevenção e contracepção. V. Comunicar riscos e apoiar decisões compartilhadas. VI. Reconhecer situações de vulnerabilidade e acionar fluxos de proteção. VII. Integrar ações de saúde em equipes interprofissionais.",
+    "numero_unidades": 12,
+    "conteudo_programatico_estruturado": [
+      {
+        "titulo": "UNIDADE 1 — Epidemiologia e atenção integral",
+        "topicos": [
+          "Prevalência, incidência, mortalidade e carga de doença em saúde da mulher.",
+          "Estratificação de risco, medidas de associação e indicadores de morbimortalidade.",
+          "PNAISM, SUS, atenção primária, redes de atenção e coordenação do cuidado.",
+          "Determinantes sociais, gênero, raça, território e iniquidades assistenciais.",
+          "Prevenção primária, secundária, terciária e quaternária; vacinação.",
+          "Rastreamento organizado, vieses diagnósticos e avaliação de benefício e dano.",
+          "Educação em saúde, autonomia, vigilância epidemiológica e promoção do autocuidado."
+        ]
+      },
+      {
+        "titulo": "UNIDADE 2 — Anatomia, embriologia e semiologia",
+        "topicos": [
+          "Anatomia topográfica da pelve, vulva, vagina, útero, tubas e ovários.",
+          "Embriogênese genital, ductos müllerianos e diferenciação gonadal.",
+          "Anamnese menstrual, sexual, reprodutiva, familiar e farmacológica.",
+          "Inspeção genital, exame especular e toque bimanual: princípios e consentimento.",
+          "Semiologia mamária, palpação, alterações cutâneas e descarga papilar.",
+          "Caracterização de dor, corrimento, prurido, sangramento e sintomas urinários.",
+          "Registro clínico, biossegurança, privacidade e exame em ambiente supervisionado."
+        ]
+      },
+      {
+        "titulo": "UNIDADE 3 — Propedêutica ginecológica",
+        "topicos": [
+          "Exames hormonais, hematológicos e bioquímicos na investigação ginecológica.",
+          "Microscopia, pH vaginal, testes microbiológicos e amplificação de ácidos nucleicos.",
+          "Citopatologia cervical, testes de DNA-HPV e interpretação de resultados.",
+          "Ultrassonografia pélvica e transvaginal, Doppler e ressonância magnética.",
+          "Colposcopia, histeroscopia, biópsia e fundamentos da anatomopatologia.",
+          "Sensibilidade, especificidade, valores preditivos e probabilidade pré-teste.",
+          "Seleção racional de exames, sinais de alarme e encaminhamento especializado."
+        ]
+      },
+      {
+        "titulo": "UNIDADE 4 — Fisiologia menstrual e endocrinologia",
+        "topicos": [
+          "Eixo hipotálamo-hipófise-ovário: GnRH, FSH, LH e retroalimentação endócrina.",
+          "Esteroidogênese ovariana, estradiol, progesterona, androgênios e inibinas.",
+          "Foliculogênese, seleção folicular, ovulação e formação do corpo lúteo.",
+          "Fases folicular e lútea; proliferação, secreção e descamação endometrial.",
+          "Ciclo menstrual fisiológico, variabilidade, parâmetros de normalidade e registro.",
+          "Amenorreias primária e secundária, hiperprolactinemia e disfunções tireoidianas.",
+          "Síndrome dos ovários policísticos, hiperandrogenismo e disfunção ovulatória."
+        ]
+      },
+      {
+        "titulo": "UNIDADE 5 — Puberdade, adolescência e malformações",
+        "topicos": [
+          "Adrenarca, gonadarca, telarca, pubarca e menarca; estágios de Tanner.",
+          "Puberdade precoce central e periférica; atraso puberal e investigação etiológica.",
+          "Malformações müllerianas, agenesia vaginal, septos e obstruções do trato genital.",
+          "Variações do desenvolvimento sexual e avaliação multidisciplinar individualizada.",
+          "Irregularidade menstrual na adolescência, dismenorreia e anemia ferropriva.",
+          "Contracepção adolescente, dupla proteção, confidencialidade e consentimento.",
+          "Educação sexual, saúde mental, prevenção de gravidez não planejada e violência."
+        ]
+      },
+      {
+        "titulo": "UNIDADE 6 — Sexualidade e contracepção",
+        "topicos": [
+          "Fisiologia da resposta sexual: desejo, excitação, orgasmo e resolução.",
+          "Disfunções sexuais, dispareunia, dor genitopélvica e abordagem biopsicossocial.",
+          "Planejamento reprodutivo, aconselhamento pré-concepcional e infertilidade básica.",
+          "Contraceptivos combinados, progestagênios, métodos de barreira e comportamentais.",
+          "DIU de cobre, sistema intrauterino hormonal, implante e contracepção de emergência.",
+          "Elegibilidade clínica da OMS, contraindicações, interações e efeitos adversos.",
+          "Esterilização, decisão compartilhada, autonomia e prevenção de coerção reprodutiva."
+        ]
+      },
+      {
+        "titulo": "UNIDADE 7 — Vulvovaginites, IST e prevenção combinada",
+        "topicos": [
+          "Microbiota vaginal, lactobacilos, disbiose, candidíase e vaginose bacteriana.",
+          "Tricomoníase, vulvovaginites irritativas, dermatites e dermatoses vulvares.",
+          "Cervicites por clamídia e gonococo; doença inflamatória pélvica e sequelas.",
+          "Sífilis, herpes genital, HIV e hepatites virais: transmissão, testagem e prevenção.",
+          "HPV genital, condilomas, vacinação e prevenção de lesões intraepiteliais.",
+          "PrEP, PEP, preservativos, imunização e estratégias de prevenção combinada.",
+          "Manejo de parcerias, reinfecção, transmissão vertical, vigilância e referência."
+        ]
+      },
+      {
+        "titulo": "UNIDADE 8 — Distúrbios menstruais e ginecopatias benignas",
+        "topicos": [
+          "Sangramento uterino anormal e classificação etiológica FIGO PALM-COEIN.",
+          "Dismenorreia primária e secundária; mecanismos inflamatórios e prostaglandinas.",
+          "Síndrome pré-menstrual e transtorno disfórico pré-menstrual; registro de sintomas.",
+          "Leiomiomas: localização, manifestações hemorrágicas e repercussões reprodutivas.",
+          "Adenomiose, pólipos endometriais e hiperplasia; fundamentos do diagnóstico.",
+          "Anovulação, coagulopatias, efeitos farmacológicos e anemia por perda sanguínea.",
+          "Investigação de sangramento pós-coital e pós-menopausal; sinais de urgência."
+        ]
+      },
+      {
+        "titulo": "UNIDADE 9 — Endometriose, dor pélvica e patologias anexiais",
+        "topicos": [
+          "Endometriose superficial, ovariana e profunda; mecanismos e fatores associados.",
+          "Dor pélvica crônica, sensibilização central e impacto funcional e psicossocial.",
+          "Endometriomas, dispareunia profunda, infertilidade e manifestações extragenitais.",
+          "Ultrassonografia especializada, ressonância e indicações de avaliação cirúrgica.",
+          "Cistos funcionais, massas anexiais benignas e estratificação de risco.",
+          "Dor aguda, torção anexial, ruptura cística e gestação ectópica no diferencial.",
+          "Cuidado interdisciplinar, estratégias clínicas e critérios de encaminhamento."
+        ]
+      },
+      {
+        "titulo": "UNIDADE 10 — Uroginecologia, climatério e envelhecimento",
+        "topicos": [
+          "Suporte pélvico, prolapso de órgãos pélvicos e classificação POP-Q.",
+          "Incontinência de esforço, urgência e mista; avaliação clínica e diário miccional.",
+          "Bexiga hiperativa, disfunção miccional, reabilitação pélvica e pessários.",
+          "Climatério, transição menopausal, menopausa e insuficiência ovariana prematura.",
+          "Sintomas vasomotores, síndrome geniturinária e fundamentos da terapia hormonal.",
+          "Risco cardiometabólico, osteoporose, sarcopenia, sono e saúde mental.",
+          "Promoção de atividade física, nutrição, prevenção de quedas e cuidado longitudinal."
+        ]
+      },
+      {
+        "titulo": "UNIDADE 11 — Oncologia ginecológica, mamária e genética",
+        "topicos": [
+          "Carcinogênese cervical, HPV oncogênico, lesões precursoras e rastreamento molecular.",
+          "Neoplasias mamárias: fatores de risco, sinais suspeitos, diagnóstico e rastreamento.",
+          "Câncer de corpo uterino, hiperplasia atípica e avaliação de sangramento anormal.",
+          "Neoplasias de ovário, tuba uterina e peritônio; sintomas e critérios de referência.",
+          "Câncer de vulva e vagina; dermatoses precursoras e indicação de biópsia.",
+          "Variantes germinativas BRCA1/2, síndrome de Lynch e aconselhamento genético.",
+          "Risco familiar, prevenção individualizada e distinção entre rastreamento e diagnóstico."
+        ]
+      },
+      {
+        "titulo": "UNIDADE 12 — Vulnerabilidades, violência e cuidado humanizado",
+        "topicos": [
+          "Atenção a mulheres com deficiência, acessibilidade e comunicação inclusiva.",
+          "Cuidado de populações negras, indígenas, LGBTQIA+, migrantes e privadas de liberdade.",
+          "Violência doméstica, psicológica, física, sexual, patrimonial e obstétrica.",
+          "Escuta qualificada, avaliação de segurança, acolhimento e cuidado informado pelo trauma.",
+          "Atenção após violência sexual: profilaxias, contracepção de emergência e referência.",
+          "Notificação, documentação clínica, sigilo e articulação com a rede de proteção.",
+          "Ética, direitos sexuais e reprodutivos, autonomia e plano de cuidado interprofissional."
+        ]
+      }
+    ],
+    "bibliografia_basica": "FEBRASGO. Tratado de ginecologia. 2. ed. Guanabara Koogan, 2025.\nBRASIL. Ministério da Saúde; INSTITUTO SÍRIO-LIBANÊS DE ENSINO E PESQUISA. Protocolos da atenção básica: saúde das mulheres. Brasília: Ministério da Saúde, 2016.\nWORLD HEALTH ORGANIZATION. Medical eligibility criteria for contraceptive use. 6th ed. Geneva: WHO, 2025.\nBRASIL. Ministério da Saúde. Protocolo clínico e diretrizes terapêuticas para atenção integral às pessoas com infecções sexualmente transmissíveis (IST). Brasília, atualização de 2024.",
+    "bibliografia_complementar": "BRASIL. Ministério da Saúde. Política nacional de atenção integral à saúde da mulher: princípios e diretrizes. Brasília: Ministério da Saúde, 2004.\nBRASIL. Ministério da Saúde. Diretrizes brasileiras para o rastreamento do câncer do colo do útero: parte I. Brasília, 2025.\nINSTITUTO NACIONAL DE CÂNCER. Diretrizes para a detecção precoce do câncer de mama no Brasil. Rio de Janeiro: INCA, 2015.\nEUROPEAN SOCIETY OF HUMAN REPRODUCTION AND EMBRYOLOGY. ESHRE guideline: endometriosis. ESHRE, 2022.\nWORLD HEALTH ORGANIZATION. Health care for women subjected to intimate partner violence or sexual violence: a clinical handbook. Geneva: WHO, 2014."
+  }
+}
