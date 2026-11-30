@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="pt-BR">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SiGEU • Novo plano de ensino</title>
+<link rel="stylesheet" href="/static/css/mew.css">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f5f5;color:#26332f;font:15px Arial,sans-serif}
+main{max-width:1100px;margin:28px auto;padding:24px;background:white;border:1px solid #ddd;border-radius:10px}
+h1{font-size:25px;margin:0 0 12px}h2{font-size:18px;margin:22px 0 12px}p{line-height:1.5}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.wide{grid-column:1/-1}
+label{display:block;font-weight:bold;margin-bottom:5px}input,select,textarea{width:100%;padding:10px;border:1px solid #aaa;border-radius:6px;font:inherit;color:#222}
+textarea{min-height:100px;resize:vertical}.json{min-height:350px;font:13px monospace}
+button,.link{background:#0a3b2a;color:white;border:0;padding:11px 16px;border-radius:6px;cursor:pointer;text-decoration:none;font-weight:bold;display:inline-block}
+.secondary{background:#343a40}.notice{padding:12px;background:#f1f5f3;border:1px solid #afc6b9;border-radius:6px}.error{background:#fff0ee;border-color:#d9a09b}
+.check{display:flex;gap:8px;align-items:flex-start;font-weight:normal;margin:16px 0}.check input{width:auto;margin-top:3px}
+nav{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:20px}.hint{color:#555;font-size:13px}
+@media(max-width:650px){main{margin:8px;padding:15px}.grid{grid-template-columns:1fr}}
+</style></head>
+<body><main>
+<nav><a href="/mew/planos-ensino">Meus Planos</a><a href="/mew/gerar-plano-ensino">Emissão/reemissão anterior</a></nav>
+<h1>Novo plano de ensino — JSON ou IA</h1>
+<p>Importe conteúdo elaborado externamente ou solicite um rascunho à IA. A publicação usa o modelo institucional, metodologia e avaliação fixas. O modo JSON não faz chamadas à IA.</p>
+{% if erro %}<p class="notice error">{{ erro }}</p>{% endif %}
+{% if aviso %}<p class="notice">{{ aviso }}</p>{% endif %}
+{% if resultado %}<div class="notice"><strong>Plano registrado.</strong> Código: {{ resultado.codigo }}.
+<a href="{{ resultado.url }}" target="_blank" rel="noopener">Abrir plano</a> · <a href="/mew/planos-ensino">Meus Planos</a></div>{% endif %}
+<form method="post" id="plano">
+<input type="hidden" name="csrf" value="{{ csrf }}">
+<input type="hidden" name="origem" id="origem" value="{{ vals.origem }}">
+<h2>1. Dados acadêmicos</h2>
+<div class="grid">
+<div class="wide"><label for="disciplina">Disciplina</label><input id="disciplina" name="disciplina" value="{{ vals.disciplina }}"></div>
+<div><label for="carga">Carga horária (horas)</label><input id="carga" name="carga" type="number" min="1" value="{{ vals.carga }}"></div>
+<div><label for="unidades">Unidades programáticas (1 a 12)</label><input id="unidades" name="unidades" type="number" min="1" max="12" value="{{ vals.unidades }}"></div>
+<div><label for="docente_nome">Nome do docente responsável</label><input id="docente_nome" name="docente_nome" value="{{ vals.docente_nome }}"></div>
+<div><label for="docente_titulo">Titulação do docente</label><input id="docente_titulo" name="docente_titulo" value="{{ vals.docente_titulo }}" placeholder="Ex.: Doutora em Ciências da Saúde"></div>
+<div><label for="modalidade">Modalidade</label><select id="modalidade" name="modalidade">{% for m in ['EaD','Híbrido','Presencial'] %}<option {% if vals.modalidade==m %}selected{% endif %}>{{ m }}</option>{% endfor %}</select></div>
+<div><label for="pre_requisitos">Pré-requisitos</label><input id="pre_requisitos" name="pre_requisitos" value="{{ vals.pre_requisitos }}"></div>
+<div class="wide"><label for="nucleo">Núcleo / enquadramento curricular</label><input id="nucleo" name="nucleo" value="{{ vals.nucleo }}"></div>
+</div>
+<p class="hint">O sistema reutiliza a disciplina e o docente existentes quando compatíveis. Caso contrário, cadastra os dados informados; não substitui registros divergentes nem inventa responsáveis.</p>
+<h2>2. Conteúdo</h2>
+<label for="ementa_base">Ementa base / instruções (somente para gerar por IA)</label><textarea id="ementa_base" name="ementa_base">{{ vals.ementa_base }}</textarea>
+<p><button class="secondary" type="submit" name="acao" value="ia">Gerar rascunho por IA</button> <span class="hint">Utiliza a API configurada e pode gerar custos.</span></p>
+<label for="json_file">Importar arquivo JSON (opcional)</label><input id="json_file" type="file" accept=".json,application/json">
+<p><label for="json_texto">JSON completo — cole aqui ou importe o arquivo</label><textarea class="json" id="json_texto" name="json_texto" spellcheck="false" placeholder='{"disciplina":"...","campos_plano":{"objetivo_geral":"...","conteudo_programatico_estruturado":[]}}'>{{ vals.json_texto }}</textarea></p>
+<button class="secondary" type="button" id="ler">Ler dados do JSON</button>
+<p id="status" class="hint" aria-live="polite">Os campos podem ser preenchidos pelo JSON. Confira a carga, o docente, as referências e a quantidade de unidades.</p>
+<h2>3. Publicação</h2>
+<label class="check"><input type="checkbox" name="autorizado" value="1">Confirmo que os dados acadêmicos e as referências foram conferidos e que tenho autorização para publicar este plano.</label>
+<button type="submit" name="acao" value="publicar">Gerar e publicar plano de ensino</button>
+</form></main>
+<script>
+const byId=id=>document.getElementById(id);
+function ler(){
+ try {
+  const d=JSON.parse(byId('json_texto').value), p=d.campos_plano;
+  if(!p || !Array.isArray(p.conteudo_programatico_estruturado))throw Error('Estrutura do JSON inválida.');
+  const a=d.dados_academicos||{};
+  const campos={disciplina:d.disciplina,carga:a.carga_horaria,docente_nome:a.docente_nome,docente_titulo:a.docente_titulo,modalidade:a.modalidade||p.modalidade,pre_requisitos:a.pre_requisitos??p.pre_requisitos,nucleo:p.enquadramento_curricular,unidades:p.conteudo_programatico_estruturado.length};
+  for(const [k,v] of Object.entries(campos)){if(v!==undefined&&v!==null&&v!=='')byId(k).value=v;}
+  byId('status').textContent='JSON carregado: '+campos.unidades+' unidades. Confira os dados e publique.';
+ } catch(e){byId('status').textContent=e.message;}
+}
+byId('ler').addEventListener('click',ler);
+byId('json_file').addEventListener('change',async e=>{
+ const f=e.target.files[0];if(!f)return;
+ if(f.size>200000){byId('status').textContent='Arquivo acima de 200 KB.';return;}
+ byId('json_texto').value=await f.text();byId('origem').value='json';ler();
+});
+byId('json_texto').addEventListener('paste',()=>{byId('origem').value='json';setTimeout(ler,0);});
+</script>
+</body></html>
