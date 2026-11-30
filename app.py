@@ -15130,6 +15130,11 @@ def robots_txt():
 # Confirmação PicPay reutiliza o envio transacional existente do sistema.
 set_paid_callback(enviar_boas_vindas_titan)
 
+# Painel administrativo de planos locais (JSON/IA opcional).
+import sys as _sigeu_sys
+from painel_planos_locais import registrar_painel_planos as _registrar_painel_planos
+_registrar_painel_planos(app, _sigeu_sys.modules[__name__])
+
 if __name__ == "__main__":
     # Em desenvolvimento local, faz a mesma migração usada pelo Procfile do Render.
     init_db()
