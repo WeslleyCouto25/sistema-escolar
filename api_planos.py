@@ -111,7 +111,7 @@ def sortear_estrutura_plano(numero_unidades=None):
     except Exception:
         n = 0
     # O template de quatro páginas reserva exatamente oito blocos de conteúdo.
-    n = 8
+    n = max(1, min(12, n or 8))
     return n, [random.randint(8, 10) for _ in range(n)]
 
 
@@ -207,7 +207,7 @@ def _validar_e_normalizar(plano, numero_unidades=6, topicos_por_unidade_alvo=Non
         raise ValueError("A IA não retornou um objeto JSON válido.")
 
     try:
-        numero_unidades = 8
+        numero_unidades = max(1, min(12, int(numero_unidades or 8)))
     except Exception:
         numero_unidades = 8
     alvos = list(topicos_por_unidade_alvo or [])
@@ -295,7 +295,7 @@ def gerar_prompt_simplificado(dados, correcao=""):
     ementa_base = str(dados.get("ementa") or "").strip()
     carga = str(dados.get("carga_horaria") or "80 horas").strip()
     try:
-        numero_unidades = 8
+        numero_unidades = max(1, min(12, int(dados.get("numero_unidades") or 8)))
     except Exception:
         numero_unidades = 8
     alvos = list(dados.get("topicos_por_unidade_alvo") or [])
@@ -326,7 +326,7 @@ REGRAS OBRIGATÓRIAS:
 4. Gere EXATAMENTE 20 tópicos de ementa expandida, sem citações.
 5. Gere EXATAMENTE {numero_unidades} unidades de conteúdo programático.
 6. Respeite EXATAMENTE esta distribuição de tópicos: {regra_topicos}.
-   A página 2 possui 8 quadrantes fixos; cada unidade deve ocupar visualmente quase todo o seu quadrante, com texto legível e tecnicamente útil.
+   Cada página programática possui 8 quadrantes fixos; cada unidade deve ocupar visualmente quase todo o seu quadrante, com texto legível e tecnicamente útil.
    Use estas faixas de extensão: {regra_extensao}.
    NÃO gere rótulos telegráficos de 2 a 5 palavras. Cada tópico deve ser uma descrição acadêmica objetiva, como “Panorama da psicologia humanista: conceito, fundamentos e características aplicadas ao estudo da pessoa”.
    Evite redundância, frases vazias e preenchimento artificial. O tamanho deve vir de conteúdo pedagógico real.
