@@ -505,26 +505,18 @@ def build_plan(*, disciplina: str, codigo: str, hash_documento: str, carga_horar
                metodologia_html: str = "", avaliacao_html: str = "", bibliografia_basica: str = "",
                bibliografia_complementar: str = "", unidades: list[dict] | None = None,
                numero_unidades: int = 8) -> str:
-    try:
-        numero_unidades = 8
-    except Exception:
-        numero_unidades = 8
-
+    numero_unidades = max(1, min(12, int(numero_unidades or 8)))
     unidades = list(unidades or [])[:numero_unidades]
-    slots: list[str] = []
-    for i in range(8):
-        if i < len(unidades):
-            u = unidades[i] if isinstance(unidades[i], dict) else {}
-            slots.append(_slot_unidade(i + 1, u))
-        else:
-            slots.append("<div class='unit-slot empty' aria-hidden='true'></div>")
+    slots = [_slot_unidade(i + 1, u if isinstance(u, dict) else {})
+             for i, u in enumerate(unidades)]
+    grupos = [slots[i:i+8] for i in range(0, len(slots), 8)] or [[]]
 
     refs_bas = _refs(bibliografia_basica)
     refs_comp = _refs(bibliografia_complementar)
     refs_bas_html = "".join(f"<div>{escape(x)}</div>" for x in refs_bas)
     refs_comp_html = "".join(f"<div>{escape(x)}</div>" for x in refs_comp)
 
-    total = 4
+    total = 3 + len(grupos)
     p1 = f"""
     <section class="sheet"><div class="content">
       {_header('PLANO DE ENSINO', disciplina)}
@@ -545,19 +537,26 @@ def build_plan(*, disciplina: str, codigo: str, hash_documento: str, carga_horar
       <div class="section-title">Habilidades e Competências</div><div class="compact">{_plain_or_html(habilidades)}</div>
     </div>{_footer(codigo, 1, total)}</section>"""
 
-    p2 = f"""
+    p2 = ""
+    for page_index, group in enumerate(grupos):
+        first = page_index * 8 + 1
+        last = first + len(group) - 1
+        label = f"Unidades {first} a {last}" if len(group) > 1 else f"Unidade {first}"
+        if not group:
+            label = "Conteúdo programático"
+        p2 += f"""
     <section class="sheet"><div class="content">
       {_header('PLANO DE ENSINO', disciplina)}
-      <div class="section-title">Plano de Ensino - Unidades 1 a 8</div>
-      {_units_grid(slots)}
-    </div>{_footer(codigo, 2, total)}</section>"""
+      <div class="section-title">Plano de Ensino - {label}</div>
+      {_units_grid(group)}
+    </div>{_footer(codigo, page_index + 2, total)}</section>"""
 
     p3 = f"""
     <section class="sheet"><div class="content">
       {_header('PLANO DE ENSINO', disciplina)}
       <div class="section-title">Metodologia</div><div class="rich compact">{_strip_inline_style(metodologia_html)}</div>
       <div class="section-title">Avaliação da Aprendizagem</div><div class="rich compact">{_strip_inline_style(avaliacao_html)}</div>
-    </div>{_footer(codigo, 3, total)}</section>"""
+    </div>{_footer(codigo, total - 1, total)}</section>"""
 
     p4 = f"""
     <section class="sheet"><div class="content">
@@ -567,6 +566,6 @@ def build_plan(*, disciplina: str, codigo: str, hash_documento: str, carga_horar
       <div class="section-title">Validação Institucional</div>
       <div class="compact">Plano emitido em {_txt(data_formatada)}. Certificação formalizada pela <b>FACOP CERTIFICADORA – Faculdade do Centro Oeste Paulista LTDA</b>, vinculada aos respectivos registros autenticados. Código de autenticação, QR Code e hash permitem a conferência eletrônica do documento.</div>
       {_validation(codigo, qr_code, hash_documento)}
-    </div>{_footer(codigo, 4, total)}</section>"""
+    </div>{_footer(codigo, total, total)}</section>"""
 
     return _document_start(codigo) + p1 + p2 + p3 + p4 + _document_end()
