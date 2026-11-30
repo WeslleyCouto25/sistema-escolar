@@ -7900,22 +7900,28 @@ def mew_processar_plano_ensino():
         conn.close()
         return jsonify({"success": False, "message": "Disciplina não encontrada."}), 404
 
-    # Docente é dado institucional: usa o cadastro real e, na ausência, o responsável institucional padrão.
+    # Reemissão de plano-fonte: preserva o docente documental original, sem
+    # sortear, criar ou alterar vínculo de professor no cadastro atual.
+    from planos_base_recuperados import obter_plano_recuperado
+    try:
+        plano_recuperado = obter_plano_recuperado(disc["nome"], disc["carga_horaria"])
+    except ValueError as exc:
+        conn.close()
+        return jsonify({"success":False,"message":str(exc),"sem_chamada_ia":True}),422
+    if plano_recuperado:
+        conn.close()
+        try:
+            return _emitir_plano_base_recuperado(disc, plano_recuperado["docente"], plano_recuperado)
+        except ValueError as exc:
+            return jsonify({"success":False,"message":str(exc),"sem_chamada_ia":True}),422
+        except Exception:
+            app.logger.exception("Falha na emissão administrativa de plano recuperado")
+            return jsonify({"success":False,"message":"Falha na emissão do plano recuperado; consulte os logs.","sem_chamada_ia":True}),500
+
+    # Fluxo legado para os demais planos.
     docente = _docente_documental_disciplina(cursor, disciplina_id, disc["nome"])
     conn.commit()
     conn.close()
-
-    # Planos recuperados têm uma base permanente independente da carga de 60h.
-    from planos_base_recuperados import obter_plano_recuperado
-    try:
-        plano_recuperado = obter_plano_recuperado(disc["nome"], disc["carga_horaria"], docente)
-        if plano_recuperado:
-            return _emitir_plano_base_recuperado(disc, docente, plano_recuperado)
-    except ValueError as exc:
-        return jsonify({"success":False,"message":str(exc),"sem_chamada_ia":True}),422
-    except Exception:
-        app.logger.exception("Falha na emissão administrativa de plano recuperado")
-        return jsonify({"success":False,"message":"Falha na emissão do plano recuperado; consulte os logs.","sem_chamada_ia":True}),500
 
     from planos_referencia_60h import obter_conteudo_plano_referencia
     plano_referencia = obter_conteudo_plano_referencia(disc["nome"])
