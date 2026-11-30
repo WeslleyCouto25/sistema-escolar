@@ -16,20 +16,35 @@ def norm(s):
     return " ".join(re.findall(r"[a-z0-9]+", "".join(c for c in unicodedata.normalize("NFKD", str(s).casefold()) if not unicodedata.combining(c))))
 
 def load(path):
-    data = json.loads(Path(path).read_text(encoding="utf-8"))
+    return validar(json.loads(Path(path).read_text(encoding="utf-8")))
+
+def validar(data):
     name = str(data["disciplina"]).strip()
-    p = dict(data["campos_plano"])
+    raw = dict(data["campos_plano"])
+    allowed = ("objetivo_geral","objetivos_especificos","ementa_expandida","habilidades","bibliografia_basica","bibliografia_complementar","enquadramento_curricular","pre_requisitos","modalidade","conteudo_programatico_estruturado","numero_unidades")
+    p = {k: raw[k] for k in allowed if k in raw}
+    for k in allowed:
+        if k not in p or k in ("conteudo_programatico_estruturado","numero_unidades"):
+            continue
+        if not isinstance(p[k], str):
+            raise ValueError("Campo deve ser texto: " + k)
+        if k.startswith("bibliografia_"):
+            p[k] = re.sub(r"<br\s*/?>", "\n", p[k], flags=re.I)
+        if "<" in p[k] or ">" in p[k]:
+            raise ValueError("Use texto simples, sem HTML: " + k)
     required = ("objetivo_geral","objetivos_especificos","ementa_expandida","habilidades","bibliografia_basica","bibliografia_complementar","enquadramento_curricular")
     if not name or any(not str(p.get(k) or "").strip() for k in required):
         raise ValueError("Campos curriculares obrigatórios ausentes.")
     units = p["conteudo_programatico_estruturado"]
-    if not isinstance(units,list) or not 1 <= len(units) <= 8:
-        raise ValueError("O modelo institucional atual suporta de 1 a 8 unidades por plano.")
+    if not isinstance(units,list) or not 1 <= len(units) <= 12:
+        raise ValueError("O modelo institucional atual suporta de 1 a 12 unidades por plano.")
     for u in units:
         if not str(u.get("titulo") or "").strip() or not isinstance(u.get("topicos"),list) or not u["topicos"] or any(not isinstance(t,str) or not t.strip() for t in u["topicos"]):
             raise ValueError("Unidade ou tópico inválido.")
         if len(u["titulo"]) + sum(map(len,u["topicos"])) > 760:
             raise ValueError("Unidade excede a capacidade visual do modelo: "+u["titulo"])
+    if p.get("numero_unidades") not in (None, len(units)):
+        raise ValueError("Quantidade de unidades não corresponde ao JSON.")
     p["numero_unidades"] = len(units)
     return name,p
 
@@ -38,12 +53,26 @@ def main():
     a.add_argument("json")
     a.add_argument("--carga",type=int)
     a.add_argument("--docente-id",type=int)
+    a.add_argument("--docente-nome")
+    a.add_argument("--docente-titulo")
     a.add_argument("--modalidade",choices=["EaD","Híbrido","Presencial"])
     a.add_argument("--pre-requisitos")
     a.add_argument("--publicar",action="store_true",help="Publica currículo aprovado, usando o emissor existente.")
     args=a.parse_args()
-    name,p=load(args.json)
-    from app import get_db_connection, gerar_html_plano_ensino, gerar_codigo_simples, gerar_hash_documento, gerar_qrcode_base64, criar_metadados_documento
+    data = json.loads(Path(args.json).read_text(encoding="utf-8"))
+    print(json.dumps(processar(data,args),ensure_ascii=False))
+
+def processar(data,args,servico=None):
+    name,p=validar(data)
+    if servico is None:
+        import app as servico
+    from documentos_institucionais import build_plan
+    from api_planos import METODOLOGIA_FIXA, SISTEMA_AVALIACAO_FIXO
+    get_db_connection=servico.get_db_connection
+    gerar_codigo_simples=servico.gerar_codigo_simples
+    gerar_hash_documento=servico.gerar_hash_documento
+    gerar_qrcode_base64=servico.gerar_qrcode_base64
+    criar_metadados_documento=servico.criar_metadados_documento
     conn=get_db_connection()
     try:
         cur=conn.cursor()
@@ -70,9 +99,7 @@ def main():
         linked={r["id"]:dict(r) for r in cur.fetchall()}
         if not args.publicar:
             conn.commit()
-            print(json.dumps({"disciplina_id":did,"nome":disc["nome"],"carga":carga,"docentes_vinculados":list(linked.values()),"publicado":False},ensure_ascii=False))
-            print("Cadastro curricular salvo; sem emissão. "+BASE+"/mew/disciplinas")
-            return
+            return {"disciplina_id":did,"nome":disc["nome"],"carga":carga,"docentes_vinculados":list(linked.values()),"publicado":False}
         if not args.modalidade or args.pre_requisitos is None:
             raise ValueError("Informe modalidade e pré-requisitos aprovados.")
         if args.docente_id is not None:
@@ -81,6 +108,23 @@ def main():
             if not teacher:
                 raise ValueError("Docente inexistente ou inativo.")
             teacher=dict(teacher)
+        elif getattr(args,"docente_nome",None):
+            dn=str(args.docente_nome).strip()
+            dt=str(getattr(args,"docente_titulo","") or "").strip()
+            if not dn or not dt:
+                raise ValueError("Informe nome e titulação reais do docente autorizado.")
+            cur.execute("SELECT pg_advisory_xact_lock(hashtext(%s))",("sigeu-docente:"+norm(dn),))
+            cur.execute("SELECT id,nome,titulacao,ativo FROM docentes ORDER BY id")
+            candidates=[dict(t) for t in cur.fetchall() if norm(t["nome"])==norm(dn)]
+            if len(candidates)>1:
+                raise ValueError("Docentes homônimos: utilize o ID cadastrado.")
+            if candidates:
+                teacher=candidates[0]
+                if teacher["ativo"] not in (None,1) or norm(teacher["titulacao"] or "")!=norm(dt):
+                    raise ValueError("Docente existente com titulação divergente ou inativo; confira o cadastro.")
+            else:
+                cur.execute("INSERT INTO docentes(nome,titulacao,ativo) VALUES(%s,%s,1) RETURNING id,nome,titulacao",(dn,dt))
+                teacher=dict(cur.fetchone())
         elif len(linked)==1:
             teacher=next(iter(linked.values()))
         else:
@@ -105,8 +149,7 @@ def main():
                 except ValueError: meta={}
             if isinstance(meta,dict) and meta.get("conteudo_sha256")==fingerprint:
                 conn.rollback()
-                print("Plano já publicado:",BASE+"/ver-documento/"+old["codigo"])
-                return
+                return {"publicado":True,"ja_existente":True,"documento_id":old["id"],"codigo":old["codigo"],"url":BASE+"/ver-documento/"+old["codigo"]}
             raise ValueError("Já existe plano desta disciplina; não será sobrescrito automaticamente.")
         if teacher["id"] not in linked:
             cur.execute("INSERT INTO disciplina_docente(disciplina_id,docente_id,ano_semestre) VALUES(%s,%s,%s)",(did,teacher["id"],datetime.now(ZoneInfo("America/Sao_Paulo")).strftime("%Y.%m")))
@@ -121,20 +164,21 @@ def main():
         digest=gerar_hash_documento(serialized+"|"+code,"ADMIN",now.isoformat())
         qr=gerar_qrcode_base64(BASE+"/validar-documento/"+code)
         if not qr: raise RuntimeError("QR Code indisponível.")
-        kwargs=dict(p); kwargs.pop("modalidade",None)
-        html=gerar_html_plano_ensino(disciplina=disc["nome"],codigo=code,hash_completa=digest,carga_horaria=f"{carga} horas",modalidade=args.modalidade,docente=docente,data_formatada=now.strftime("%d/%m/%Y"),qr_code_base64=qr,**kwargs)
+        html=build_plan(disciplina=disc["nome"],codigo=code,hash_documento=digest,carga_horaria=f"{carga} horas",modalidade=args.modalidade,docente=docente,data_formatada=now.strftime("%d/%m/%Y"),qr_code=qr,
+            objetivo_geral=p["objetivo_geral"],objetivos_especificos=p["objetivos_especificos"],ementa=p["ementa_expandida"],habilidades=p["habilidades"],pre_requisitos=p["pre_requisitos"],enquadramento_curricular=p["enquadramento_curricular"],
+            metodologia_html=METODOLOGIA_FIXA,avaliacao_html=SISTEMA_AVALIACAO_FIXO,bibliografia_basica=p["bibliografia_basica"],bibliografia_complementar=p["bibliografia_complementar"],unidades=p["conteudo_programatico_estruturado"],numero_unidades=p["numero_unidades"])
         html,n=re.subn(r"Emissão: \d{2}/\d{2}/\d{4} \d{2}:\d{2}",lambda _: "Emissão: "+stamp,html)
         if n!=1 or any(x not in html for x in (code,digest,qr)):
             raise RuntimeError("Validação do HTML institucional falhou.")
         validity=(now+timedelta(days=365*5)).strftime("%d/%m/%Y")
         metadata=json.loads(criar_metadados_documento(None,"plano_ensino",code,digest))
-        metadata.update(origem="plano_local_administrativo",conteudo_sha256=fingerprint,docente_id=teacher["id"],data_emissao=stamp,data_validade=validity,sem_api_ia=True)
+        metadata.update(origem="plano_local_administrativo",conteudo_sha256=fingerprint,docente_id=teacher["id"],data_emissao=stamp,data_validade=validity,sem_api_ia=(getattr(args,"origem","json")=="json"))
         cur.execute("""INSERT INTO documentos_autenticados
           (codigo,codigo_autenticacao,aluno_id,aluno_nome,aluno_ra,tipo,tipo_documento,conteudo_html,data_geracao,qr_code,hash_documento,data_emissao,data_validade,metadados,disciplina_id)
           VALUES(%s,%s,NULL,'ADMIN - MEW','ADMIN','plano_ensino','plano_ensino',%s,%s,%s,%s,%s,%s,%s,%s) RETURNING id""",(code,code,html,stamp,qr,digest,stamp,validity,json.dumps(metadata,ensure_ascii=False),did))
         doc_id=cur.fetchone()["id"]
         conn.commit()
-        print(json.dumps({"disciplina_id":did,"documento_id":doc_id,"codigo":code,"unidades":len(p["conteudo_programatico_estruturado"]),"publicado":True,"url":BASE+"/ver-documento/"+code,"meus_planos":BASE+"/mew/planos-ensino"},ensure_ascii=False))
+        return {"disciplina_id":did,"documento_id":doc_id,"codigo":code,"unidades":len(p["conteudo_programatico_estruturado"]),"publicado":True,"url":BASE+"/ver-documento/"+code,"meus_planos":BASE+"/mew/planos-ensino"}
     except Exception:
         conn.rollback()
         raise
