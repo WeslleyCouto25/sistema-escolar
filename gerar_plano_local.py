@@ -60,6 +60,21 @@ def main():
     a.add_argument("--publicar",action="store_true",help="Publica currículo aprovado, usando o emissor existente.")
     args=a.parse_args()
     data = json.loads(Path(args.json).read_text(encoding="utf-8"))
+    academic = data.get("dados_academicos") or {}
+    p = data.get("campos_plano") or {}
+    defaults = {
+        "carga": academic.get("carga_horaria"),
+        "docente_id": academic.get("docente_id"),
+        "docente_nome": academic.get("docente_nome"),
+        "docente_titulo": academic.get("docente_titulo"),
+        "modalidade": academic.get("modalidade", p.get("modalidade")),
+        "pre_requisitos": academic.get("pre_requisitos", p.get("pre_requisitos")),
+    }
+    for k,v in defaults.items():
+        if getattr(args,k,None) is None and v is not None:
+            setattr(args,k,int(v) if k in ("carga","docente_id") else str(v))
+    if args.publicar and args.modalidade not in ("EaD","Híbrido","Presencial"):
+        a.error("Informe a modalidade real da disciplina.")
     print(json.dumps(processar(data,args),ensure_ascii=False))
 
 def processar(data,args,servico=None):
