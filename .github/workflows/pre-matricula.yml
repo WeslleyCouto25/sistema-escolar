@@ -4,20 +4,37 @@ on:
     paths:
       - 'pre_matricula.py'
       - 'templates/pre_matricula.html'
-      - 'tests/test_pre_matricula.py'
+      - 'tests/test_pre_matricula*.py'
       - 'app.py'
       - 'migrate.py'
+      - '.github/workflows/pre-matricula.yml'
   push:
     branches: ['feature/pre-matricula-catalogo-20261208']
 jobs:
   unit:
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: teste
+          POSTGRES_PASSWORD: teste
+          POSTGRES_DB: pre_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      PRE_TEST_DB: postgresql://teste:teste@127.0.0.1:5432/pre_test
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.13'
-      - run: pip install flask boto3
+      - run: pip install flask boto3 psycopg2-binary
       - run: python -m py_compile pre_matricula.py app.py migrate.py
-      - run: python -m unittest discover -s tests -p test_pre_matricula.py
+      - run: python -m unittest discover -s tests -p 'test_pre_matricula*.py' -v
       - run: python -c "from jinja2 import Environment; Environment().parse(open('templates/pre_matricula.html').read())"

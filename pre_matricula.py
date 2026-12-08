@@ -33,6 +33,7 @@ CREATE TABLE IF NOT EXISTS pre_pedidos (
  email_enviado BOOLEAN NOT NULL DEFAULT FALSE
 );
 CREATE INDEX IF NOT EXISTS pre_pedidos_status_idx ON pre_pedidos(status,criado);
+CREATE UNIQUE INDEX IF NOT EXISTS pre_pedidos_pagamento_unico ON pre_pedidos(metodo,referencia_pagamento) WHERE referencia_pagamento IS NOT NULL;
 ALTER TABLE dados_pessoais ADD COLUMN IF NOT EXISTS rg_orgao TEXT;
 ALTER TABLE dados_pessoais ADD COLUMN IF NOT EXISTS rg_uf TEXT;
 """
@@ -50,6 +51,9 @@ def migrar(cur):
           VALUES(%s,%s,(SELECT min(id) FROM disciplinas WHERE lower(trim(nome))=lower(%s) AND COALESCE(carga_horaria,80)=%s))
           ON CONFLICT(nome,carga) DO UPDATE SET disciplina_id=COALESCE(pre_catalogo.disciplina_id,EXCLUDED.disciplina_id)""",
           (nome,carga,nome,carga))
+    cur.execute("SELECT count(*) AS opcoes,count(DISTINCT nome) AS nomes FROM pre_catalogo WHERE ativo")
+    contagem=cur.fetchone()
+    print("[SIGEU PRE CATALOGO] nomes=%s opcoes=%s" % (contagem["nomes"],contagem["opcoes"]),flush=True)
     # Cupom aleatório, visível somente ao administrador, não publicado no código.
     cur.execute("SELECT pg_advisory_xact_lock(834729152)")
     cur.execute("SELECT 1 FROM pre_cupons WHERE escopo='enfermagem4' AND tipo='unitario' AND valor_centavos=29900 AND modalidade='pix' AND ativo")
@@ -169,9 +173,9 @@ def registrar(app,core):
         except ValueError as exc: return {"erro":str(exc)},400
     @bp.post("/pre-matricula/enviar")
     def enviar():
+        if request.content_length and request.content_length>50*1024*1024: abort(413)
         checar()
         especial=request.form.get("especial")=="1"
-        if request.content_length and request.content_length>50*1024*1024: abort(413)
         uploaded=[]
         try:
             dados={k:request.form.get(k,"").strip()[:250] for k in CAMPOS}
@@ -232,7 +236,7 @@ def registrar(app,core):
             if not re.fullmatch(r"\d{1,8}(?:\.\d{1,2})?",bruto): raise ValueError()
             valor=int(Decimal(bruto)*100)
             tipo=request.form.get("tipo"); modalidade=request.form.get("modalidade")
-            if valor<=0 or tipo not in ("unitario","total") or modalidade not in ("pix","cartao","ambos"): raise ValueError()
+            if not 0<valor<=20*PRECO or tipo not in ("unitario","total") or modalidade not in ("pix","cartao","ambos"): raise ValueError()
             with banco() as cur:
                 cur.execute("INSERT INTO pre_cupons(codigo,modalidade,tipo,valor_centavos) VALUES(%s,%s,%s,%s)",
                     ("SIG-"+secrets.token_hex(6).upper(),modalidade,tipo,valor))
@@ -326,6 +330,8 @@ def registrar(app,core):
                 if p["status"]!="aguardando_pagamento" or request.form.get("confirmacao")!="1": raise ValueError("Valide a documentação e confirme o pagamento recebido.")
                 ref=request.form.get("referencia","").strip()[:200]
                 if not ref: raise ValueError("Informe a referência do pagamento conferido.")
+                cur.execute("SELECT 1 FROM pre_pedidos WHERE metodo=%s AND referencia_pagamento=%s AND id<>%s",(p["metodo"],ref,id))
+                if cur.fetchone(): raise ValueError("Esta referência de pagamento já foi utilizada.")
                 d=p["dados"]
                 cur.execute("SELECT pg_advisory_xact_lock(hashtext(%s))",(d["cpf"],))
                 cur.execute("SELECT 1 FROM dados_pessoais WHERE regexp_replace(COALESCE(cpf,''),'[^0-9]','','g')=%s",(d["cpf"],))
@@ -341,7 +347,7 @@ def registrar(app,core):
                 cur.execute("INSERT INTO dados_pessoais(aluno_id,"+",".join(campos)+") VALUES("+",".join(["%s"]*(len(campos)+1))+")",(aluno,*[d[k] for k in campos]))
                 cur.execute("INSERT INTO situacao_financeira(aluno_id,forma_pagamento,status,parcelas_total,parcelas_pagas,valor_total) VALUES(%s,%s,'pago',1,1,%s)",
                     (aluno,"avista" if p["metodo"]=="pix" else "cartao",p["total_centavos"]/100))
-                inicio=datetime.now()+timedelta(days=1); fim=inicio+timedelta(days=60)
+                inicio=datetime.now()+timedelta(days=1); fim=inicio+timedelta(days=int(os.getenv("DISCIPLINA_PRAZO_DIAS","60")))
                 for disc in ids:
                     cur.execute("INSERT INTO aluno_disciplina(aluno_id,disciplina_id) VALUES(%s,%s) ON CONFLICT DO NOTHING",(aluno,disc))
                     cur.execute("INSERT INTO aluno_disciplina_datas(aluno_id,disciplina_id,data_inicio,data_fim_previsto) VALUES(%s,%s,%s,%s) ON CONFLICT DO NOTHING",(aluno,disc,inicio.strftime("%d/%m/%Y"),fim.strftime("%d/%m/%Y")))
