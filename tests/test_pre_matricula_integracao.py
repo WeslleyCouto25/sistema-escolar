@@ -1,5 +1,5 @@
 """Integration with disposable PostgreSQL; R2 and SMTP replaced with controlled test doubles."""
-import os, io, unittest
+import os, io, unittest, re
 from types import SimpleNamespace
 from unittest.mock import Mock, patch
 from pathlib import Path
@@ -61,7 +61,7 @@ class Integracao(unittest.TestCase):
     def post(self,route,**data):
         return self.client.post(route,data={"csrf":self.csrf(),**data})
     def test_pix_fluxo_completo(self):
-        r=self.client.get("/pre-matricula/enfermagem");self.assertEqual(r.status_code,200);self.assertEqual(r.data.count(b"checked"),4)
+        r=self.client.get("/pre-matricula/enfermagem");self.assertEqual(r.status_code,200);self.assertEqual(len(re.findall(rb'name="itens"[^>]*\bchecked\b',r.data)),4)
         self.assertEqual(self.client.get("/mew/pre-matriculas").status_code,403)
         self.assertEqual(self.client.post("/pre-matricula/cotacao").status_code,403)
         data=MultiDict([("csrf",self.csrf()),("especial","1"),("metodo","pix"),("cupom",self.codigo)]+[("itens",i) for i in self.ids])
