@@ -1,0 +1,23 @@
+name: Pre-matricula tests
+on:
+  pull_request:
+    paths:
+      - 'pre_matricula.py'
+      - 'templates/pre_matricula.html'
+      - 'tests/test_pre_matricula.py'
+      - 'app.py'
+      - 'migrate.py'
+  push:
+    branches: ['feature/pre-matricula-catalogo-20261208']
+jobs:
+  unit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install flask boto3
+      - run: python -m py_compile pre_matricula.py app.py migrate.py
+      - run: python -m unittest discover -s tests -p test_pre_matricula.py
+      - run: python -c "from jinja2 import Environment; Environment().parse(open('templates/pre_matricula.html').read())"

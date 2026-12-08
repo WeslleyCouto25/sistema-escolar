@@ -297,6 +297,16 @@ def main():
         publicar_rascunho_individual_95984()
     init_documentos_integrados_db()
     ensure_extra_schema()
+    from pre_matricula import migrar as migrar_pre_matricula
+    pre_conn = get_db_connection()
+    try:
+        migrar_pre_matricula(pre_conn.cursor())
+        pre_conn.commit()
+    except Exception:
+        pre_conn.rollback()
+        raise
+    finally:
+        pre_conn.close()
     # Garante controle transacional de liberacao D+1 (24h apos pagamento)
     # e preserva data documentada de baixa administrativa anterior.
     from payment_release import ensure_payment_release_schema
