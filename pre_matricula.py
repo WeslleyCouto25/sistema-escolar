@@ -1,6 +1,7 @@
 """Fluxo independente de pré-matrícula. Nenhum aluno é criado na inscrição."""
 import os, re, json, secrets, unicodedata
 from datetime import datetime, timedelta
+from decimal import Decimal, InvalidOperation
 from urllib.parse import urlparse
 from contextlib import contextmanager
 from flask import Blueprint, request, session, render_template, redirect, url_for, abort, make_response, flash
@@ -115,7 +116,7 @@ def registrar(app,core):
         if "pre_csrf" not in session: session["pre_csrf"]=secrets.token_urlsafe(32)
         return session["pre_csrf"]
     def checar():
-        if not secrets.compare_digest(request.form.get("csrf",""),session.get("pre_csrf","!")): abort(403)
+        if not secrets.compare_digest(request.form.get("csrf","").encode(),session.get("pre_csrf","!").encode()): abort(403)
     def admin():
         if not session.get("mew_admin"): abort(403)
     def tela(modo,**kw):
@@ -146,8 +147,8 @@ def registrar(app,core):
         rows=[dict(x) for x in cur.fetchall()]
         if len(rows)!=len(ids): raise ValueError("Disciplina indisponível.")
         return sorted(rows,key=lambda x:ids.index(x["id"]))
-    @bp.get("/pre-matricula")
     @bp.get("/pre-matricula/enfermagem")
+    @bp.get("/pre-matricula")
     def inicio():
         especial=request.path.endswith("/enfermagem")
         q=request.args.get("q","")[:180]
@@ -170,6 +171,7 @@ def registrar(app,core):
     def enviar():
         checar()
         especial=request.form.get("especial")=="1"
+        if request.content_length and request.content_length>50*1024*1024: abort(413)
         uploaded=[]
         try:
             dados={k:request.form.get(k,"").strip()[:250] for k in CAMPOS}
@@ -226,7 +228,9 @@ def registrar(app,core):
     def cupom():
         admin(); checar()
         try:
-            valor=int(request.form.get("valor_centavos","0"))
+            bruto=request.form.get("valor_reais","").strip().replace(",",".")
+            if not re.fullmatch(r"\d{1,8}(?:\.\d{1,2})?",bruto): raise ValueError()
+            valor=int(Decimal(bruto)*100)
             tipo=request.form.get("tipo"); modalidade=request.form.get("modalidade")
             if valor<=0 or tipo not in ("unitario","total") or modalidade not in ("pix","cartao","ambos"): raise ValueError()
             with banco() as cur:
@@ -254,6 +258,16 @@ def registrar(app,core):
             if len(rows)!=1: raise ValueError("Prepare e confira a disciplina no MEW antes da cobrança: "+item["nome"]+" ("+str(item["carga"])+"h).")
             ids.append(rows[0]["id"])
         return ids
+    @bp.post("/mew/pre-matriculas/<int:id>/cancelar")
+    def cancelar(id):
+        admin(); checar()
+        with banco() as cur:
+            p=pedido(cur,id,True)
+            if p["status"] not in ("em_analise","aguardando_pagamento"): abort(409)
+            if request.form.get("cancelar")!="1": abort(400)
+            cur.execute("UPDATE pre_pedidos SET status='cancelado' WHERE id=%s",(id,))
+            if p["cupom"]: cur.execute("UPDATE pre_cupons SET usos=GREATEST(0,usos-1) WHERE codigo=%s",(p["cupom"],))
+        return redirect(url_for("pre.painel"))
     @bp.post("/mew/pre-matriculas/<int:id>/aprovar")
     def aprovar(id):
         admin(); checar()
