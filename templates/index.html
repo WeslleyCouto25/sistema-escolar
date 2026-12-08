@@ -1312,19 +1312,18 @@ a.whatsapp-course-btn:hover {
           <div class="disc-search-head">
             <div class="disc-search-kicker">Consulta acadêmica</div>
             <h2 class="disc-search-title">Procure sua disciplina</h2>
-            <p class="disc-search-sub">Digite o nome da disciplina. O SIGEduc consulta a disponibilidade acadêmica e apresenta a nomenclatura correspondente, a área de referência e um plano simplificado para sua conferência.</p>
+            <p class="disc-search-sub">Digite o nome da disciplina. Encontre disciplinas para pré-matrícula e confira a disponibilidade com nossos consultores.</p>
           </div>
           <div class="disc-search-body">
             <form id="discSearchForm">
-              <div class="disc-grid2" style="grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) 190px">
+              <div class="disc-grid2" style="grid-template-columns:1fr">
                 <div class="disc-field"><label for="disciplinaPublicaInput">Disciplina</label><input class="disc-input" id="disciplinaPublicaInput" maxlength="180" autocomplete="off" placeholder="Ex.: Biologia Celular, Cálculo Integral II..." required></div>
-                <div class="disc-field"><label for="discCursoArea">Curso ou área</label><input class="disc-input" id="discCursoArea" maxlength="180" placeholder="Ex.: Ciências Biológicas, Engenharia..." required></div>
-                <div class="disc-field"><label for="discCargaHoraria">Carga horária</label><select class="disc-select" id="discCargaHoraria"><option value="60">60 horas</option><option value="80" selected>80 horas</option><option value="120">120 horas</option></select></div>
+                
               </div>
               <button class="disc-btn" id="discGenerateBtn" type="submit" style="margin-top:16px;width:100%">Consultar disciplina</button>
             </form>
             <div class="disc-status" id="discPublicStatus" aria-live="polite"></div>
-            <p class="disc-note"><strong>Consulta acadêmica:</strong> o resultado apresenta uma síntese da ementa e as unidades principais para conferência antes da contratação.</p>
+            <p class="disc-note"><strong>Consulta acadêmica:</strong> selecione as unidades curriculares encontradas e solicite sua pré-matrícula.</p>
           </div>
         </div>
       </div>
@@ -2154,34 +2153,11 @@ function getAreaColor(area) {
 }
 
 
-// PROCURE SUA DISCIPLINA - consulta pública em uma única etapa
+// Consulta do catálogo público; não gera plano de ensino.
 (() => {
-    const form = document.getElementById('discSearchForm');
-    if (!form) return;
-    const input = document.getElementById('disciplinaPublicaInput');
-    const curso = document.getElementById('discCursoArea');
-    const carga = document.getElementById('discCargaHoraria');
-    const btn = document.getElementById('discGenerateBtn');
-    const statusBox = document.getElementById('discPublicStatus');
-    const pedidoToken = new URLSearchParams(window.location.search).get('pedido') || '';
-    function status(msg, tipo=''){statusBox.textContent=msg;statusBox.className='disc-status'+(tipo?' '+tipo:'');statusBox.style.display='block'}
-    function busy(on){btn.disabled=on;btn.textContent=on?'Consultando...':'Consultar disciplina'}
-    if(pedidoToken) status('Você está consultando outra disciplina para acrescentar à mesma seleção.','ok');
-    form.addEventListener('submit', async (e)=>{
-      e.preventDefault();
-      const disciplina=(input.value||'').trim(), cursoArea=(curso.value||'').trim();
-      if(disciplina.length<2) return status('Digite o nome da disciplina.','error');
-      if(cursoArea.length<2) return status('Informe o curso ou a área.','error');
-      busy(true); status('ESTAMOS CONSULTANDO DISCIPLINAS...');
-      try{
-        const r=await fetch('/api/publico/gerar-previa-plano',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({disciplina,curso_area:cursoArea,carga_horaria:Number(carga.value),pedido_token:pedidoToken})});
-        const d=await r.json(); if(!r.ok||!d.success) throw new Error(d.message||'Não foi possível concluir a consulta.');
-        status('DISCIPLINA LOCALIZADA. ABRINDO A SÍNTESE PARA CONFERÊNCIA...','ok');
-        window.location.href=d.url;
-      }catch(err){status(err.message||'Não foi possível concluir a consulta.','error');busy(false)}
-    });
+ const f=document.getElementById('discSearchForm');if(!f)return;
+ f.addEventListener('submit',e=>{e.preventDefault();location.href='/pre-matricula?q='+encodeURIComponent(document.getElementById('disciplinaPublicaInput').value.trim())});
 })();
-
 </script>
 </body>
 
