@@ -56,6 +56,15 @@ def migrar(cur):
     print("[SIGEU PRE CATALOGO] nomes=%s opcoes=%s" % (contagem["nomes"],contagem["opcoes"]),flush=True)
     # Cupom aleatório, visível somente ao administrador, não publicado no código.
     cur.execute("SELECT pg_advisory_xact_lock(834729152)")
+    codigo_configurado=os.getenv("SIGEU_PRE_CUPOM_ENFERMAGEM","").strip().upper()
+    if codigo_configurado:
+        if not re.fullmatch(r"ENF-[A-Z0-9]{8,32}",codigo_configurado):
+            raise ValueError("Código promocional configurado inválido.")
+        cur.execute("""INSERT INTO pre_cupons(codigo,modalidade,tipo,valor_centavos,escopo,limite)
+          VALUES(%s,'pix','unitario',29900,'enfermagem4',1) ON CONFLICT(codigo) DO NOTHING""",(codigo_configurado,))
+        cur.execute("SELECT 1 FROM pre_cupons WHERE codigo=%s AND modalidade='pix' AND tipo='unitario' AND valor_centavos=29900 AND escopo='enfermagem4' AND limite=1 AND ativo AND usos=0",(codigo_configurado,))
+        print("[SIGEU PRE CUPOM CONFIGURADO] disponivel=%s" % bool(cur.fetchone()),flush=True)
+        return
     cur.execute("SELECT 1 FROM pre_cupons WHERE escopo='enfermagem4' AND tipo='unitario' AND valor_centavos=29900 AND modalidade='pix' AND ativo")
     if not cur.fetchone():
         cur.execute("INSERT INTO pre_cupons(codigo,modalidade,tipo,valor_centavos,escopo,limite) VALUES(%s,'pix','unitario',29900,'enfermagem4',1)",
