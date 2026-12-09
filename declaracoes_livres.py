@@ -59,8 +59,15 @@ button{padding:11px 18px;background:#353b40;color:white;border:0;cursor:pointer}
 article{border:1px solid #d0d5da;padding:20px;margin:12px 0;border-radius:8px}small{color:#555}nav{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0;border-bottom:1px solid #d0d5da;padding-bottom:14px}nav a{padding:10px 14px;text-decoration:none;border:1px solid #d0d5da;border-radius:6px}nav a[aria-current="page"]{background:#353b40;color:white}
 </style><a href="/mew/dashboard">Painel MEW</a>
 <h1>Declarações livres</h1><p>Rascunhos privados não geram validação pública. A aprovação nominal é registrada na data real.</p>
-<nav aria-label="Seções de declarações">{% for chave,rotulo in [("nova","Nova declaração"),("pendencias","Pendências (" ~ pendentes ~ ")"),("emitidas","Emitidas (" ~ emitidas ~ ")")] %}<a href="{{url_for('declaracoes_livres', aba=chave)}}" {% if aba == chave %}aria-current="page"{% endif %}>{{rotulo}}</a>{% endfor %}</nav>
-{% if aba == "nova" %}<form method="post">
+<nav aria-label="Seções de declarações">{% for chave,rotulo in [("nova","Nova declaração"),("importar","Importar rascunhos"),("pendencias","Pendências (" ~ pendentes ~ ")"),("emitidas","Emitidas (" ~ emitidas ~ ")")] %}<a href="{{url_for('declaracoes_livres', aba=chave)}}" {% if aba == chave %}aria-current="page"{% endif %}>{{rotulo}}</a>{% endfor %}</nav>
+{% if aba == "importar" %}
+<h2>Importar rascunhos</h2><p>Envie um arquivo JSON com até 50 declarações. O sistema valida os campos e grava somente rascunhos privados, sem emitir ou assinar documentos.</p>
+<form method="post" enctype="multipart/form-data">
+<input type="hidden" name="csrf" value="{{csrf}}"><input type="hidden" name="acao" value="importar">
+<label>Arquivo JSON<input type="file" name="arquivo" accept=".json,application/json" required></label>
+<label><input style="display:inline;width:auto" type="checkbox" name="conferido" required> Conferi o conteúdo e autorizo o cadastro privado dos rascunhos.</label>
+<button>Importar para pendências</button></form>
+{% elif aba == "nova" %}<form method="post">
 <input type="hidden" name="csrf" value="{{csrf}}"><input type="hidden" name="acao" value="criar">
 <label>Modelo<select name="modelo" required>{% for k,v in modelos.items() %}<option value="{{k}}">{{v[0]}}</option>{% endfor %}</select></label>
 <label>Nome completo<input name="nome" maxlength="200" required></label>
@@ -138,6 +145,47 @@ def registrar_declaracoes_livres(app, main):
                     if referencia > datetime.now(ZoneInfo("America/Sao_Paulo")).date():
                         abort(400, "Data de referência futura.")
                     cur.execute("INSERT INTO declaracoes_livres (nome,cpf,titulo,corpo,data_referencia,modelo) VALUES (%s,%s,%s,%s,%s,%s)", (nome,cpf,titulo,corpo,referencia,chave))
+                elif acao == "importar":
+                    if request.form.get("conferido") != "on":
+                        abort(400, "Confirme o cadastro dos rascunhos.")
+                    arquivo = request.files.get("arquivo")
+                    if not arquivo:
+                        abort(400, "Selecione o arquivo JSON.")
+                    bruto = arquivo.read(256001)
+                    if len(bruto) > 256000:
+                        abort(413, "Arquivo muito grande.")
+                    try:
+                        registros = json.loads(bruto.decode("utf-8-sig"))
+                    except (UnicodeError, ValueError):
+                        abort(400, "Arquivo JSON inválido.")
+                    if not isinstance(registros, list) or not 1 <= len(registros) <= 50:
+                        abort(400, "O arquivo deve conter uma lista de 1 a 50 rascunhos.")
+                    validados = []
+                    for i, item in enumerate(registros, 1):
+                        if not isinstance(item, dict):
+                            abort(400, f"Registro {i}: objeto inválido.")
+                        campos = ("modelo", "nome", "cpf", "titulo", "corpo", "data_referencia")
+                        if any(not isinstance(item.get(k), str) for k in campos):
+                            abort(400, f"Registro {i}: campos ausentes ou inválidos.")
+                        chave, nome, cpf, titulo, corpo, data_texto = (item[k].strip() for k in campos)
+                        cpf = re.sub(r"\D", "", cpf)
+                        try:
+                            referencia = date.fromisoformat(data_texto)
+                        except ValueError:
+                            abort(400, f"Registro {i}: data de referência inválida.")
+                        if not (chave in MODELOS and 1 <= len(nome) <= 200 and cpf_valido(cpf) and 1 <= len(titulo) <= 180 and 1 <= len(corpo) <= 1800):
+                            abort(400, f"Registro {i}: dados inválidos.")
+                        if cpf in re.sub(r"\D", "", corpo + titulo) or referencia > datetime.now(ZoneInfo("America/Sao_Paulo")).date():
+                            abort(400, f"Registro {i}: CPF no texto ou data futura.")
+                        validados.append((nome, cpf, titulo, corpo, referencia, chave))
+                    cur.execute("SELECT pg_advisory_xact_lock(681410337)")
+                    for dados in validados:
+                        cur.execute("""
+                            INSERT INTO declaracoes_livres (nome,cpf,titulo,corpo,data_referencia,modelo)
+                            SELECT %s,%s,%s,%s,%s,%s
+                            WHERE NOT EXISTS (SELECT 1 FROM declaracoes_livres
+                                WHERE nome=%s AND cpf=%s AND titulo=%s AND corpo=%s AND data_referencia=%s AND modelo=%s)
+                        """, dados + dados)
                 elif acao == "aprovar":
                     try:
                         did = int(request.form.get("id", ""))
@@ -172,14 +220,14 @@ def registrar_declaracoes_livres(app, main):
                 else:
                     abort(400)
                 conn.commit()
-                return redirect(url_for("declaracoes_livres", aba="pendencias" if acao == "criar" else "emitidas"))
+                return redirect(url_for("declaracoes_livres", aba="pendencias" if acao in {"criar", "importar"} else "emitidas"))
             aba = request.args.get("aba", "pendencias")
-            if aba not in {"nova", "pendencias", "emitidas"}:
+            if aba not in {"nova", "importar", "pendencias", "emitidas"}:
                 abort(400)
             cur.execute("SELECT COUNT(*) FILTER (WHERE codigo IS NULL) AS pendentes, COUNT(*) FILTER (WHERE codigo IS NOT NULL) AS emitidas FROM declaracoes_livres")
             totais = cur.fetchone()
             docs = []
-            if aba != "nova":
+            if aba in {"pendencias", "emitidas"}:
                 cur.execute("SELECT id,nome,titulo,corpo,data_referencia,codigo,aprovado_em,modelo FROM declaracoes_livres WHERE (codigo IS NULL) = %s ORDER BY id DESC LIMIT 100", (aba == "pendencias",))
                 docs = cur.fetchall()
             return render_template_string(FORM,csrf=token,docs=docs,habilitados=habilitados,modelos=MODELOS,aba=aba,pendentes=totais["pendentes"],emitidas=totais["emitidas"])
