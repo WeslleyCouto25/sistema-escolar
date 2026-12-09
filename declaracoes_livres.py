@@ -28,7 +28,7 @@ def init_declaracoes_livres(conn):
             criado_em TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
             aprovado_em TIMESTAMPTZ,
             aprovado_por TEXT,
-            codigo TEXT UNIQUE REFERENCES documentos_autenticados(codigo)
+            codigo TEXT UNIQUE
         )
     """)
     cur.close()
@@ -57,7 +57,7 @@ article{border:1px solid #aaa;padding:15px;margin:12px 0}small{color:#555}
 <label>CPF (armazenado somente no registro privado)<input name="cpf" maxlength="14" required></label>
 <label>Título da declaração<input name="titulo" maxlength="180" required></label>
 <label>Data de referência da atividade<input type="date" name="data_referencia" required></label>
-<label>Texto da declaração (não inclua CPF ou outros dados privados no corpo)<textarea name="corpo" rows="7" maxlength="3500" required></textarea></label>
+<label>Texto da declaração (não inclua CPF ou outros dados privados no corpo)<textarea name="corpo" rows="7" maxlength="1800" required></textarea></label>
 <button>Salvar rascunho</button></form>
 <h2>Registros recentes</h2>{% for d in docs %}<article><b>{{d.titulo}}</b><p>{{d.nome}} · {{d.data_referencia}}</p>
 {% if d.codigo %}<p>Emitida: {{d.aprovado_em}}</p><a href="/validar-documento/{{d.codigo}}">Validar</a> · <a href="/ver-documento/{{d.codigo}}">Documento / imprimir PDF</a>
