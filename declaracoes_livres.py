@@ -48,25 +48,26 @@ FORM = """<!doctype html><html lang="pt-BR"><meta charset="utf-8">
 body{font:16px Arial;max-width:850px;margin:30px auto;padding:20px;color:#202124}
 label{display:block;margin:14px 0}input,textarea{display:block;width:100%;box-sizing:border-box;padding:10px;font:inherit}
 button{padding:11px 18px;background:#353b40;color:white;border:0;cursor:pointer}a{color:#354b60}
-article{border:1px solid #aaa;padding:15px;margin:12px 0}small{color:#555}
+article{border:1px solid #d0d5da;padding:20px;margin:12px 0;border-radius:8px}small{color:#555}nav{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0;border-bottom:1px solid #d0d5da;padding-bottom:14px}nav a{padding:10px 14px;text-decoration:none;border:1px solid #d0d5da;border-radius:6px}nav a[aria-current="page"]{background:#353b40;color:white}
 </style><a href="/mew/gerenciar-documentos">Documentos</a>
 <h1>Declarações livres</h1><p>Rascunhos privados não geram validação pública. A aprovação nominal é registrada na data real.</p>
-<form method="post">
+<nav aria-label="Seções de declarações">{% for chave,rotulo in [("nova","Nova declaração"),("pendencias","Pendências (" ~ pendentes ~ ")"),("emitidas","Emitidas (" ~ emitidas ~ ")")] %}<a href="{{url_for('declaracoes_livres', aba=chave)}}" {% if aba == chave %}aria-current="page"{% endif %}>{{rotulo}}</a>{% endfor %}</nav>
+{% if aba == "nova" %}<form method="post">
 <input type="hidden" name="csrf" value="{{csrf}}"><input type="hidden" name="acao" value="criar">
 <label>Nome completo<input name="nome" maxlength="200" required></label>
 <label>CPF (armazenado somente no registro privado)<input name="cpf" maxlength="14" required></label>
 <label>Título da declaração<input name="titulo" maxlength="180" required></label>
 <label>Data de referência da atividade<input type="date" name="data_referencia" required></label>
 <label>Texto da declaração (não inclua CPF ou outros dados privados no corpo)<textarea name="corpo" rows="7" maxlength="1800" required></textarea></label>
-<button>Salvar rascunho</button></form>
-<h2>Registros recentes</h2>{% for d in docs %}<article><b>{{d.titulo}}</b><p>{{d.nome}} · {{d.data_referencia}}</p>
+<button>Enviar para pendências</button></form>{% else %}
+<h2>{{"Pendências de aprovação" if aba == "pendencias" else "Declarações emitidas"}}</h2>{% for d in docs %}<article><b>{{d.titulo}}</b><p>{{d.nome}} · {{d.data_referencia}}</p>
 {% if d.codigo %}<p>Emitida: {{d.aprovado_em}}</p><a href="/validar-documento/{{d.codigo}}">Validar</a> · <a href="/ver-documento/{{d.codigo}}">Documento / imprimir PDF</a>
 {% else %}<p style="white-space:pre-wrap">{{d.corpo}}</p><p>Pendente de aprovação.</p>
 {% if habilitado %}<form method="post"><input type="hidden" name="csrf" value="{{csrf}}"><input type="hidden" name="acao" value="aprovar"><input type="hidden" name="id" value="{{d.id}}">
 <label><input style="display:inline;width:auto" type="checkbox" name="confirmar" required> Confirmo que revisei o conteúdo, tenho autoridade para aprovar e autorizo a divulgação do nome e do texto com CPF mascarado.</label>
 <label>Credencial pessoal da responsável (não compartilhada)<input type="password" name="credencial" required autocomplete="current-password"></label>
 <button>Aprovar e emitir</button></form>{% else %}<small>Emissão desabilitada até a configuração da credencial da responsável.</small>{% endif %}
-{% endif %}</article>{% endfor %}</html>"""
+{% endif %}</article>{% else %}<p>Nenhuma declaração nesta seção.</p>{% endfor %}{% endif %}</html>"""
 
 def render_doc(d, codigo, qr, digest, agora):
     from documentos_institucionais import _document_start, _document_end
@@ -156,9 +157,17 @@ def registrar_declaracoes_livres(app, main):
                 else:
                     abort(400)
                 conn.commit()
-                return redirect(url_for("declaracoes_livres"))
-            cur.execute("SELECT id,nome,titulo,corpo,data_referencia,codigo,aprovado_em FROM declaracoes_livres ORDER BY id DESC LIMIT 100")
-            return render_template_string(FORM,csrf=token,docs=cur.fetchall(),habilitado=bool(hash_credencial))
+                return redirect(url_for("declaracoes_livres", aba="pendencias" if acao == "criar" else "emitidas"))
+            aba = request.args.get("aba", "pendencias")
+            if aba not in {"nova", "pendencias", "emitidas"}:
+                abort(400)
+            cur.execute("SELECT COUNT(*) FILTER (WHERE codigo IS NULL) AS pendentes, COUNT(*) FILTER (WHERE codigo IS NOT NULL) AS emitidas FROM declaracoes_livres")
+            totais = cur.fetchone()
+            docs = []
+            if aba != "nova":
+                cur.execute("SELECT id,nome,titulo,corpo,data_referencia,codigo,aprovado_em FROM declaracoes_livres WHERE (codigo IS NULL) = %s ORDER BY id DESC LIMIT 100", (aba == "pendencias",))
+                docs = cur.fetchall()
+            return render_template_string(FORM,csrf=token,docs=docs,habilitado=bool(hash_credencial),aba=aba,pendentes=totais["pendentes"],emitidas=totais["emitidas"])
         except Exception:
             conn.rollback()
             raise
