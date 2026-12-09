@@ -1,0 +1,167 @@
+"""Declarações livres: rascunho privado, aprovação nominal e validação existente."""
+import hashlib
+import json
+import os
+import re
+import secrets
+from datetime import date, datetime, timedelta
+from zoneinfo import ZoneInfo
+from flask import abort, redirect, render_template_string, request, session, url_for
+from markupsafe import escape
+from werkzeug.security import check_password_hash
+
+TIPO = "declaracao"
+BASE = "https://sigeueducacional.com.br"
+RESPONSAVEL = "Tatiane R. L. Costa"
+CARGO = "Coordenação Acadêmica e Secretaria Geral — SIGEU Educacional"
+
+def init_declaracoes_livres(conn):
+    cur = conn.cursor()
+    cur.execute("""
+        CREATE TABLE IF NOT EXISTS declaracoes_livres (
+            id BIGSERIAL PRIMARY KEY,
+            nome TEXT NOT NULL,
+            cpf TEXT NOT NULL,
+            titulo TEXT NOT NULL,
+            corpo TEXT NOT NULL,
+            data_referencia DATE NOT NULL,
+            criado_em TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+            aprovado_em TIMESTAMPTZ,
+            aprovado_por TEXT,
+            codigo TEXT UNIQUE REFERENCES documentos_autenticados(codigo)
+        )
+    """)
+    cur.close()
+
+def cpf_valido(cpf):
+    if not re.fullmatch(r"[0-9]{11}", cpf) or len(set(cpf)) == 1:
+        return False
+    for n in (9, 10):
+        resto = sum(int(v) * peso for v, peso in zip(cpf[:n], range(n + 1, 1, -1))) % 11
+        if int(cpf[n]) != (0 if resto < 2 else 11 - resto):
+            return False
+    return True
+
+FORM = """<!doctype html><html lang="pt-BR"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Declarações — MEW</title><style>
+body{font:16px Arial;max-width:850px;margin:30px auto;padding:20px;color:#202124}
+label{display:block;margin:14px 0}input,textarea{display:block;width:100%;box-sizing:border-box;padding:10px;font:inherit}
+button{padding:11px 18px;background:#353b40;color:white;border:0;cursor:pointer}a{color:#354b60}
+article{border:1px solid #aaa;padding:15px;margin:12px 0}small{color:#555}
+</style><a href="/mew/gerenciar-documentos">Documentos</a>
+<h1>Declarações livres</h1><p>Rascunhos privados não geram validação pública. A aprovação nominal é registrada na data real.</p>
+<form method="post">
+<input type="hidden" name="csrf" value="{{csrf}}"><input type="hidden" name="acao" value="criar">
+<label>Nome completo<input name="nome" maxlength="200" required></label>
+<label>CPF (armazenado somente no registro privado)<input name="cpf" maxlength="14" required></label>
+<label>Título da declaração<input name="titulo" maxlength="180" required></label>
+<label>Data de referência da atividade<input type="date" name="data_referencia" required></label>
+<label>Texto da declaração (não inclua CPF ou outros dados privados no corpo)<textarea name="corpo" rows="7" maxlength="3500" required></textarea></label>
+<button>Salvar rascunho</button></form>
+<h2>Registros recentes</h2>{% for d in docs %}<article><b>{{d.titulo}}</b><p>{{d.nome}} · {{d.data_referencia}}</p>
+{% if d.codigo %}<p>Emitida: {{d.aprovado_em}}</p><a href="/validar-documento/{{d.codigo}}">Validar</a> · <a href="/ver-documento/{{d.codigo}}">Documento / imprimir PDF</a>
+{% else %}<p style="white-space:pre-wrap">{{d.corpo}}</p><p>Pendente de aprovação.</p>
+{% if habilitado %}<form method="post"><input type="hidden" name="csrf" value="{{csrf}}"><input type="hidden" name="acao" value="aprovar"><input type="hidden" name="id" value="{{d.id}}">
+<label><input style="display:inline;width:auto" type="checkbox" name="confirmar" required> Confirmo que revisei o conteúdo, tenho autoridade para aprovar e autorizo a divulgação do nome e do texto com CPF mascarado.</label>
+<label>Credencial pessoal da responsável (não compartilhada)<input type="password" name="credencial" required autocomplete="current-password"></label>
+<button>Aprovar e emitir</button></form>{% else %}<small>Emissão desabilitada até a configuração da credencial da responsável.</small>{% endif %}
+{% endif %}</article>{% endfor %}</html>"""
+
+def render_doc(d, codigo, qr, digest, agora):
+    from documentos_institucionais import _document_start, _document_end
+    nome = escape(d["nome"])
+    titulo = escape(d["titulo"])
+    corpo = "<br>".join(str(escape(x)) for x in d["corpo"].splitlines())
+    cpf = "***.***.***-" + d["cpf"][-2:]
+    referencia = d["data_referencia"].strftime("%d/%m/%Y")
+    emissao = agora.strftime("%d/%m/%Y %H:%M:%S %Z")
+    return _document_start(codigo) + f"""
+    <section class="sheet"><div class="content">
+      <div class="doc-header"><div class="doc-headtext"><strong>SIGEU Educacional</strong>Grupo Educacional Unificado</div></div>
+      <div class="title"><h1>DECLARAÇÃO</h1><h2>{titulo}</h2></div>
+      <table class="info-table"><tr><th>Participante</th><td>{nome}</td></tr>
+      <tr><th>CPF (mascarado)</th><td>{cpf}</td></tr>
+      <tr><th>Data de referência</th><td>{referencia}</td></tr></table>
+      <div class="section-title">Teor da declaração</div><p class="bodytext">{corpo}</p>
+      <p class="bodytext">Emissão registrada em {emissao}.</p>
+      <div class="validation-row"><div class="signature"><strong>{RESPONSAVEL}</strong>
+      <span class="role">{CARGO}</span><span class="electronic">Aprovação eletrônica registrada pelo sistema em {emissao}.</span></div>
+      <div class="auth-block"><img src="{qr}" alt="QR Code de validação"><div><b>Autenticação eletrônica</b><br>
+      Código: <span class="auth-code">{codigo}</span><br><div class="hash">SHA-256 dos dados de emissão: {digest}</div></div></div></div>
+    </div><div class="page-note"><span>SIGEU EDUCACIONAL</span><span>{codigo} • Página 1 de 1</span></div></section>
+    <button class="print-btn" style="position:fixed;bottom:20px;right:20px" onclick="window.print()">Imprimir / PDF</button>
+    <style>@media print{{.print-btn{{display:none}}}} .bodytext{{overflow-wrap:anywhere}}</style>
+    """ + _document_end()
+
+def registrar_declaracoes_livres(app, main):
+    @app.route("/mew/declaracoes-livres", methods=["GET", "POST"])
+    def declaracoes_livres():
+        if not session.get("mew_admin"):
+            return redirect("/mew/login")
+        token = session.setdefault("csrf_declaracoes_livres", secrets.token_urlsafe(32))
+        hash_credencial = os.environ.get("SIGEU_DECLARACAO_RESPONSAVEL_HASH", "")
+        conn = main.get_db_connection()
+        cur = conn.cursor()
+        try:
+            if request.method == "POST":
+                if not secrets.compare_digest(request.form.get("csrf", ""), token):
+                    abort(403)
+                acao = request.form.get("acao")
+                if acao == "criar":
+                    nome = request.form.get("nome", "").strip()
+                    cpf = re.sub(r"\D", "", request.form.get("cpf", ""))
+                    titulo = request.form.get("titulo", "").strip()
+                    corpo = request.form.get("corpo", "").strip()
+                    try:
+                        referencia = date.fromisoformat(request.form.get("data_referencia", ""))
+                    except ValueError:
+                        abort(400, "Data de referência inválida.")
+                    if not (1 <= len(nome) <= 200 and cpf_valido(cpf) and 1 <= len(titulo) <= 180 and 1 <= len(corpo) <= 1800):
+                        abort(400, "Campos inválidos. Limite do corpo: 1800 caracteres.")
+                    if cpf in re.sub(r"\D", "", corpo + titulo):
+                        abort(400, "Não inclua o CPF no texto público.")
+                    if referencia > datetime.now(ZoneInfo("America/Sao_Paulo")).date():
+                        abort(400, "Data de referência futura.")
+                    cur.execute("INSERT INTO declaracoes_livres (nome,cpf,titulo,corpo,data_referencia) VALUES (%s,%s,%s,%s,%s)", (nome,cpf,titulo,corpo,referencia))
+                elif acao == "aprovar":
+                    if not hash_credencial or not request.form.get("confirmar") or not check_password_hash(hash_credencial, request.form.get("credencial", "")):
+                        abort(403, "Aprovação pessoal não confirmada.")
+                    try:
+                        did = int(request.form.get("id", ""))
+                    except ValueError:
+                        abort(400)
+                    cur.execute("SELECT * FROM declaracoes_livres WHERE id=%s FOR UPDATE", (did,))
+                    row = cur.fetchone()
+                    if not row or row["codigo"]:
+                        abort(409, "Registro inexistente ou já emitido.")
+                    d = dict(row)
+                    agora = datetime.now(ZoneInfo("America/Sao_Paulo"))
+                    codigo = "DECL-" + secrets.token_hex(16).upper()
+                    qr = main.gerar_qrcode_base64(BASE + "/validar-documento/" + codigo)
+                    if not qr:
+                        raise RuntimeError("QR indisponível")
+                    payload = {"codigo":codigo,"nome":d["nome"],"cpf_mascarado":"***.***.***-"+d["cpf"][-2:],"titulo":d["titulo"],"corpo":d["corpo"],"data_referencia":str(d["data_referencia"]),"aprovado_por":RESPONSAVEL,"aprovado_em":agora.isoformat()}
+                    canonical = json.dumps(payload, ensure_ascii=False, sort_keys=True, separators=(",",":"))
+                    digest = hashlib.sha256(canonical.encode("utf-8")).hexdigest()
+                    html = render_doc(d, codigo, qr, digest, agora)
+                    emissao = agora.strftime("%d/%m/%Y %H:%M:%S")
+                    validade = (agora + timedelta(days=365*5)).strftime("%d/%m/%Y")
+                    meta = json.dumps({"origem":"declaracao_livre","hash_escopo":"dados_canonicos_emissao","dados_emissao":payload}, ensure_ascii=False)
+                    cur.execute("""INSERT INTO documentos_autenticados
+                      (codigo,codigo_autenticacao,aluno_nome,aluno_ra,tipo,tipo_documento,conteudo_html,data_geracao,qr_code,hash_documento,data_emissao,data_validade,metadados)
+                      VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)""",
+                      (codigo,codigo,d["nome"],"N/I",TIPO,TIPO,html,emissao,qr,digest,emissao,validade,meta))
+                    cur.execute("UPDATE declaracoes_livres SET codigo=%s,aprovado_em=%s,aprovado_por=%s WHERE id=%s",(codigo,agora,RESPONSAVEL,did))
+                else:
+                    abort(400)
+                conn.commit()
+                return redirect(url_for("declaracoes_livres"))
+            cur.execute("SELECT id,nome,titulo,corpo,data_referencia,codigo,aprovado_em FROM declaracoes_livres ORDER BY id DESC LIMIT 100")
+            return render_template_string(FORM,csrf=token,docs=cur.fetchall(),habilitado=bool(hash_credencial))
+        except Exception:
+            conn.rollback()
+            raise
+        finally:
+            cur.close()
+            conn.close()
