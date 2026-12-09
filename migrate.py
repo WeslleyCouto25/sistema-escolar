@@ -253,6 +253,8 @@ def ensure_extra_schema():
                 for name, columns in specs:
                     cur.execute(f"CREATE INDEX IF NOT EXISTS {name} ON {table} ({columns})")
 
+        from declaracoes_livres import init_declaracoes_livres
+        init_declaracoes_livres(conn)
         conn.commit()
     finally:
         try:

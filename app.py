@@ -7183,7 +7183,7 @@ def mew_gerenciar_documentos():
             d['envios'].append({'id':d['envio_id'],'status':d.get('status_envio'),'data_envio':d.get('data_envio'),'data_visualizacao':d.get('data_visualizacao'),'mensagem':d.get('mensagem')})
         documentos.append(d)
     conn.close()
-    categorias=[{'id':'historico','nome':'Histórico Escolar'},{'id':'declaracao_conclusao','nome':'Declaração de Conclusão'},{'id':'plano_ensino','nome':'Plano de Ensino'},{'id':'outros','nome':'Outros Documentos'}]
+    categorias=[{'id':'historico','nome':'Histórico Escolar'},{'id':'declaracao_conclusao','nome':'Declaração de Conclusão'},{'id':'declaracao','nome':'Declaração Livre'},{'id':'plano_ensino','nome':'Plano de Ensino'},{'id':'outros','nome':'Outros Documentos'}]
     return render_template("mew/gerenciar_documentos.html",alunos=alunos,documentos=documentos,categorias=categorias,total_documentos=total_documentos,documentos_enviados=documentos_enviados,documentos_visualizados=documentos_visualizados)
 
 
@@ -15137,6 +15137,9 @@ _registrar_painel_planos(app, _sigeu_sys.modules[__name__])
 
 from pre_matricula import registrar as _registrar_pre_matricula
 _registrar_pre_matricula(app, _sigeu_sys.modules[__name__])
+
+from declaracoes_livres import registrar_declaracoes_livres
+registrar_declaracoes_livres(app, _sigeu_sys.modules[__name__])
 
 if __name__ == "__main__":
     # Em desenvolvimento local, faz a mesma migração usada pelo Procfile do Render.
