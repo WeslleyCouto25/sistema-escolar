@@ -88,24 +88,28 @@ def validar(dados):
     docente = str(dados.get("docente") or "").strip()
     if len(docente) > 150:
         raise ValueError("Nome docente muito longo.")
-    campos = {k: _texto(dados.get(k), 2200 if k.startswith("bibliografia") else 1400) for k in CAMPOS}
+    campos = {k: _texto(dados.get(k), 2200 if k.startswith("bibliografia") else 1800) for k in CAMPOS}
     unidades = dados.get("unidades")
-    if not isinstance(unidades, list) or len(unidades) != 8:
-        raise ValueError("Informe exatamente oito unidades programáticas.")
+    if not isinstance(unidades, list) or not 4 <= len(unidades) <= 8:
+        raise ValueError("Informe de quatro a oito unidades programáticas; oito é o padrão.")
     limpas = []
     for u in unidades:
         if not isinstance(u, dict):
             raise ValueError("Unidade inválida.")
         titulo = _texto(u.get("titulo"), 120)
         topicos = u.get("topicos")
-        if not isinstance(topicos, list) or not 6 <= len(topicos) <= 8:
-            raise ValueError("Cada unidade precisa de seis a oito tópicos.")
+        if not isinstance(topicos, list) or not 5 <= len(topicos) <= 8:
+            raise ValueError("Cada unidade precisa de cinco a oito tópicos.")
         topicos = [_texto(t, 120) for t in topicos]
         if sum(map(len, topicos)) + len(titulo) > 650:
             raise ValueError("Unidade acima do limite de paginação institucional.")
         limpas.append({"titulo": titulo, "topicos": topicos})
-    if sum(len(campos[k]) for k in ("ementa","objetivo_geral","objetivos_especificos","habilidades")) > 2600:
+    if sum(len(campos[k]) for k in ("ementa","objetivo_geral","objetivos_especificos","habilidades")) > 4800:
         raise ValueError("Ementa e objetivos excedem a capacidade da página de identificação.")
+    for k in ("bibliografia_basica","bibliografia_complementar"):
+        refs = [x.strip() for x in campos[k].splitlines() if x.strip()]
+        if len(refs) != 5 or any(not re.search(r"\*\*[^*]+\*\*",x) for x in refs):
+            raise ValueError("Informe cinco livros por bibliografia, um por linha, com título entre **.")
     campos["unidades"] = limpas
     return nome, carga, valor, docente, campos
 
@@ -163,14 +167,26 @@ def publicar(servico, codigo):
     html = _html_documento(row,codigo,digest,qr,agora)
     pdf = render_html_to_pdf_bytes(html,base_url=BASE)
     reader = PdfReader(BytesIO(pdf))
-    if len(reader.pages) != 2:
-        raise ValueError(f"O modelo requer duas páginas; PDF gerou {len(reader.pages)}.")
-    texto = " ".join(" ".join((page.extract_text() or "").split()) for page in reader.pages)
+    if len(reader.pages) != 3:
+        raise ValueError(f"O modelo requer três páginas; PDF gerou {len(reader.pages)}.")
+    textos = [" ".join((page.extract_text() or "").split()) for page in reader.pages]
+    def normal(s):
+        return " ".join(s.replace("**","").split())
+    def conferir(pagina, item):
+        if normal(item) not in textos[pagina]:
+            raise ValueError("Falha de conferência na página " + str(pagina+1) + ": " + item[:90])
+    for k in ("ementa","objetivo_geral","objetivos_especificos","habilidades"):
+        conferir(0,row["conteudo"][k])
     for u in row["conteudo"]["unidades"]:
         for item in [u["titulo"], *u["topicos"]]:
-            if " ".join(item.split()) not in texto:
-                raise ValueError("Falha de conferência de texto no PDF: " + item[:90])
-    if codigo not in texto or digest not in texto.replace(" ", ""):
+            conferir(1,item)
+    for k in ("metodologia","avaliacao"):
+        conferir(1,row["conteudo"][k])
+    for k in ("bibliografia_basica","bibliografia_complementar"):
+        for item in row["conteudo"][k].splitlines():
+            if item.strip():
+                conferir(2,item)
+    if codigo not in textos[2] or digest not in textos[2].replace(" ", ""):
         raise ValueError("Autenticação ausente no PDF.")
     pdf_sha = hashlib.sha256(pdf).hexdigest()
 
@@ -306,13 +322,13 @@ def registrar(app, servico):
     @app.get("/planos-de-ensino/<codigo>")
     def disciplina_plano_publico(codigo):
         r=consulta("SELECT codigo,nome,carga_horaria,valor,status FROM disciplina_plano WHERE codigo=%s",(codigo,))
-        if r and r["status"]=="retirado" and codigo=="PE-POO-I-80H-20261211":
-            novo=consulta("SELECT codigo FROM disciplina_plano WHERE codigo=%s AND status='publicado'",("PE-POO-I-80H-20261211-V2",))
+        if r and r["status"]=="retirado" and codigo in ("PE-POO-I-80H-20261211","PE-POO-I-80H-20261211-V2"):
+            novo=consulta("SELECT codigo FROM disciplina_plano WHERE codigo=%s AND status='publicado'",("PE-POO-I-80H-20261211-V3",))
             if novo: return redirect(url_for("disciplina_plano_publico",codigo=novo["codigo"]),302)
         if not r or r["status"]!="publicado": abort(404)
         return render_template_string(PUBLIC_STYLE+"""<main class="catalog-shell"><div class="catalog-path"><a href="/">Início</a> / <a href="/planos-de-ensino">Catálogo de planos de ensino</a> / Disciplina</div>
         <div class="catalog-hero"><div class="catalog-accent"></div><div class="catalog-summary"><div><span class="catalog-kicker">DISCIPLINA EM OFERTA</span><h1>{{r.nome}}</h1><div class="catalog-facts"><span>{{r.carga_horaria}} HORAS</span><span>EDUCAÇÃO A DISTÂNCIA</span><span>PLANO AUTENTICADO</span></div><p>Consulte o plano de ensino e encaminhe-o à coordenação de sua instituição para análise de equivalência curricular antes da contratação.</p></div><aside class="catalog-price"><small>Valor ofertado por disciplina</small><strong>{{moeda(r.valor)}}</strong><a class="catalog-action green" href="https://wa.me/5521990020262?text={{('Olá! Gostaria de informações sobre a disciplina '+r.nome)|urlencode}}" target="_blank" rel="noopener">CONSULTAR CONTRATAÇÃO</a><a class="catalog-action outline" href="{{url_for('disciplina_plano_pdf',codigo=r.codigo)}}" target="_blank" rel="noopener">ABRIR PLANO EM PDF</a></aside></div></div>
-        <div class="catalog-document"><div class="catalog-document-head"><div><h2>Plano de ensino institucional</h2><p>Documento curricular · PDF de duas páginas · QR Code de validação</p></div><a class="catalog-action outline" href="{{url_for('disciplina_plano_validar',codigo=r.codigo)}}">Verificar autenticidade</a></div><iframe class="catalog-frame" title="Plano de ensino em PDF" src="{{url_for('disciplina_plano_pdf',codigo=r.codigo)}}#view=FitH"></iframe><p class="catalog-note">{{finalidade}}</p></div></main>"""+PUBLIC_FOOT,r=r,moeda=moeda,finalidade=FINALIDADE)
+        <div class="catalog-document"><div class="catalog-document-head"><div><h2>Plano de ensino institucional</h2><p>Documento curricular · PDF institucional · QR Code de validação</p></div><a class="catalog-action outline" href="{{url_for('disciplina_plano_validar',codigo=r.codigo)}}">Verificar autenticidade</a></div><iframe class="catalog-frame" title="Plano de ensino em PDF" src="{{url_for('disciplina_plano_pdf',codigo=r.codigo)}}#view=FitH"></iframe><p class="catalog-note">{{finalidade}}</p></div></main>"""+PUBLIC_FOOT,r=r,moeda=moeda,finalidade=FINALIDADE)
 
     @app.get("/planos-de-ensino/<codigo>/pdf")
     def disciplina_plano_pdf(codigo):
