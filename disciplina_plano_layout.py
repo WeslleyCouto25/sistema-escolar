@@ -88,7 +88,11 @@ def build_catalog_plan(row,codigo,digest,qr,agora,base,finalidade):
     table='<table class="info-table">'+''.join(f'<tr><th>{escape(k)}</th><td>{escape(v)}</td></tr>' for k,v in dados)+'</table>'
     p1=table+section("Ementa",para(t("ementa")))+section("Objetivos",para("<b>Geral:</b> "+t("objetivo_geral")+"<br><b>Específicos:</b> "+t("objetivos_especificos")))+section("Habilidades e competências",para(t("habilidades")))
     def refs(k):
-        return '<div class="catalog-refs">'+''.join(f'<div>{re.sub(r"\*\*(.*?)\*\*", r"<strong>\1</strong>", escape(x))}</div>' for x in _refs(c[k]))+'</div>'
+        linhas=[]
+        for x in _refs(c[k]):
+            marcado=re.sub(r"\*\*(.*?)\*\*",r"<strong>\1</strong>",escape(x))
+            linhas.append(f"<div>{marcado}</div>")
+        return '<div class="catalog-refs">'+''.join(linhas)+'</div>'
     p2=section("Conteúdo programático",grid(c["unidades"]))+section("Metodologia",para(t("metodologia")))+section("Avaliação da aprendizagem",para(t("avaliacao")))
     p3=section("Referências básicas",refs("bibliografia_basica"))+section("Referências complementares",refs("bibliografia_complementar"))
     link=f"{base}/planos-de-ensino/{codigo}/validar"
@@ -96,5 +100,5 @@ def build_catalog_plan(row,codigo,digest,qr,agora,base,finalidade):
     auth=re.sub(r'Emissão: \d{2}/\d{2}/\d{4} \d{2}:\d{2}', "Emissão: "+agora.strftime("%d/%m/%Y %H:%M"),auth,count=1)
     auth=auth.replace('<div class="hash">SHA-256:',f'<div>Validação: <a href="{link}">{link}</a></div><div class="hash">SHA-256:',1)
     assinatura='<div class="signature"><strong>Secretaria do Instituto de Educação Integrada SIGEU</strong><span class="electronic">Documento emitido e autenticado eletronicamente pelo SIGEU Educacional.</span></div>'
-    signoff=\'<div class="catalog-signoff">\'+section("Validação institucional",para(escape(finalidade)))+f\'<div class="validation-row">{assinatura}{auth}</div></div>\'
+    signoff='<div class="catalog-signoff">'+section("Validação institucional",para(escape(finalidade)))+f'<div class="validation-row">{assinatura}{auth}</div></div>'
     return '<!doctype html><html lang="pt-br"><head><meta charset="utf-8"><style>'+_base_css(codigo)+CSS+'</style></head><body>'+page(1,p1)+page(2,p2)+page(3,p3,signoff)+'</body></html>'
