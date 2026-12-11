@@ -77,6 +77,20 @@ def _texto(valor, limite):
         raise ValueError("Campo textual obrigatório ou acima do limite de tamanho.")
     return valor.strip()
 
+def _carga_unidade(unidade):
+    titulo = str(unidade.get("titulo") or "")
+    sufixo = re.search(r"\s+[—–-]\s*(\d+)\s*h\s*$", titulo, re.I)
+    carga = unidade.get("carga_horaria")
+    if carga is None:
+        if not sufixo:
+            raise ValueError("Informe a carga horária de cada unidade temática.")
+        carga = int(sufixo.group(1))
+    if isinstance(carga, bool) or not isinstance(carga, int) or carga <= 0:
+        raise ValueError("A carga horária de cada unidade deve ser um inteiro positivo.")
+    if sufixo and int(sufixo.group(1)) != carga:
+        raise ValueError("A carga horária do título diverge da carga informada.")
+    return carga
+
 def validar(dados):
     if not isinstance(dados, dict):
         raise ValueError("Informe um objeto JSON.")
@@ -90,8 +104,8 @@ def validar(dados):
         raise ValueError("Nome docente muito longo.")
     campos = {k: _texto(dados.get(k), 2200 if k.startswith("bibliografia") else 1800) for k in CAMPOS}
     unidades = dados.get("unidades")
-    if not isinstance(unidades, list) or not 4 <= len(unidades) <= 8:
-        raise ValueError("Informe de quatro a oito unidades programáticas; oito é o padrão.")
+    if not isinstance(unidades, list) or not 4 <= len(unidades) <= 10:
+        raise ValueError("Informe de quatro a dez unidades programáticas.")
     limpas = []
     for u in unidades:
         if not isinstance(u, dict):
@@ -103,7 +117,12 @@ def validar(dados):
         topicos = [_texto(t, 120) for t in topicos]
         if sum(map(len, topicos)) + len(titulo) > 650:
             raise ValueError("Unidade acima do limite de paginação institucional.")
-        limpas.append({"titulo": titulo, "topicos": topicos})
+        horas = _carga_unidade(u)
+        if not re.search(r"\s+[—–-]\s*\d+\s*h\s*$",titulo,re.I):
+            titulo += f" — {horas}h"
+        limpas.append({"titulo": titulo, "topicos": topicos, "carga_horaria": horas})
+    if sum(u["carga_horaria"] for u in limpas) != carga:
+        raise ValueError("A soma das cargas horárias das unidades precisa coincidir com a carga total.")
     if sum(len(campos[k]) for k in ("ementa","objetivo_geral","objetivos_especificos","habilidades")) > 4800:
         raise ValueError("Ementa e objetivos excedem a capacidade da página de identificação.")
     for k in ("bibliografia_basica","bibliografia_complementar"):
@@ -137,7 +156,7 @@ def _html_documento(row, codigo, digest, qr, agora):
 
 
 def publicar(servico, codigo):
-    from pdf_tools import render_html_to_pdf_bytes
+    from disciplina_plano_render import render_catalog_pdf
     from pypdf import PdfReader
     # A geração do PDF pode exceder idle_in_transaction_session_timeout.
     # Encerra a leitura antes da renderização e reabre a transação para persistir.
@@ -157,6 +176,8 @@ def publicar(servico, codigo):
     finally:
         conn.close()
 
+    if sum(_carga_unidade(u) for u in row["conteudo"]["unidades"]) != row["carga_horaria"]:
+        raise ValueError("A soma das cargas horárias das unidades diverge da carga total.")
     agora = datetime.now(ZoneInfo("America/Sao_Paulo"))
     material = {"codigo":codigo,"nome":row["nome"],"carga_horaria":row["carga_horaria"],
                 "docente":row["docente"],"conteudo":row["conteudo"],"emissao":agora.isoformat()}
@@ -165,7 +186,7 @@ def publicar(servico, codigo):
     if not qr:
         raise ValueError("QR Code não gerado.")
     html = _html_documento(row,codigo,digest,qr,agora)
-    pdf = render_html_to_pdf_bytes(html,base_url=BASE)
+    pdf = render_catalog_pdf(html,base_url=BASE)
     reader = PdfReader(BytesIO(pdf))
     if len(reader.pages) != 3:
         raise ValueError(f"O modelo requer três páginas; PDF gerou {len(reader.pages)}.")
@@ -326,8 +347,8 @@ def registrar(app, servico):
     @app.get("/planos-de-ensino/<codigo>")
     def disciplina_plano_publico(codigo):
         r=consulta("SELECT codigo,nome,carga_horaria,valor,status FROM disciplina_plano WHERE codigo=%s",(codigo,))
-        if r and r["status"]=="retirado" and codigo in ("PE-POO-I-80H-20261211","PE-POO-I-80H-20261211-V2"):
-            novo=consulta("SELECT codigo FROM disciplina_plano WHERE codigo=%s AND status='publicado'",("PE-POO-I-80H-20261211-V3",))
+        if r and r["status"]=="retirado" and codigo in ("PE-POO-I-80H-20261211","PE-POO-I-80H-20261211-V2","PE-POO-I-80H-20261211-V3"):
+            novo=consulta("SELECT codigo FROM disciplina_plano WHERE codigo=%s AND status='publicado'",("PE-POO-I-80H-20261211-V4",))
             if novo: return redirect(url_for("disciplina_plano_publico",codigo=novo["codigo"]),302)
         if not r or r["status"]!="publicado": abort(404)
         return render_template_string(PUBLIC_STYLE+"""<main class="catalog-shell"><div class="catalog-path"><a href="/">Início</a> / <a href="/planos-de-ensino">Catálogo de planos de ensino</a> / Disciplina</div>
@@ -392,7 +413,7 @@ def registrar(app, servico):
                 erro="Operação interrompida; consulte os logs. Nenhuma alteração parcial confirmada."
         rows=consulta("SELECT codigo,nome,carga_horaria,valor,docente,status,disciplina_id,conteudo FROM disciplina_plano ORDER BY id DESC",all=True)
         docentes=consulta("SELECT nome,confirmado FROM disciplina_plano_docentes ORDER BY nome",all=True)
-        modelo={"nome":"","carga_horaria":80,"valor":"799.90","docente":"","ementa":"","objetivo_geral":"","objetivos_especificos":"","habilidades":"","pre_requisitos":"Nenhum","enquadramento_curricular":"","metodologia":"","avaliacao":"","bibliografia_basica":"","bibliografia_complementar":"","unidades":[{"titulo":"","topicos":["","","","","",""]} for _ in range(8)]}
+        modelo={"nome":"","carga_horaria":80,"valor":"799.90","docente":"","ementa":"","objetivo_geral":"","objetivos_especificos":"","habilidades":"","pre_requisitos":"Nenhum","enquadramento_curricular":"","metodologia":"","avaliacao":"","bibliografia_basica":"","bibliografia_complementar":"","unidades":[{"titulo":"","carga_horaria":8,"topicos":["","","","","",""]} for _ in range(10)]}
         return render_template_string(ESTILO+CAB+"""<main><a href="/mew/dashboard">← Painel MEW</a><h1>Disciplinas com plano de ensino</h1><p>Catálogo independente. Publicar um plano não cria disciplina, vínculo docente ou matrícula.</p><p><a href="/planos-de-ensino" target="_blank">Abrir catálogo público</a></p>{% if erro %}<section class="erro">{{erro}}</section>{% endif %}
         <section><h2>CRIAR PLANO DE DISCIPLINA SIGEU</h2><p>Cole o conteúdo revisado em JSON. Não utiliza API paga. Os links provisórios são armazenados somente no catálogo.</p><form method="post"><input type="hidden" name="csrf" value="{{csrf}}"><input type="hidden" name="acao" value="criar"><textarea name="json" required>{{modelo}}</textarea><button>Salvar rascunho</button></form></section>
         <section><h2>Planos cadastrados</h2>{% for r in rows %}<article><b>{{r.nome}}</b> · {{r.carga_horaria}}h · {{moeda(r.valor)}} · {{r.status}}<p>Docente: {{r.docente or 'A designar'}} · {{r.codigo}}</p>
