@@ -381,6 +381,8 @@ def main():
     if os.getenv("SIGEU_LIBERAR_MATRICULA_HELI", "") == "1":
         from scripts.liberar_matricula_heli import executar as liberar_heli
         liberar_heli()
+    from disciplina_plano import migrar as migrar_disciplina_plano
+    migrar_disciplina_plano(get_db_connection)
     from course_editorial_smoke import smoke_editorial
     smoke_editorial()
     print("[MIGRATE] Banco conferido. DDL fora das requisições HTTP.", flush=True)
@@ -389,7 +391,7 @@ def main():
     with app.test_client() as client:
         with client.session_transaction() as sess:
             sess["mew_admin"] = True
-        rotas = ["/mew/dashboard", "/mew/alunos", "/mew/disciplinas"]
+        rotas = ["/mew/dashboard", "/mew/alunos", "/mew/disciplinas", "/mew/disciplinas-plano", "/planos-de-ensino"]
         if initial:
             for aluno_id in initial["student_ids"]:
                 rotas.extend([
