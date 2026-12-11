@@ -72,7 +72,7 @@ def build_catalog_plan(row,codigo,digest,qr,agora,base,finalidade):
         rows=[]
         for i in range(0,len(unidades),2):
             a=unit(unidades[i]);b=unit(unidades[i+1]) if i+1<len(unidades) else ""
-            rows.append(f"<tr><td>{a}</td><td>{b}</td></tr>")
+            rows.append(f"<tr><td>{a}</td><td>{b}</td></tr>" if b else f'<tr><td colspan="2" style="width:100%;padding-right:0">{a}</td></tr>')
         return '<table class="unit-pair">'+''.join(rows)+'</table>'
     def page(n,body,signoff=""):
         cls=("catalog-first","catalog-second","catalog-third")[n-1]
@@ -93,7 +93,7 @@ def build_catalog_plan(row,codigo,digest,qr,agora,base,finalidade):
             marcado=re.sub(r"\*\*(.*?)\*\*",r"<strong>\1</strong>",escape(x))
             linhas.append(f"<div>{marcado}</div>")
         return '<div class="catalog-refs">'+''.join(linhas)+'</div>'
-    p2=section("Conteúdo programático",grid(c["unidades"]))+section("Metodologia",para(t("metodologia")))+section("Avaliação da aprendizagem",para(t("avaliacao")))
+    p2=section("Conteúdo programático",grid(c["unidades"]))+section("Metodologia",para(t("metodologia")))+section("Avaliação da aprendizagem",para(t("avaliacao")))+'<div id="catalog-page2-end" style="height:1px;margin:0;padding:0"></div>'
     p3=section("Referências básicas",refs("bibliografia_basica"))+section("Referências complementares",refs("bibliografia_complementar"))
     link=f"{base}/planos-de-ensino/{codigo}/validar"
     auth=_auth(codigo,qr,digest)

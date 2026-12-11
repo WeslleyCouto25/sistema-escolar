@@ -2,8 +2,8 @@
 import json
 from pathlib import Path
 
-CODIGOS_ANTERIORES = ("PE-POO-I-80H-20261211", "PE-POO-I-80H-20261211-V2")
-CODIGO = "PE-POO-I-80H-20261211-V3"
+CODIGOS_ANTERIORES = ("PE-POO-I-80H-20261211", "PE-POO-I-80H-20261211-V2", "PE-POO-I-80H-20261211-V3")
+CODIGO = "PE-POO-I-80H-20261211-V4"
 
 def emitir():
     import app as servico
@@ -33,7 +33,7 @@ def emitir():
         row = cur.fetchone()
         if row["status"] == "publicado" and row["bytes"] and row["hash_pdf"]:
             cur.execute("""UPDATE disciplina_plano SET status='retirado',documento_pdf=NULL
-                        WHERE codigo IN (%s,%s) AND status='publicado' AND disciplina_id IS NULL""",CODIGOS_ANTERIORES)
+                        WHERE codigo IN (%s,%s,%s) AND status='publicado' AND disciplina_id IS NULL""",CODIGOS_ANTERIORES)
             conn.commit()
         print("[SIGEU POO PLAN] codigo=%s status=%s bytes=%s sha256=%s disciplina_id=%s" %
               (CODIGO,row["status"],row["bytes"],row["hash_pdf"],row["disciplina_id"]), flush=True)
