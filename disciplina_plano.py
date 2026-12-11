@@ -90,16 +90,16 @@ def validar(dados):
         raise ValueError("Nome docente muito longo.")
     campos = {k: _texto(dados.get(k), 2200 if k.startswith("bibliografia") else 1400) for k in CAMPOS}
     unidades = dados.get("unidades")
-    if not isinstance(unidades, list) or not 4 <= len(unidades) <= 8:
-        raise ValueError("Informe de quatro a oito unidades programáticas.")
+    if not isinstance(unidades, list) or len(unidades) != 8:
+        raise ValueError("Informe exatamente oito unidades programáticas.")
     limpas = []
     for u in unidades:
         if not isinstance(u, dict):
             raise ValueError("Unidade inválida.")
         titulo = _texto(u.get("titulo"), 120)
         topicos = u.get("topicos")
-        if not isinstance(topicos, list) or not 2 <= len(topicos) <= 8:
-            raise ValueError("Cada unidade precisa de dois a oito tópicos.")
+        if not isinstance(topicos, list) or not 6 <= len(topicos) <= 8:
+            raise ValueError("Cada unidade precisa de seis a oito tópicos.")
         topicos = [_texto(t, 120) for t in topicos]
         if sum(map(len, topicos)) + len(titulo) > 650:
             raise ValueError("Unidade acima do limite de paginação institucional.")
@@ -128,41 +128,9 @@ def criar(get_db, dados):
         conn.close()
 
 def _html_documento(row, codigo, digest, qr, agora):
-    from documentos_institucionais import build_plan, _signature
-    c = row["conteudo"]
-    def plain(k):
-        return "<p>" + escape(c[k]).replace("\n", "<br>") + "</p>"
-    html = build_plan(disciplina=row["nome"],codigo=codigo,hash_documento=digest,
-        carga_horaria=f'{row["carga_horaria"]} horas',modalidade="EaD",
-        docente=row["docente"] or "A designar pela coordenação acadêmica",
-        data_formatada=agora.strftime("%d/%m/%Y"),qr_code=qr,
-        ementa=plain("ementa"),objetivo_geral=plain("objetivo_geral"),
-        objetivos_especificos=plain("objetivos_especificos"),habilidades=plain("habilidades"),
-        pre_requisitos=c["pre_requisitos"],enquadramento_curricular=c["enquadramento_curricular"],
-        metodologia_html=plain("metodologia"),avaliacao_html=plain("avaliacao"),
-        bibliografia_basica=c["bibliografia_basica"],
-        bibliografia_complementar=c["bibliografia_complementar"],
-        unidades=c["unidades"],numero_unidades=len(c["unidades"]))
-    assinatura = _signature(codigo)
-    if assinatura not in html:
-        raise ValueError("Bloco institucional não localizado; emissão interrompida.")
-    html = html.replace(assinatura, '''<div class="signature">
-      <strong>Secretaria do Instituto de Educação Integrada SIGEU</strong>
-      <span class="role">Secretaria institucional • SIGEU Educacional</span>
-      <span class="electronic">Documento emitido e autenticado eletronicamente pelo SIGEU Educacional.</span>
-    </div>''')
-    html = re.sub(r'<div class="cert-box">.*?</div>', '<div class="cert-box"><b>DOCUMENTO CURRICULAR</b><strong>SIGEU EDUCACIONAL</strong>Plano de ensino para análise de equivalência</div>', html, flags=re.S)
-    html = html.replace("SIGEU Educacional / FACOP Certificadora", "SIGEU Educacional")
-    html = html.replace("FACOP Certificadora e SIGEU Educacional", "SIGEU Educacional")
-    html = html.replace("Grupo Educacional Unificado / Faculdade do Centro Oeste Paulista LTDA - Certificadora", "Instituto de Educação Integrada SIGEU")
-    html = html.replace("SIGEU EDUCACIONAL / FACOP CERTIFICADORA • GRUPO EDUCACIONAL UNIFICADO / FACULDADE DO CENTRO OESTE PAULISTA LTDA - CERTIFICADORA", "SIGEU EDUCACIONAL • INSTITUTO DE EDUCAÇÃO INTEGRADA")
-    html = re.sub(r'Plano emitido em .*?Código de autenticação, QR Code e hash permitem a conferência eletrônica do documento\.', escape(FINALIDADE), html, count=1, flags=re.S)
-    html = re.sub(r'Emissão: \d{2}/\d{2}/\d{4} \d{2}:\d{2}', "Emissão: " + agora.strftime("%d/%m/%Y %H:%M"), html, count=1)
-    link = f"{BASE}/planos-de-ensino/{codigo}/validar"
-    html = html.replace('<div class="hash">SHA-256:', f'<div>Validação: <a href="{link}">{link}</a></div><div class="hash">SHA-256:',1)
-    if FINALIDADE not in html or link not in html or codigo not in html or digest not in html:
-        raise ValueError("Não foi possível conferir os campos de autenticidade.")
-    return html
+    from disciplina_plano_layout import build_catalog_plan
+    return build_catalog_plan(row,codigo,digest,qr,agora,BASE,FINALIDADE)
+
 
 def publicar(servico, codigo):
     from pdf_tools import render_html_to_pdf_bytes
@@ -195,8 +163,15 @@ def publicar(servico, codigo):
     html = _html_documento(row,codigo,digest,qr,agora)
     pdf = render_html_to_pdf_bytes(html,base_url=BASE)
     reader = PdfReader(BytesIO(pdf))
-    if len(reader.pages) != 4:
-        raise ValueError(f"O modelo requer quatro páginas; PDF gerou {len(reader.pages)}.")
+    if len(reader.pages) != 2:
+        raise ValueError(f"O modelo requer duas páginas; PDF gerou {len(reader.pages)}.")
+    texto = " ".join(" ".join((page.extract_text() or "").split()) for page in reader.pages)
+    for u in row["conteudo"]["unidades"]:
+        for item in [u["titulo"], *u["topicos"]]:
+            if " ".join(item.split()) not in texto:
+                raise ValueError("Falha de conferência de texto no PDF: " + item[:90])
+    if codigo not in texto or digest not in texto.replace(" ", ""):
+        raise ValueError("Autenticação ausente no PDF.")
     pdf_sha = hashlib.sha256(pdf).hexdigest()
 
     conn = servico.get_db_connection()
@@ -272,6 +247,35 @@ small,.muted{color:#586776}.grid{display:grid;grid-template-columns:repeat(auto-
 @media(max-width:680px){iframe{height:650px}h1{font-size:23px}section{padding:15px}}
 </style>"""
 CAB = """<header><img src="/static/img/logo_declaracao.png" alt="SIGEU"><div><b>SIGEU Educacional</b><br><small style="color:white">Instituto de Educação Integrada</small></div></header>"""
+PUBLIC_STYLE = """<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Planos de ensino | Instituto SIGEduc</title><link rel="icon" href="{{url_for('static',filename='img/favicon.ico')}}"><link rel="stylesheet" href="{{url_for('static',filename='css/public_polish.css')}}"><style>
+body{margin:0;font:15px Arial,Helvetica,sans-serif;color:#20262a;background:#eef1f3}
+.catalog-shell{max-width:1240px;margin:auto;padding:28px 20px 12px;min-height:65vh}
+.catalog-path{font-size:12px;color:#657078;margin:0 0 17px}
+.catalog-path a{color:#46545b;text-decoration:none}
+.catalog-hero{background:#fff;border:1px solid #d7dde1;border-radius:20px 5px 20px 5px;overflow:hidden;box-shadow:0 12px 35px rgba(31,39,44,.07)}
+.catalog-accent{height:5px;background:linear-gradient(90deg,#ef5777,#9f285d,#5c3b8c,#3157b7,#0ba6b5,#ef7627)}
+.catalog-summary{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:28px;padding:30px 32px}
+.catalog-kicker{font-size:11px;font-weight:800;letter-spacing:1px;color:#197044;background:#e7f6ee;padding:7px 12px;display:inline-block;border-radius:8px 3px}
+.catalog-summary h1{font-size:clamp(23px,3vw,32px);line-height:1.18;margin:13px 0;color:#30363a}
+.catalog-facts{display:flex;gap:9px;flex-wrap:wrap;margin:15px 0}
+.catalog-facts span{background:#f2f4f5;border:1px solid #e1e5e8;border-radius:8px 3px;padding:8px 11px;font-size:12px;font-weight:700}
+.catalog-summary p{font-size:13px;line-height:1.5;color:#58656c;margin:8px 0}
+.catalog-price{border-left:1px solid #d7dde1;padding-left:24px;display:flex;flex-direction:column;justify-content:center;gap:9px}
+.catalog-price small{color:#657078;font-size:12px}.catalog-price strong{font-size:32px;color:#187647;line-height:1.15}
+.catalog-action{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;background:#30363a;color:#fff;font-weight:800;padding:11px 15px;border-radius:9px 3px;font-size:13px}
+.catalog-action.green{background:#15834d}.catalog-action.outline{background:#fff;color:#30363a;border:1px solid #d7dde1}
+.catalog-document{margin-top:20px;background:white;border:1px solid #d7dde1;border-radius:16px 4px;overflow:hidden}
+.catalog-document-head{padding:20px 25px;background:#f8f9fa;border-bottom:1px solid #d7dde1;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.catalog-document-head h2{font-size:18px;margin:0 0 5px}.catalog-document-head p{font-size:12px;color:#657078;margin:0}
+.catalog-frame{display:block;width:100%;height:1080px;border:0;background:#eef1f3}
+.catalog-note{font-size:12px;color:#657078;line-height:1.55;margin:0;padding:15px 25px;border-top:1px solid #d7dde1}
+.catalog-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:20px}
+.catalog-list article{background:white;border:1px solid #d7dde1;padding:24px;border-radius:16px 4px}
+.catalog-list h2{font-size:19px;line-height:1.3}
+@media(max-width:700px){.catalog-shell{padding:18px 12px}.catalog-summary{grid-template-columns:1fr;padding:20px;gap:14px}.catalog-price{border-left:0;border-top:1px solid #d7dde1;padding:14px 0 0}.catalog-frame{height:720px}.catalog-document-head{padding:16px}.catalog-note{padding:14px}}
+</style></head><body>{% include '_public_header.html' %}"""
+PUBLIC_FOOT = """{% include '_public_footer.html' %}</body></html>"""
+
 def moeda(v):
     return "R$ " + f"{v:,.2f}".replace(",","X").replace(".",",").replace("X",".")
 
@@ -297,15 +301,18 @@ def registrar(app, servico):
     @app.get("/planos-de-ensino")
     def disciplina_plano_index():
         rows=consulta("SELECT codigo,nome,carga_horaria,valor FROM disciplina_plano WHERE status='publicado' ORDER BY nome",all=True)
-        return render_template_string(ESTILO+CAB+"""<main><section><h1>Planos de ensino | Disciplinas isoladas</h1><p>Consulte as propostas curriculares disponíveis para análise de equivalência acadêmica.</p></section>
-        <div class="grid">{% for r in rows %}<article><span class="oferta">DISCIPLINA EM OFERTA</span><h2>{{r.nome}}</h2><p>{{r.carga_horaria}} horas · EaD</p><p class="preco">{{moeda(r.valor)}}</p><a class="btn" href="{{url_for('disciplina_plano_publico',codigo=r.codigo)}}">Consultar plano</a></article>{% else %}<article>Nenhum plano publicado no momento.</article>{% endfor %}</div></main>""",rows=rows,moeda=moeda)
+        return render_template_string(PUBLIC_STYLE+"""<main class="catalog-shell"><div class="catalog-path"><a href="/">Início</a> / Disciplinas isoladas / Planos de ensino</div><div class="catalog-hero"><div class="catalog-accent"></div><div class="catalog-summary"><div><span class="catalog-kicker">CATÁLOGO ACADÊMICO</span><h1>Planos de ensino | Disciplinas isoladas</h1><p>Consulte o conteúdo curricular, carga horária e documentação institucional antes da contratação.</p></div></div></div><div class="catalog-list">{% for r in rows %}<article><span class="catalog-kicker">DISCIPLINA EM OFERTA</span><h2>{{r.nome}}</h2><p>{{r.carga_horaria}} horas · EaD</p><p><strong>{{moeda(r.valor)}}</strong></p><a class="catalog-action" href="{{url_for('disciplina_plano_publico',codigo=r.codigo)}}">Consultar plano de ensino</a></article>{% else %}<article>Nenhum plano publicado no momento.</article>{% endfor %}</div></main>"""+PUBLIC_FOOT,rows=rows,moeda=moeda)
 
     @app.get("/planos-de-ensino/<codigo>")
     def disciplina_plano_publico(codigo):
         r=consulta("SELECT codigo,nome,carga_horaria,valor,status FROM disciplina_plano WHERE codigo=%s",(codigo,))
+        if r and r["status"]=="retirado" and codigo=="PE-POO-I-80H-20261211":
+            novo=consulta("SELECT codigo FROM disciplina_plano WHERE codigo=%s AND status='publicado'",("PE-POO-I-80H-20261211-V2",))
+            if novo: return redirect(url_for("disciplina_plano_publico",codigo=novo["codigo"]),302)
         if not r or r["status"]!="publicado": abort(404)
-        return render_template_string(ESTILO+CAB+"""<main><a href="/planos-de-ensino">← Catálogo de planos</a><section><span class="oferta">DISCIPLINA EM OFERTA</span><h1>{{r.nome}}</h1><p><b>{{r.carga_horaria}} horas</b> · Educação a distância · Plano curricular autenticado</p><p class="preco">{{moeda(r.valor)}}</p><p>Valor ofertado por disciplina. Consulte as condições de contratação e confirme previamente o aproveitamento junto à sua instituição de ensino. A oferta não garante equivalência ou antecipação de períodos.</p><a class="btn" href="/disciplinas-isoladas">Consultar contratação</a> <a class="btn" href="{{url_for('disciplina_plano_pdf',codigo=r.codigo)}}">Abrir PDF</a></section>
-        <section><h2>Plano de ensino institucional</h2><p>{{finalidade}}</p><p><a href="{{url_for('disciplina_plano_validar',codigo=r.codigo)}}">Verificar autenticidade</a></p><iframe title="Plano de ensino em PDF" src="{{url_for('disciplina_plano_pdf',codigo=r.codigo)}}"></iframe></section></main>""",r=r,moeda=moeda,finalidade=FINALIDADE)
+        return render_template_string(PUBLIC_STYLE+"""<main class="catalog-shell"><div class="catalog-path"><a href="/">Início</a> / <a href="/planos-de-ensino">Catálogo de planos de ensino</a> / Disciplina</div>
+        <div class="catalog-hero"><div class="catalog-accent"></div><div class="catalog-summary"><div><span class="catalog-kicker">DISCIPLINA EM OFERTA</span><h1>{{r.nome}}</h1><div class="catalog-facts"><span>{{r.carga_horaria}} HORAS</span><span>EDUCAÇÃO A DISTÂNCIA</span><span>PLANO AUTENTICADO</span></div><p>Consulte o plano de ensino e encaminhe-o à coordenação de sua instituição para análise de equivalência curricular antes da contratação.</p></div><aside class="catalog-price"><small>Valor ofertado por disciplina</small><strong>{{moeda(r.valor)}}</strong><a class="catalog-action green" href="https://wa.me/5521990020262?text={{('Olá! Gostaria de informações sobre a disciplina '+r.nome)|urlencode}}" target="_blank" rel="noopener">CONSULTAR CONTRATAÇÃO</a><a class="catalog-action outline" href="{{url_for('disciplina_plano_pdf',codigo=r.codigo)}}" target="_blank" rel="noopener">ABRIR PLANO EM PDF</a></aside></div></div>
+        <div class="catalog-document"><div class="catalog-document-head"><div><h2>Plano de ensino institucional</h2><p>Documento curricular · PDF de duas páginas · QR Code de validação</p></div><a class="catalog-action outline" href="{{url_for('disciplina_plano_validar',codigo=r.codigo)}}">Verificar autenticidade</a></div><iframe class="catalog-frame" title="Plano de ensino em PDF" src="{{url_for('disciplina_plano_pdf',codigo=r.codigo)}}#view=FitH"></iframe><p class="catalog-note">{{finalidade}}</p></div></main>"""+PUBLIC_FOOT,r=r,moeda=moeda,finalidade=FINALIDADE)
 
     @app.get("/planos-de-ensino/<codigo>/pdf")
     def disciplina_plano_pdf(codigo):
@@ -320,7 +327,7 @@ def registrar(app, servico):
         r=consulta("SELECT nome,codigo,carga_horaria,status,emitido_em,hash_conteudo,hash_pdf,documento_pdf FROM disciplina_plano WHERE codigo=%s",(codigo,))
         if not r or r["status"]=="rascunho": abort(404)
         valido=bool(r["status"]=="publicado" and r["documento_pdf"] and hmac.compare_digest(hashlib.sha256(bytes(r["documento_pdf"])).hexdigest(),r["hash_pdf"]))
-        return render_template_string(ESTILO+CAB+"""<main><section><h1>Validação de plano de ensino</h1><h2 class="{{'ok' if valido else 'erro'}}">{{'Registro institucional localizado e PDF íntegro' if valido else 'Documento indisponível ou retirado'}}</h2><p>{{r.nome}} · {{r.carga_horaria}} horas</p><p>Protocolo: {{r.codigo}}<br>Emissão: {{r.emitido_em}}</p><p style="overflow-wrap:anywhere">SHA-256 do conteúdo: {{r.hash_conteudo}}<br>SHA-256 do PDF: {{r.hash_pdf}}</p><p>{{finalidade}}</p><p>Autenticação por registro institucional, código e conferência de integridade; não equivale a assinatura digital qualificada ICP-Brasil.</p>{% if valido %}<a class="btn" href="{{url_for('disciplina_plano_pdf',codigo=r.codigo)}}">Conferir documento original</a>{% endif %}</section></main>""",r=r,valido=valido,finalidade=FINALIDADE),200 if valido else 410
+        return render_template_string(PUBLIC_STYLE+"""<main class="catalog-shell"><div class="catalog-document"><div style="padding:25px"><h1>Validação de plano de ensino</h1><h2 class="{{'ok' if valido else 'erro'}}">{{'Registro institucional localizado e PDF íntegro' if valido else 'Documento indisponível ou retirado'}}</h2><p>{{r.nome}} · {{r.carga_horaria}} horas</p><p>Protocolo: {{r.codigo}}<br>Emissão: {{r.emitido_em}}</p><p style="overflow-wrap:anywhere">SHA-256 do conteúdo: {{r.hash_conteudo}}<br>SHA-256 do PDF: {{r.hash_pdf}}</p><p>{{finalidade}}</p><p>Autenticação por registro institucional, código e conferência de integridade; não equivale a assinatura digital qualificada ICP-Brasil.</p>{% if valido %}<a class="catalog-action" href="{{url_for('disciplina_plano_pdf',codigo=r.codigo)}}">Conferir documento original</a>{% endif %}</div></div></main>"""+PUBLIC_FOOT,r=r,valido=valido,finalidade=FINALIDADE),200 if valido else 410
 
     @app.route("/mew/disciplinas-plano",methods=["GET","POST"])
     def disciplina_plano_admin():
@@ -365,7 +372,7 @@ def registrar(app, servico):
                 erro="Operação interrompida; consulte os logs. Nenhuma alteração parcial confirmada."
         rows=consulta("SELECT codigo,nome,carga_horaria,valor,docente,status,disciplina_id,conteudo FROM disciplina_plano ORDER BY id DESC",all=True)
         docentes=consulta("SELECT nome,confirmado FROM disciplina_plano_docentes ORDER BY nome",all=True)
-        modelo={"nome":"","carga_horaria":80,"valor":"799.90","docente":"","ementa":"","objetivo_geral":"","objetivos_especificos":"","habilidades":"","pre_requisitos":"Nenhum","enquadramento_curricular":"","metodologia":"","avaliacao":"","bibliografia_basica":"","bibliografia_complementar":"","unidades":[{"titulo":"","topicos":["",""]} for _ in range(8)]}
+        modelo={"nome":"","carga_horaria":80,"valor":"799.90","docente":"","ementa":"","objetivo_geral":"","objetivos_especificos":"","habilidades":"","pre_requisitos":"Nenhum","enquadramento_curricular":"","metodologia":"","avaliacao":"","bibliografia_basica":"","bibliografia_complementar":"","unidades":[{"titulo":"","topicos":["","","","","",""]} for _ in range(8)]}
         return render_template_string(ESTILO+CAB+"""<main><a href="/mew/dashboard">← Painel MEW</a><h1>Disciplinas com plano de ensino</h1><p>Catálogo independente. Publicar um plano não cria disciplina, vínculo docente ou matrícula.</p><p><a href="/planos-de-ensino" target="_blank">Abrir catálogo público</a></p>{% if erro %}<section class="erro">{{erro}}</section>{% endif %}
         <section><h2>CRIAR PLANO DE DISCIPLINA SIGEU</h2><p>Cole o conteúdo revisado em JSON. Não utiliza API paga. Os links provisórios são armazenados somente no catálogo.</p><form method="post"><input type="hidden" name="csrf" value="{{csrf}}"><input type="hidden" name="acao" value="criar"><textarea name="json" required>{{modelo}}</textarea><button>Salvar rascunho</button></form></section>
         <section><h2>Planos cadastrados</h2>{% for r in rows %}<article><b>{{r.nome}}</b> · {{r.carga_horaria}}h · {{moeda(r.valor)}} · {{r.status}}<p>Docente: {{r.docente or 'A designar'}} · {{r.codigo}}</p>
