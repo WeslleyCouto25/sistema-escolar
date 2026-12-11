@@ -15141,6 +15141,9 @@ _registrar_pre_matricula(app, _sigeu_sys.modules[__name__])
 from declaracoes_livres import registrar_declaracoes_livres
 registrar_declaracoes_livres(app, _sigeu_sys.modules[__name__])
 
+from disciplina_plano import registrar as _registrar_disciplina_plano
+_registrar_disciplina_plano(app, _sigeu_sys.modules[__name__])
+
 if __name__ == "__main__":
     # Em desenvolvimento local, faz a mesma migração usada pelo Procfile do Render.
     init_db()
