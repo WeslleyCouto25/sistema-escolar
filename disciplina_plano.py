@@ -169,9 +169,13 @@ def publicar(servico, codigo):
     reader = PdfReader(BytesIO(pdf))
     if len(reader.pages) != 3:
         raise ValueError(f"O modelo requer três páginas; PDF gerou {len(reader.pages)}.")
-    textos = [" ".join((page.extract_text() or "").split()) for page in reader.pages]
+    import unicodedata
     def normal(s):
-        return " ".join(s.replace("**","").split())
+        # Quebras de linha dentro de títulos hifenizados e espaços entre
+        # fontes regulares/negrito são artefatos da extração, não do conteúdo.
+        return "".join(ch for ch in unicodedata.normalize("NFKC",s.replace("**",""))
+                       if not ch.isspace() and unicodedata.category(ch) != "Cf")
+    textos = [normal(page.extract_text() or "") for page in reader.pages]
     def conferir(pagina, item):
         if normal(item) not in textos[pagina]:
             raise ValueError("Falha de conferência na página " + str(pagina+1) + ": " + item[:90])
@@ -186,7 +190,7 @@ def publicar(servico, codigo):
         for item in row["conteudo"][k].splitlines():
             if item.strip():
                 conferir(2,item)
-    if codigo not in textos[2] or digest not in textos[2].replace(" ", ""):
+    if normal(codigo) not in textos[2] or normal(digest) not in textos[2]:
         raise ValueError("Autenticação ausente no PDF.")
     pdf_sha = hashlib.sha256(pdf).hexdigest()
 
