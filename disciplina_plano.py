@@ -167,39 +167,64 @@ def _html_documento(row, codigo, digest, qr, agora):
 def publicar(servico, codigo):
     from pdf_tools import render_html_to_pdf_bytes
     from pypdf import PdfReader
+    # A geração do PDF pode exceder idle_in_transaction_session_timeout.
+    # Encerra a leitura antes da renderização e reabre a transação para persistir.
     conn = servico.get_db_connection()
     try:
         cur = conn.cursor()
-        cur.execute("SELECT * FROM disciplina_plano WHERE codigo=%s FOR UPDATE",(codigo,))
+        cur.execute("SELECT * FROM disciplina_plano WHERE codigo=%s",(codigo,))
         row = cur.fetchone()
         if not row or row["status"] != "rascunho":
             raise ValueError("Somente rascunhos podem ser emitidos.")
+        row = dict(row)
         if row["docente"]:
             cur.execute("SELECT 1 FROM disciplina_plano_docentes WHERE nome=%s AND confirmado=TRUE",(row["docente"],))
             if not cur.fetchone():
                 raise ValueError("Confirme a autorização do docente no cadastro de referência ou deixe o campo vazio.")
-        agora = datetime.now(ZoneInfo("America/Sao_Paulo"))
-        material = {"codigo":codigo,"nome":row["nome"],"carga_horaria":row["carga_horaria"],
-                    "docente":row["docente"],"conteudo":row["conteudo"],"emissao":agora.isoformat()}
-        digest = hashlib.sha256(json.dumps(material,sort_keys=True,ensure_ascii=False).encode()).hexdigest()
-        qr = servico.gerar_qrcode_base64(f"{BASE}/planos-de-ensino/{codigo}/validar")
-        if not qr:
-            raise ValueError("QR Code não gerado.")
-        html = _html_documento(row,codigo,digest,qr,agora)
-        pdf = render_html_to_pdf_bytes(html,base_url=BASE)
-        reader = PdfReader(BytesIO(pdf))
-        if len(reader.pages) != 4:
-            raise ValueError(f"O modelo requer quatro páginas; PDF gerou {len(reader.pages)}.")
-        pdf_sha = hashlib.sha256(pdf).hexdigest()
+        conn.commit()
+    finally:
+        conn.close()
+
+    agora = datetime.now(ZoneInfo("America/Sao_Paulo"))
+    material = {"codigo":codigo,"nome":row["nome"],"carga_horaria":row["carga_horaria"],
+                "docente":row["docente"],"conteudo":row["conteudo"],"emissao":agora.isoformat()}
+    digest = hashlib.sha256(json.dumps(material,sort_keys=True,ensure_ascii=False).encode()).hexdigest()
+    qr = servico.gerar_qrcode_base64(f"{BASE}/planos-de-ensino/{codigo}/validar")
+    if not qr:
+        raise ValueError("QR Code não gerado.")
+    html = _html_documento(row,codigo,digest,qr,agora)
+    pdf = render_html_to_pdf_bytes(html,base_url=BASE)
+    reader = PdfReader(BytesIO(pdf))
+    if len(reader.pages) != 4:
+        raise ValueError(f"O modelo requer quatro páginas; PDF gerou {len(reader.pages)}.")
+    pdf_sha = hashlib.sha256(pdf).hexdigest()
+
+    conn = servico.get_db_connection()
+    try:
+        cur = conn.cursor()
+        cur.execute("SELECT * FROM disciplina_plano WHERE codigo=%s FOR UPDATE",(codigo,))
+        atual = cur.fetchone()
+        if not atual or atual["status"] != "rascunho":
+            raise ValueError("O estado do plano mudou durante a geração; nenhuma versão foi sobrescrita.")
+        if any(atual[k] != row[k] for k in ("nome","carga_horaria","docente","conteudo","valor")):
+            raise ValueError("O conteúdo mudou durante a geração; emita novamente.")
+        if atual["docente"]:
+            cur.execute("SELECT 1 FROM disciplina_plano_docentes WHERE nome=%s AND confirmado=TRUE",(atual["docente"],))
+            if not cur.fetchone():
+                raise ValueError("A autorização docente mudou durante a geração.")
         cur.execute("""UPDATE disciplina_plano SET status='publicado',documento_pdf=%s,
-                    hash_conteudo=%s,hash_pdf=%s,emitido_em=%s WHERE codigo=%s""",
+                    hash_conteudo=%s,hash_pdf=%s,emitido_em=%s WHERE codigo=%s AND status='rascunho'""",
                     (pdf,digest,pdf_sha,agora,codigo))
+        if cur.rowcount != 1:
+            raise ValueError("Publicação concorrente; nenhuma versão foi sobrescrita.")
         conn.commit()
     except Exception:
-        conn.rollback()
+        if not conn.closed:
+            conn.rollback()
         raise
     finally:
         conn.close()
+
 
 def efetivar(get_db, codigo):
     """Ação administrativa explícita: cadastro acadêmico, sem matrícula nem provas fictícias."""
