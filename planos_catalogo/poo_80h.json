@@ -1,0 +1,90 @@
+{
+  "nome": "Paradigmas de Programação I: Programação Orientada a Objetos (POO)",
+  "carga_horaria": 80,
+  "valor": "799.90",
+  "docente": "",
+  "pre_requisitos": "Sem pré-requisitos formais. Recomenda-se conhecimento introdutório de algoritmos e lógica de programação.",
+  "enquadramento_curricular": "Computação e desenvolvimento de software — formação tecnológica",
+  "ementa": "Fundamentos históricos e evolução dos paradigmas de programação. Abstração, encapsulamento, identidade, estado, comportamento, classes, objetos e troca de mensagens. Relacionamentos, interfaces, polimorfismo e organização de componentes. Engenharia de requisitos e Linguagem de Modelagem Unificada (UML): modelos estáticos, dinâmicos e arquiteturais. Implementação de soluções orientadas a objetos, coleções, tratamento de exceções e contratos de igualdade. Princípios de qualidade, coesão, acoplamento, reúso e SOLID. Padrões de projeto, refatoração, testes unitários, frameworks e integração entre modelos e código.",
+  "objetivo_geral": "Projetar, modelar e implementar soluções orientadas a objetos, associando requisitos, estruturas de software, comportamento e práticas de manutenção evolutiva.",
+  "objetivos_especificos": "Distinguir paradigmas e fundamentos da POO; identificar requisitos e responsabilidades; representar serviços, estruturas e interações em UML; implementar classes, interfaces e coleções; aplicar princípios de projeto e padrões; verificar, refatorar e documentar soluções.",
+  "habilidades": "Analisar domínios e elaborar modelos UML coerentes; traduzir modelos em código; construir diagramas de casos de uso, classes, sequência e demais visões; selecionar relações e abstrações; avaliar coesão, acoplamento e reúso; aplicar testes, refatoração e frameworks em situações profissionais.",
+  "metodologia": "A disciplina será desenvolvida em ambiente virtual de aprendizagem, com videoaulas, leituras orientadas, exercícios de análise e implementação, estudos de caso e atividades de modelagem UML. As oito unidades correspondem a 10 horas cada (80 horas). As práticas utilizam exemplos em Java ou linguagem orientada a objetos equivalente, ferramentas de modelagem, ambiente de desenvolvimento e testes automatizados. O percurso parte de um problema de domínio, avança pelo levantamento de requisitos e pela construção de modelos estruturais e comportamentais, e culmina na implementação e revisão do software. Recursos: material didático, documentação técnica, biblioteca virtual, atividades dirigidas e laboratório virtual, quando disponível.",
+  "avaliacao": "A avaliação contempla quatro atividades parciais, distribuídas pelos quatro blocos de duas unidades, e uma avaliação final integradora. As atividades verificam compreensão conceitual, interpretação de requisitos, correção de modelos UML, implementação, aplicação de boas práticas e capacidade de justificar decisões de projeto. A avaliação final integra os conteúdos da disciplina. Critérios: precisão técnica, consistência entre requisitos, diagramas e código, clareza documental, qualidade das abstrações e correção funcional. A aprovação e o registro de frequência obedecem às regras acadêmicas vigentes aplicáveis à oferta; este plano não registra notas, frequência ou conclusão de qualquer estudante.",
+  "bibliografia_basica": "WAZLAWICK, Raul Sidnei. Análise e design orientados a objetos para sistemas de informação: modelagem com UML, OCL e IFML. 3. ed. Rio de Janeiro: LTC, 2014.\nDEITEL, Paul; DEITEL, Harvey. Java: How to Program, Early Objects. 11. ed. Pearson, 2017.\nGAMMA, Erich; HELM, Richard; JOHNSON, Ralph; VLISSIDES, John. Design Patterns: Elements of Reusable Object-Oriented Software. Addison-Wesley, 1994.",
+  "bibliografia_complementar": "PRESSMAN, Roger S.; MAXIM, Bruce R. Engenharia de software: uma abordagem profissional. 9. ed. Porto Alegre: AMGH, 2021.\nFOWLER, Martin. Refactoring: Improving the Design of Existing Code. 2. ed. Addison-Wesley, 2018.\nFOWLER, Martin. UML Distilled: A Brief Guide to the Standard Object Modeling Language. 3. ed. Addison-Wesley, 2003.\nOBJECT MANAGEMENT GROUP (OMG). Unified Modeling Language (UML), version 2.5.1. 2017. Disponível em: https://www.omg.org/spec/UML/2.5.1/.",
+  "unidades": [
+    {
+      "titulo": "1. Paradigmas, abstração e análise de domínio — 10h",
+      "topicos": [
+        "Evolução histórica: programação procedural, orientada a objetos e funcional.",
+        "Modelagem do domínio, responsabilidades, reúso e redução do descompasso semântico.",
+        "Abstração, encapsulamento, identidade, estado e comportamento.",
+        "Classes, instâncias, atributos, métodos, construtores e mensagens."
+      ]
+    },
+    {
+      "titulo": "2. Requisitos e modelagem funcional — 10h",
+      "topicos": [
+        "Levantamento e análise de requisitos funcionais e não funcionais.",
+        "UML: evolução, finalidade, notação e classificação dos diagramas.",
+        "Atores, fronteira do sistema, casos de uso e relações include/extend e generalização.",
+        "Especificação textual: pré-condições, fluxos, exceções, pós-condições e rastreabilidade."
+      ]
+    },
+    {
+      "titulo": "3. Estrutura, relacionamentos e tipos — 10h",
+      "topicos": [
+        "Diagrama de classes: atributos, operações, tipos, visibilidade e membros estáticos.",
+        "Associações unárias e binárias, classe associativa, multiplicidade, agregação e composição.",
+        "Generalização, herança múltipla, interfaces, classes abstratas e polimorfismo.",
+        "Sobrecarga, sobrescrita, pacotes e controle de acesso; diagrama de objetos."
+      ]
+    },
+    {
+      "titulo": "4. Comportamento, interações e ciclos de vida — 10h",
+      "topicos": [
+        "Diagramas de sequência e comunicação: mensagens, lifelines e colaboração.",
+        "Diagrama de máquina de estados: transições, eventos, condições e ações.",
+        "Diagrama de atividades: decisões, fluxos, concorrência e raias.",
+        "Relação entre requisitos, modelos comportamentais e responsabilidades das classes."
+      ]
+    },
+    {
+      "titulo": "5. Implementação e qualidade do código OO — 10h",
+      "topicos": [
+        "Implementação de classes, interfaces e relacionamentos; composição em vez de herança quando adequada.",
+        "Métodos concisos, encapsulamento, convenções de código e responsabilidades coesas.",
+        "Coleções, genéricos, tratamento de exceções e uso criterioso de strings.",
+        "Contratos de equals, hashCode e toString; membros estáticos e recursos idiomáticos da linguagem."
+      ]
+    },
+    {
+      "titulo": "6. Organização arquitetural e projeto sustentável — 10h",
+      "topicos": [
+        "Diagramas de pacotes, componentes, implantação e estruturas compostas.",
+        "Coesão, acoplamento, separação de responsabilidades e dependências.",
+        "Princípios SOLID, inversão de dependência, KISS, DRY e YAGNI.",
+        "Limites da especialização e sobrescrita; interfaces e classes abstratas; arquitetura em camadas."
+      ]
+    },
+    {
+      "titulo": "7. Padrões, refatoração e testes — 10h",
+      "topicos": [
+        "Padrões criacionais, estruturais e comportamentais: Factory Method, Adapter, Strategy e Observer.",
+        "Identificação de code smells; extração de métodos e classes; preservação de comportamento.",
+        "Testes unitários, regressão, objetos de teste e noções de TDD.",
+        "Seleção criteriosa de padrões, revisão de código e controle de versão."
+      ]
+    },
+    {
+      "titulo": "8. Frameworks e integração entre modelos e código — 10h",
+      "topicos": [
+        "Bibliotecas, frameworks, inversão de controle e injeção de dependência.",
+        "Persistência de objetos, mapeamento objeto-relacional e interfaces de serviço.",
+        "Estudo de caso: requisitos, casos de uso, classes, sequência e implantação.",
+        "Implementação, verificação, documentação técnica e revisão integrada da solução."
+      ]
+    }
+  ]
+}
