@@ -9,81 +9,104 @@
   "objetivo_geral": "Projetar, modelar e implementar soluções orientadas a objetos, associando requisitos, estruturas de software, comportamento e práticas de manutenção evolutiva.",
   "objetivos_especificos": "Distinguir paradigmas e fundamentos da POO; identificar requisitos e responsabilidades; representar serviços, estruturas e interações em UML; implementar classes, interfaces e coleções; aplicar princípios de projeto e padrões; verificar, refatorar e documentar soluções.",
   "habilidades": "Analisar domínios e elaborar modelos UML coerentes; traduzir modelos em código; construir diagramas de casos de uso, classes, sequência e demais visões; selecionar relações e abstrações; avaliar coesão, acoplamento e reúso; aplicar testes, refatoração e frameworks em situações profissionais.",
-  "metodologia": "A disciplina será desenvolvida em ambiente virtual de aprendizagem, com videoaulas, leituras orientadas, exercícios de análise e implementação, estudos de caso e atividades de modelagem UML. As oito unidades correspondem a 10 horas cada (80 horas). As práticas utilizam exemplos em Java ou linguagem orientada a objetos equivalente, ferramentas de modelagem, ambiente de desenvolvimento e testes automatizados. O percurso parte de um problema de domínio, avança pelo levantamento de requisitos e pela construção de modelos estruturais e comportamentais, e culmina na implementação e revisão do software. Recursos: material didático, documentação técnica, biblioteca virtual, atividades dirigidas e laboratório virtual, quando disponível.",
-  "avaliacao": "A avaliação contempla quatro atividades parciais, distribuídas pelos quatro blocos de duas unidades, e uma avaliação final integradora. As atividades verificam compreensão conceitual, interpretação de requisitos, correção de modelos UML, implementação, aplicação de boas práticas e capacidade de justificar decisões de projeto. A avaliação final integra os conteúdos da disciplina. Critérios: precisão técnica, consistência entre requisitos, diagramas e código, clareza documental, qualidade das abstrações e correção funcional. A aprovação e o registro de frequência obedecem às regras acadêmicas vigentes aplicáveis à oferta; este plano não registra notas, frequência ou conclusão de qualquer estudante.",
+  "metodologia": "Ambiente virtual de aprendizagem, videoaulas, leituras, estudos de caso, exercícios de implementação e modelagem UML. Oito unidades de 10h, totalizando 80h. Práticas em Java ou linguagem OO equivalente, com ferramentas de modelagem, ambiente de desenvolvimento e testes. Percurso integrado de requisitos, modelos, código e revisão; material didático e documentação técnica como apoio.",
+  "avaliacao": "Quatro atividades parciais (dois módulos por atividade) e avaliação final integradora, com verificação de conceitos, requisitos, modelos UML, implementação e boas práticas. Critérios: precisão técnica, consistência entre modelos e código, clareza, qualidade das abstrações e correção funcional. Aprovação e frequência seguem as regras acadêmicas vigentes da oferta; este plano não registra desempenho individual.",
   "bibliografia_basica": "WAZLAWICK, Raul Sidnei. Análise e design orientados a objetos para sistemas de informação: modelagem com UML, OCL e IFML. 3. ed. Rio de Janeiro: LTC, 2014.\nDEITEL, Paul; DEITEL, Harvey. Java: How to Program, Early Objects. 11. ed. Pearson, 2017.\nGAMMA, Erich; HELM, Richard; JOHNSON, Ralph; VLISSIDES, John. Design Patterns: Elements of Reusable Object-Oriented Software. Addison-Wesley, 1994.",
   "bibliografia_complementar": "PRESSMAN, Roger S.; MAXIM, Bruce R. Engenharia de software: uma abordagem profissional. 9. ed. Porto Alegre: AMGH, 2021.\nFOWLER, Martin. Refactoring: Improving the Design of Existing Code. 2. ed. Addison-Wesley, 2018.\nFOWLER, Martin. UML Distilled: A Brief Guide to the Standard Object Modeling Language. 3. ed. Addison-Wesley, 2003.\nOBJECT MANAGEMENT GROUP (OMG). Unified Modeling Language (UML), version 2.5.1. 2017. Disponível em: https://www.omg.org/spec/UML/2.5.1/.",
   "unidades": [
     {
       "titulo": "1. Paradigmas, abstração e análise de domínio — 10h",
       "topicos": [
-        "Evolução histórica: programação procedural, orientada a objetos e funcional.",
-        "Modelagem do domínio, responsabilidades, reúso e redução do descompasso semântico.",
-        "Abstração, encapsulamento, identidade, estado e comportamento.",
-        "Classes, instâncias, atributos, métodos, construtores e mensagens."
+        "História da POO e comparação dos paradigmas procedural, funcional e orientado a objetos.",
+        "Abstração e modelagem de domínios; redução do descompasso semântico.",
+        "Classes, objetos, identidade, estado e comportamento.",
+        "Atributos, métodos, construtores e tipos de membros.",
+        "Encapsulamento, mensagens e responsabilidades.",
+        "Reúso, coesão e acoplamento.",
+        "Exemplos de instâncias e interação entre objetos."
       ]
     },
     {
       "titulo": "2. Requisitos e modelagem funcional — 10h",
       "topicos": [
-        "Levantamento e análise de requisitos funcionais e não funcionais.",
-        "UML: evolução, finalidade, notação e classificação dos diagramas.",
-        "Atores, fronteira do sistema, casos de uso e relações include/extend e generalização.",
-        "Especificação textual: pré-condições, fluxos, exceções, pós-condições e rastreabilidade."
+        "Requisitos funcionais, não funcionais e regras de negócio.",
+        "Técnicas de levantamento e análise de requisitos.",
+        "Evolução da UML; diagramas estruturais e comportamentais.",
+        "Atores, fronteiras e serviços do sistema.",
+        "Notação de casos de uso: include, extend e generalização.",
+        "Construção e revisão de diagramas de casos de uso.",
+        "Documentação suplementar: fluxos principais, alternativos e exceções.",
+        "Pré-condições, pós-condições e rastreabilidade."
       ]
     },
     {
       "titulo": "3. Estrutura, relacionamentos e tipos — 10h",
       "topicos": [
-        "Diagrama de classes: atributos, operações, tipos, visibilidade e membros estáticos.",
-        "Associações unárias e binárias, classe associativa, multiplicidade, agregação e composição.",
-        "Generalização, herança múltipla, interfaces, classes abstratas e polimorfismo.",
-        "Sobrecarga, sobrescrita, pacotes e controle de acesso; diagrama de objetos."
+        "Diagramas de classes, atributos, operações, tipos e visibilidades.",
+        "Associações unárias, binárias e classes associativas; multiplicidades.",
+        "Agregação, composição, generalização e herança múltipla.",
+        "Interfaces, classes abstratas e polimorfismo.",
+        "Sobrecarga, sobrescrita e membros estáticos.",
+        "Pacotes, organização de classes e diagramas de objetos."
       ]
     },
     {
       "titulo": "4. Comportamento, interações e ciclos de vida — 10h",
       "topicos": [
-        "Diagramas de sequência e comunicação: mensagens, lifelines e colaboração.",
-        "Diagrama de máquina de estados: transições, eventos, condições e ações.",
-        "Diagrama de atividades: decisões, fluxos, concorrência e raias.",
-        "Relação entre requisitos, modelos comportamentais e responsabilidades das classes."
+        "Diagramas de sequência: linhas de vida e mensagens.",
+        "Fragmentos combinados e ordenação temporal.",
+        "Diagramas de comunicação e colaboração entre objetos.",
+        "Máquinas de estados: eventos, transições e condições.",
+        "Atividades: decisões, concorrência, raias e sincronização.",
+        "Representação de fluxos e ciclos de vida de objetos.",
+        "Consistência entre requisitos, comportamento e responsabilidades."
       ]
     },
     {
       "titulo": "5. Implementação e qualidade do código OO — 10h",
       "topicos": [
-        "Implementação de classes, interfaces e relacionamentos; composição em vez de herança quando adequada.",
-        "Métodos concisos, encapsulamento, convenções de código e responsabilidades coesas.",
-        "Coleções, genéricos, tratamento de exceções e uso criterioso de strings.",
-        "Contratos de equals, hashCode e toString; membros estáticos e recursos idiomáticos da linguagem."
+        "Implementação de classes, interfaces, associações e composição.",
+        "Métodos concisos, encapsulamento e convenções da linguagem.",
+        "Coleções, genéricos e tratamento de exceções.",
+        "Uso criterioso de strings e imutabilidade.",
+        "Contratos de equals, hashCode e toString.",
+        "Membros estáticos, recursos idiomáticos e controle de acesso.",
+        "Limites da herança, especialização e sobrescrita.",
+        "Uso apropriado de interfaces e classes abstratas."
       ]
     },
     {
       "titulo": "6. Organização arquitetural e projeto sustentável — 10h",
       "topicos": [
-        "Diagramas de pacotes, componentes, implantação e estruturas compostas.",
-        "Coesão, acoplamento, separação de responsabilidades e dependências.",
-        "Princípios SOLID, inversão de dependência, KISS, DRY e YAGNI.",
-        "Limites da especialização e sobrescrita; interfaces e classes abstratas; arquitetura em camadas."
+        "Diagramas de pacotes e componentes.",
+        "Diagramas de implantação e estruturas compostas.",
+        "Coesão, acoplamento e separação de responsabilidades.",
+        "Princípios SOLID e inversão de dependência.",
+        "KISS, DRY e YAGNI; prevenção de complexidade prematura.",
+        "Arquitetura em camadas e organização modular."
       ]
     },
     {
       "titulo": "7. Padrões, refatoração e testes — 10h",
       "topicos": [
-        "Padrões criacionais, estruturais e comportamentais: Factory Method, Adapter, Strategy e Observer.",
-        "Identificação de code smells; extração de métodos e classes; preservação de comportamento.",
-        "Testes unitários, regressão, objetos de teste e noções de TDD.",
-        "Seleção criteriosa de padrões, revisão de código e controle de versão."
+        "Padrões criacionais, estruturais e comportamentais.",
+        "Factory Method, Adapter, Strategy e Observer.",
+        "Identificação de code smells e dívida técnica.",
+        "Refatoração: extração de métodos e classes; preservação de comportamento.",
+        "Testes unitários, regressão e objetos de teste.",
+        "Desenvolvimento orientado a testes (TDD).",
+        "Revisão de código, controle de versão e seleção criteriosa de padrões."
       ]
     },
     {
       "titulo": "8. Frameworks e integração entre modelos e código — 10h",
       "topicos": [
-        "Bibliotecas, frameworks, inversão de controle e injeção de dependência.",
-        "Persistência de objetos, mapeamento objeto-relacional e interfaces de serviço.",
-        "Estudo de caso: requisitos, casos de uso, classes, sequência e implantação.",
-        "Implementação, verificação, documentação técnica e revisão integrada da solução."
+        "Bibliotecas, frameworks e suas responsabilidades.",
+        "Inversão de controle e injeção de dependência.",
+        "Persistência e mapeamento objeto-relacional (ORM).",
+        "Interfaces de serviço e integração entre componentes.",
+        "Estudo de caso: requisitos, casos de uso, classes e sequência.",
+        "Implementação, verificação e documentação da solução."
       ]
     }
   ]
