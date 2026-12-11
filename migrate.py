@@ -383,6 +383,13 @@ def main():
         liberar_heli()
     from disciplina_plano import migrar as migrar_disciplina_plano
     migrar_disciplina_plano(get_db_connection)
+    # Publicação curricular autorizada; nenhum vínculo acadêmico é criado.
+    from planos_catalogo.publicar_poo import emitir as emitir_plano_poo
+    try:
+        emitir_plano_poo()
+    except Exception:
+        app.logger.exception("SIGEU POO: emissão não concluída; rascunho preservado.")
+
     from course_editorial_smoke import smoke_editorial
     smoke_editorial()
     print("[MIGRATE] Banco conferido. DDL fora das requisições HTTP.", flush=True)
