@@ -1,0 +1,176 @@
+"""Documentos de aceite do aluno, sem alterar notas, pagamentos ou histórico."""
+import os, json, re, secrets, hashlib, base64, io
+from datetime import datetime, timezone
+from flask import abort, redirect, request, session, render_template_string, url_for, make_response, send_file
+from werkzeug.security import generate_password_hash
+from PIL import Image, ImageChops
+
+BASE = "https://sigeueducacional.com.br"
+def digits(s): return re.sub(r"\D", "", str(s or ""))
+def digest(s): return hashlib.sha256(s.encode("utf-8")).hexdigest()
+def init(conn):
+    cur=conn.cursor()
+    cur.execute("""CREATE TABLE IF NOT EXISTS documentos_aceite_aluno (
+        id BIGSERIAL PRIMARY KEY, aluno_id INTEGER NOT NULL REFERENCES alunos(id),
+        referencia TEXT UNIQUE, titulo TEXT NOT NULL, corpo TEXT NOT NULL,
+        nome TEXT NOT NULL, ra TEXT NOT NULL, cpf TEXT NOT NULL, telefone TEXT NOT NULL,
+        token TEXT UNIQUE NOT NULL, hash_documento TEXT NOT NULL,
+        criado_em TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+        expira_em TIMESTAMPTZ NOT NULL DEFAULT NOW()+INTERVAL '30 days',
+        assinado_em TIMESTAMPTZ, assinatura BYTEA, hash_assinatura TEXT,
+        telefone_confirmado TEXT, aceite_hash TEXT, tentativas INTEGER NOT NULL DEFAULT 0,
+        revogado BOOLEAN NOT NULL DEFAULT FALSE
+    )""")
+    raw=os.getenv("SIGEU_ACEITE_ALUNO_SEED_JSON","")
+    if not raw:
+        cur.close(); return
+    cur.execute("SAVEPOINT seed_aceite_aluno")
+    try:
+        d=json.loads(raw)
+        cpf=digits(d["cpf"]); ra=d["ra"]; tel=digits(d["telefone"])
+        if len(cpf)!=11 or len(tel) not in (10,11) or not re.fullmatch(r"\d{8}",ra):
+            raise ValueError("dados de identificação inválidos")
+        cur.execute("SELECT pg_advisory_xact_lock(713609242)")
+        cur.execute("SELECT id FROM documentos_aceite_aluno WHERE referencia=%s",(d["referencia"],))
+        if not cur.fetchone():
+            cur.execute("""SELECT a.id,a.nome,a.ra FROM alunos a JOIN dados_pessoais p ON p.aluno_id=a.id
+                          WHERE regexp_replace(coalesce(p.cpf,''),'[^0-9]','','g')=%s""",(cpf,))
+            rows=cur.fetchall()
+            if len(rows)>1: raise ValueError("CPF duplicado")
+            if rows:
+                aluno=rows[0]
+                if aluno["nome"].strip().casefold()!=d["nome"].strip().casefold(): raise ValueError("nome divergente")
+            else:
+                cur.execute("SELECT id FROM alunos WHERE ra=%s OR lower(email)=lower(%s)",(ra,d["email"]))
+                if cur.fetchone(): raise ValueError("RA ou email já existente")
+                cur.execute("INSERT INTO alunos(nome,email,ra,senha) VALUES(%s,%s,%s,%s) RETURNING id,nome,ra",
+                            (d["nome"],d["email"],ra,generate_password_hash(secrets.token_urlsafe(32))))
+                aluno=cur.fetchone()
+                cur.execute("""INSERT INTO dados_pessoais(aluno_id,cpf,telefone,endereco,cidade,estado,cep,email_alternativo)
+                               VALUES(%s,%s,%s,%s,%s,%s,%s,%s)""",
+                            (aluno["id"],cpf,tel,d["endereco"],d["cidade"],d["estado"],d["cep"],d["email_alternativo"]))
+            insert(cur,aluno,cpf,tel,d["titulo"],d["corpo"],d["referencia"])
+        cur.execute("RELEASE SAVEPOINT seed_aceite_aluno")
+    except Exception as e:
+        cur.execute("ROLLBACK TO SAVEPOINT seed_aceite_aluno")
+        cur.execute("RELEASE SAVEPOINT seed_aceite_aluno")
+        print("Seed de aceite não aplicado:",type(e).__name__,flush=True)
+    finally: cur.close()
+
+def insert(cur,a,cpf,tel,titulo,corpo,ref=None):
+    token=secrets.token_urlsafe(40)
+    payload=json.dumps([a["nome"],a["ra"],cpf,titulo,corpo],ensure_ascii=False,separators=(",",":"))
+    cur.execute("""INSERT INTO documentos_aceite_aluno(aluno_id,referencia,titulo,corpo,nome,ra,cpf,telefone,token,hash_documento)
+                   VALUES(%s,%s,%s,%s,%s,%s,%s,%s,%s,%s) RETURNING id""",
+                (a["id"],ref,titulo,corpo,a["nome"],a["ra"],cpf,tel,token,digest(payload)))
+    return cur.fetchone()["id"]
+
+STYLE="""<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>SiGEU | Documentos para assinatura</title>
+<style>body{font:16px system-ui,sans-serif;background:#f1f4f7;color:#172a40;max-width:940px;margin:28px auto;padding:16px}article,form{background:white;border:1px solid #d9e1ea;border-radius:12px;padding:22px;margin:14px 0}label{display:block;margin:15px 0}input,textarea{box-sizing:border-box;width:100%;padding:10px;font:inherit;border:1px solid #aebccb;border-radius:5px}input[type=checkbox]{width:auto}button{background:#173e61;color:white;border:0;padding:12px 18px;border-radius:6px;cursor:pointer;font:inherit}a{color:#174d82}pre,.corpo{white-space:pre-wrap;overflow-wrap:anywhere}canvas{border:2px solid #aebccb;width:100%;max-width:600px;height:180px;touch-action:none;background:white}small{color:#526172}@media print{body{background:white}.noprint{display:none}}</style>"""
+ADMIN=STYLE+"""<a href="/mew/dashboard">Painel MEW</a> · <a href="/mew/declaracoes-livres">Declarações livres</a><h1>Documentos para assinatura do aluno</h1>
+<form method="get"><label>Localizar aluno por nome ou RA<input name="q" value="{{q}}" required></label><button>Buscar aluno</button></form>
+{% for a in alunos %}<form method="post"><input type="hidden" name="csrf" value="{{csrf}}"><input type="hidden" name="aluno_id" value="{{a.id}}"><input type="hidden" name="acao" value="criar"><b>{{a.nome}} · RA {{a.ra}}</b>
+<label>Título<input name="titulo" maxlength="180" required></label><label>Texto integral do documento<textarea name="corpo" rows="9" maxlength="20000" required></textarea></label><label><input type="checkbox" name="confirmar" required> Revisei o documento e autorizo o envio individual ao aluno.</label><button>Gerar link de assinatura</button></form>{% endfor %}
+<h2>Documentos cadastrados</h2>{% for d in docs %}<article><b>{{d.titulo}}</b><p>{{d.nome}} · RA {{d.ra}} · {{'Assinado' if d.assinado_em else ('Revogado' if d.revogado else 'Aguardando assinatura')}}</p>
+{% if d.assinado_em %}<a href="{{url_for('aceite_aluno_pdf',did=d.id)}}">PDF assinado</a>{% elif not d.revogado %}<label>Link individual (enviar somente ao aluno)<input readonly value="{{base}}/assinar-documento/{{d.token}}" onclick="this.select()"></label><form method="post"><input type="hidden" name="csrf" value="{{csrf}}"><input type="hidden" name="acao" value="revogar"><input type="hidden" name="id" value="{{d.id}}"><button>Revogar link</button></form>{% endif %}</article>{% else %}<p>Nenhum documento.</p>{% endfor %}</html>"""
+PUBLIC=STYLE+"""<h1>SiGEU Educacional</h1><h2>Confirmação de documento</h2>
+{% if not verificado %}<form method="post"><input type="hidden" name="csrf" value="{{csrf}}"><input type="hidden" name="acao" value="verificar"><p>Confirme seus dados para acessar o documento individual.</p><label>CPF<input name="cpf" inputmode="numeric" autocomplete="off" required></label><label>Celular cadastrado (DDD e número)<input name="telefone" type="tel" autocomplete="off" required></label><button>Conferir documento</button></form>
+{% else %}<article><h2>{{d.titulo}}</h2><p>{{d.nome}} · RA {{d.ra}} · CPF final {{d.cpf[-2:]}}</p><div class="corpo">{{d.corpo}}</div><small>Integridade SHA-256: {{d.hash_documento}}</small></article>
+{% if d.assinado_em %}<article><b>Assinatura registrada em {{d.assinado_em}}.</b><p><a href="{{url_for('aceite_aluno_publico_pdf',token=d.token)}}">Baixar PDF assinado</a></p></article>
+{% else %}<form method="post" id="sign"><input type="hidden" name="csrf" value="{{csrf}}"><input type="hidden" name="acao" value="assinar"><input type="hidden" name="assinatura" id="assinatura"><label><input type="checkbox" name="aceite" required> Li e concordo com o conteúdo acima. Confirmo que esta é minha assinatura e autorizo seu armazenamento como evidência deste aceite.</label><p>Assine com o dedo ou mouse:</p><canvas id="pad" width="900" height="270"></canvas><p><button type="button" id="clear">Limpar</button> <button>Confirmar assinatura</button></p></form>
+<script>const c=document.getElementById('pad'),x=c.getContext('2d');let down=false,ink=false;x.strokeStyle='#172a40';x.lineWidth=4;x.lineCap='round';function p(e){const r=c.getBoundingClientRect();return [(e.clientX-r.left)*c.width/r.width,(e.clientY-r.top)*c.height/r.height]}c.onpointerdown=e=>{down=true;c.setPointerCapture(e.pointerId);x.beginPath();x.moveTo(...p(e))};c.onpointermove=e=>{if(down){x.lineTo(...p(e));x.stroke();ink=true}};c.onpointerup=c.onpointercancel=()=>down=false;document.getElementById('clear').onclick=()=>{x.clearRect(0,0,c.width,c.height);ink=false};document.getElementById('sign').onsubmit=e=>{if(!ink){e.preventDefault();alert('Desenhe sua assinatura.');return}document.getElementById('assinatura').value=c.toDataURL('image/png')}</script>{% endif %}{% endif %}</html>"""
+PDF=STYLE+"""<article><h1>SiGEU Educacional</h1><h2>{{d.titulo}}</h2><p>{{d.nome}} · RA {{d.ra}} · CPF final {{d.cpf[-2:]}}</p><div class="corpo">{{d.corpo}}</div><hr><p>Assinatura registrada em {{d.assinado_em}}.</p><img style="width:300px;max-width:100%" src="data:image/png;base64,{{sig}}" alt="Assinatura do aluno"><p>Documento SHA-256: {{d.hash_documento}}</p><p>Assinatura SHA-256: {{d.hash_assinatura}}</p><p>Registro de aceite: {{d.aceite_hash}}</p></article></html>"""
+
+def private_response(html):
+    r=make_response(html); r.headers["Cache-Control"]="no-store"; r.headers["Referrer-Policy"]="no-referrer"; r.headers["X-Robots-Tag"]="noindex, nofollow"; return r
+
+def signature(raw):
+    if not raw.startswith("data:image/png;base64,") or len(raw)>800000: abort(400,"Assinatura inválida")
+    try:
+        b=base64.b64decode(raw.split(",",1)[1],validate=True)
+        im=Image.open(io.BytesIO(b))
+        if im.format!="PNG" or im.size!=(900,270): raise ValueError()
+        im=im.convert("RGBA")
+        bg=Image.new("RGBA",im.size,"white"); bg.alpha_composite(im)
+        if ImageChops.difference(bg.convert("RGB"),Image.new("RGB",im.size,"white")).getbbox() is None: raise ValueError()
+        out=io.BytesIO(); bg.convert("RGB").save(out,format="PNG"); return out.getvalue()
+    except Exception: abort(400,"Assinatura inválida")
+
+def register(app,main):
+    @app.route("/mew/documentos-assinatura",methods=["GET","POST"])
+    def aceite_aluno_admin():
+        if not session.get("mew_admin"): return redirect("/mew/login")
+        csrf=session.setdefault("csrf_aceite_admin",secrets.token_urlsafe(32))
+        conn=main.get_db_connection(); cur=conn.cursor()
+        try:
+            if request.method=="POST":
+                if not secrets.compare_digest(csrf,request.form.get("csrf","")): abort(403)
+                if request.form.get("acao")=="revogar":
+                    cur.execute("UPDATE documentos_aceite_aluno SET revogado=TRUE WHERE id=%s AND assinado_em IS NULL",(request.form.get("id",type=int),))
+                elif request.form.get("acao")=="criar":
+                    cur.execute("SELECT a.id,a.nome,a.ra,p.cpf,p.telefone FROM alunos a JOIN dados_pessoais p ON p.aluno_id=a.id WHERE a.id=%s",(request.form.get("aluno_id",type=int),))
+                    a=cur.fetchone(); titulo=request.form.get("titulo","").strip(); corpo=request.form.get("corpo","").strip()
+                    if not a or len(digits(a["cpf"]))!=11 or len(digits(a["telefone"])) not in (10,11) or not 1<=len(titulo)<=180 or not 1<=len(corpo)<=20000 or not request.form.get("confirmar"): abort(400,"Confira identificação, telefone e documento.")
+                    insert(cur,a,digits(a["cpf"]),digits(a["telefone"]),titulo,corpo)
+                else: abort(400)
+                conn.commit(); return redirect(url_for("aceite_aluno_admin"))
+            q=request.args.get("q","").strip()[:100]; alunos=[]
+            if q:
+                cur.execute("SELECT id,nome,ra FROM alunos WHERE nome ILIKE %s OR ra=%s ORDER BY nome LIMIT 30",("%"+q+"%",q)); alunos=cur.fetchall()
+            cur.execute("SELECT id,nome,ra,titulo,token,assinado_em,revogado FROM documentos_aceite_aluno ORDER BY id DESC LIMIT 100")
+            return private_response(render_template_string(ADMIN,csrf=csrf,q=q,alunos=alunos,docs=cur.fetchall(),base=BASE))
+        finally: cur.close(); conn.close()
+
+    @app.route("/assinar-documento/<token>",methods=["GET","POST"])
+    def aceite_aluno_publico(token):
+        if not re.fullmatch(r"[A-Za-z0-9_-]{54}",token): abort(404)
+        csrf=session.setdefault("csrf_aceite_publico",secrets.token_urlsafe(32))
+        conn=main.get_db_connection(); cur=conn.cursor()
+        try:
+            cur.execute("SELECT * FROM documentos_aceite_aluno WHERE token=%s FOR UPDATE",(token,)); d=cur.fetchone()
+            if not d or d["revogado"]: abort(404)
+            if d["expira_em"]<datetime.now(timezone.utc): abort(410,"Link expirado. Solicite novo link.")
+            verified=session.get("aceite_verificado")==digest(token)
+            if request.method=="POST":
+                if not secrets.compare_digest(csrf,request.form.get("csrf","")): abort(403)
+                if request.form.get("acao")=="verificar":
+                    if d["tentativas"]>=10: abort(429,"Solicite novo link à secretaria.")
+                    ok=secrets.compare_digest(digits(request.form.get("cpf")),d["cpf"]) and secrets.compare_digest(digits(request.form.get("telefone")),d["telefone"])
+                    if not ok:
+                        cur.execute("UPDATE documentos_aceite_aluno SET tentativas=tentativas+1 WHERE id=%s",(d["id"],)); conn.commit(); abort(403,"Dados não conferem.")
+                    session["aceite_verificado"]=digest(token)
+                elif request.form.get("acao")=="assinar":
+                    if not verified or d["assinado_em"] or not request.form.get("aceite"): abort(403)
+                    b=signature(request.form.get("assinatura","")); sha=hashlib.sha256(b).hexdigest(); agora=datetime.now(timezone.utc)
+                    aceite=digest("|".join([d["hash_documento"],sha,agora.isoformat(),str(d["id"])]))
+                    cur.execute("UPDATE documentos_aceite_aluno SET assinatura=%s,hash_assinatura=%s,aceite_hash=%s,assinado_em=%s,telefone_confirmado=%s WHERE id=%s AND assinado_em IS NULL",(b,sha,aceite,agora,d["telefone"],d["id"]))
+                else: abort(400)
+                conn.commit(); return redirect(url_for("aceite_aluno_publico",token=token))
+            return private_response(render_template_string(PUBLIC,d=d,csrf=csrf,verificado=verified))
+        finally: cur.close(); conn.close()
+
+    def pdf(d):
+        from pdf_tools import render_html_to_pdf_bytes
+        html=render_template_string(PDF,d=d,sig=base64.b64encode(bytes(d["assinatura"])).decode())
+        response=send_file(io.BytesIO(render_html_to_pdf_bytes(html)),mimetype="application/pdf",as_attachment=True,download_name="documento-assinado.pdf")
+        response.headers["Cache-Control"]="no-store"; return response
+
+    @app.get("/mew/documentos-assinatura/<int:did>/pdf")
+    def aceite_aluno_pdf(did):
+        if not session.get("mew_admin"): abort(403)
+        conn=main.get_db_connection(); cur=conn.cursor()
+        try:
+            cur.execute("SELECT * FROM documentos_aceite_aluno WHERE id=%s AND assinado_em IS NOT NULL",(did,)); d=cur.fetchone()
+        finally: cur.close(); conn.close()
+        if not d: abort(404)
+        return pdf(d)
+
+    @app.get("/assinar-documento/<token>/pdf")
+    def aceite_aluno_publico_pdf(token):
+        if session.get("aceite_verificado")!=digest(token): abort(403)
+        conn=main.get_db_connection(); cur=conn.cursor()
+        try:
+            cur.execute("SELECT * FROM documentos_aceite_aluno WHERE token=%s AND assinado_em IS NOT NULL AND NOT revogado AND expira_em>NOW()",(token,)); d=cur.fetchone()
+        finally: cur.close(); conn.close()
+        if not d: abort(404)
+        return pdf(d)
