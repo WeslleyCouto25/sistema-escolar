@@ -390,6 +390,13 @@ def main():
     except Exception:
         app.logger.exception("SIGEU POO: emissão não concluída; rascunho preservado.")
 
+    # Emissão curricular isolada autorizada, sem efetivação acadêmica.
+    from planos_catalogo.publicar_fotovoltaicos import emitir as emitir_plano_fv
+    try:
+        emitir_plano_fv()
+    except Exception:
+        app.logger.exception("SIGEU FV: emissão não concluída; rascunho preservado.")
+
     from course_editorial_smoke import smoke_editorial
     smoke_editorial()
     print("[MIGRATE] Banco conferido. DDL fora das requisições HTTP.", flush=True)
