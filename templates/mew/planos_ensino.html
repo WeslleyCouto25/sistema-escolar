@@ -473,6 +473,19 @@ body.portal07.admin-page .menu-card p{color:#586169!important}
             </div>
         </div>
         
+        <section class="card" id="catalogo-planos">
+            <div class="card-title">Planos de ensino do catálogo SIGEU</div>
+            <p>Consulte os PDFs publicados e associe-os às disciplinas já cadastradas.</p>
+            <p><a href="/mew/disciplinas-plano#atrelar-plano" class="btn btn-primary">Atrelar Plano</a> <a href="/mew/disciplinas-plano" class="btn btn-primary">Gerenciar planos do catálogo</a></p>
+            {% if planos_catalogo %}
+            <div class="table-responsive"><table class="table"><thead><tr><th>Disciplina</th><th>Código</th><th>Vínculo</th><th>Ações</th></tr></thead><tbody>
+            {% for p in planos_catalogo %}
+            <tr><td>{{ p.nome }} — {{ p.carga_horaria }}h</td><td>{{ p.codigo }}</td><td>{{ p.disciplina_vinculada or 'Não vinculado' }}</td><td><a href="/planos-de-ensino/{{ p.codigo }}/pdf" target="_blank" rel="noopener">PDF</a> · <a href="/planos-de-ensino/{{ p.codigo }}/validar" target="_blank" rel="noopener">Validar</a> · <a href="/mew/disciplinas-plano#atrelar-plano">Atrelar</a></td></tr>
+            {% endfor %}
+            </tbody></table></div>
+            {% endif %}
+        </section>
+
         <section class="card" id="reemissao-planos">
             <div class="card-title">Reemitir plano de ensino</div>
             <form id="formReemitirPlano" style="display:flex;gap:12px;align-items:end;flex-wrap:wrap">
