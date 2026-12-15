@@ -386,6 +386,10 @@ body.portal07.admin-page .menu-card p{color:#586169!important}
 </a>
 
                 <a href="/mew/disciplinas-plano" class="menu-item">Disciplinas com plano de ensino</a>
+                <a href="/mew/disciplinas-plano#atrelar-plano" class="menu-item">
+                    <i class="fas fa-link"></i>
+                    <span class="text">Atrelar Plano</span>
+                </a>
                 <a href="/mew/planos-ensino" class="menu-item">
                     <i class="fas fa-folder-open"></i>
                     <span class="text">Meus Planos</span>
@@ -502,6 +506,15 @@ body.portal07.admin-page .menu-card p{color:#586169!important}
                     <span class="badge">{{ total_planos }}</span>
                     {% endif %}
                 </div>
+
+                <!-- Card Atrelar Plano -->
+                <a class="menu-card" href="/mew/disciplinas-plano#atrelar-plano" style="text-decoration:none;color:inherit;display:block;">
+                    <div class="menu-icon" style="background:#26465c;">
+                        <i class="fas fa-link"></i>
+                    </div>
+                    <h3>Atrelar Plano</h3>
+                    <p>Associar plano de ensino publicado a uma disciplina existente</p>
+                </a>
 
                 <!-- Card Avisos Acadêmicos -->
                 <div class="menu-card" onclick="window.location.href='/mew/avisos-academicos'">
