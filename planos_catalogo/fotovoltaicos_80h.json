@@ -1,0 +1,146 @@
+{
+  "nome": "Dimensionamento e Projeto de Sistemas Fotovoltaicos",
+  "carga_horaria": 80,
+  "valor": "799.90",
+  "docente": "",
+  "pre_requisitos": "Nenhum",
+  "enquadramento_curricular": "Engenharia Elétrica — geração distribuída, fontes renováveis e instalações elétricas",
+  "ementa": "Fundamentos da conversão fotovoltaica, radiação solar, características elétricas de células e módulos, curvas de desempenho e influência das condições ambientais. Levantamento de demanda, recurso solar, orientação, inclinação, perdas e estimativa de produção energética. Dimensionamento de sistemas conectados à rede (on-grid), autônomos (off-grid) e híbridos, seleção de módulos, inversores, controladores de carga, baterias e estruturas. Configuração de strings, compatibilidade elétrica, dimensionamento de condutores, queda de tensão, seccionamento, proteção contra sobrecorrentes e surtos, aterramento e elaboração de diagramas unifilares. Requisitos de conexão e ensaios de conformidade segundo ABNT NBR 16149 e NBR 16150, requisitos de projeto da NBR 16690 e normas correlatas. Simulação computacional de sistemas fotovoltaicos, interpretação de resultados e elaboração de memoriais técnicos. Análise de investimento, custos, retorno financeiro e viabilidade técnico-econômica mediante projeto aplicado.",
+  "objetivo_geral": "Capacitar o estudante a dimensionar, modelar e avaliar sistemas fotovoltaicos conectados à rede e autônomos, selecionando componentes, elaborando documentação elétrica e verificando requisitos normativos e de segurança. Integrar fundamentos de engenharia elétrica, análise de desempenho e viabilidade econômica por meio de atividades práticas de cálculo e simulação.",
+  "objetivos_especificos": "Caracterizar a conversão fotovoltaica e estimar o potencial energético de um local.\nInterpretar perfis de consumo, dados meteorológicos e fichas técnicas de equipamentos.\nDimensionar geradores on-grid, off-grid e híbridos, incluindo inversores e armazenamento.\nCalcular parâmetros elétricos de strings, condutores e dispositivos de proteção.\nElaborar diagramas unifilares, memoriais de cálculo e listas de materiais.\nInterpretar as normas NBR 16149, NBR 16150, NBR 16690 e requisitos de conexão.\nSimular sistemas e comparar cenários técnicos e econômicos, justificando decisões de projeto.",
+  "habilidades": "Competências: análise de recursos energéticos, seleção técnica de equipamentos, planejamento de instalações fotovoltaicas e interpretação crítica de normas de interface, proteção e segurança. Avaliação da qualidade e viabilidade de alternativas de geração distribuída e armazenamento.\nHabilidades: interpretar curvas elétricas e catálogos; calcular potência, energia, tensões, correntes, autonomia e perdas; configurar arranjos fotovoltaicos; elaborar diagramas unifilares e memoriais; executar simulações computacionais e interpretar indicadores de desempenho; calcular indicadores econômicos; comunicar hipóteses, resultados e limitações de um projeto de engenharia.",
+  "metodologia": "Percurso teórico-prático de 80 horas, com 40 horas de fundamentação e 40 horas de atividades aplicadas, distribuídas entre as dez unidades. As práticas de laboratório virtual serão realizadas com ferramentas de acesso público, como PVGIS, SAM e planilhas eletrônicas, sem necessidade de instalação elétrica energizada. O estudante levantará dados de consumo e irradiação, dimensionará arranjos on-grid e off-grid, selecionará componentes a partir de fichas técnicas e elaborará diagramas unifilares e memoriais. A comparação de cenários simulados, o cálculo dos dispositivos de proteção e a avaliação econômica integrarão a entrega do projeto. O percurso intensivo de 30 dias é previsto mediante confirmação de disponibilidade e cumprimento integral das atividades.",
+  "avaliacao": "Quatro avaliações parciais (AV1, AV2, AV3 e AV4) e prova final (PF), de 0 a 10. AV1 verifica fundamentos e levantamento de demanda; AV2, seleção de componentes e dimensionamento; AV3, proteção, diagramas e normas; AV4, simulação e viabilidade econômica. A PF integra cálculos, interpretação de projetos e análise de cenários. MP = (AV1 + AV2 + AV3 + AV4) / 4. MF = (MP + PF) / 2. Aprovação: MF ≥ 7,0. Critérios: correção dos cálculos, coerência dos parâmetros, segurança do projeto, interpretação dos resultados e justificativa técnica.",
+  "bibliografia_basica": "VILLALVA, Marcelo Gradella. **Energia solar fotovoltaica: conceitos e aplicações.** Érica.\nPINHO, João Tavares; GALDINO, Marco Antônio (org.). **Manual de engenharia para sistemas fotovoltaicos.** 2014.\nMESSENGER, Roger A.; ABTAHI, Homayoon. **Photovoltaic Systems Engineering.** 5. ed. CRC Press.\nLUQUE, Antonio; HEGEDUS, Steven (ed.). **Handbook of Photovoltaic Science and Engineering.** 2. ed. Wiley.\nMASTERS, Gilbert M. **Renewable and Efficient Electric Power Systems.** Wiley.",
+  "bibliografia_complementar": "KALOGIROU, Soteris A. **Solar Energy Engineering: Processes and Systems.** 2. ed. Academic Press, 2014.\nGERMAN SOLAR ENERGY SOCIETY. **Planning and Installing Photovoltaic Systems: A Guide for Installers, Architects and Engineers.** 3. ed. Routledge.\nDUFFIE, John A.; BECKMAN, William A. **Solar Engineering of Thermal Processes.** 4. ed. Wiley, 2013.\nRACHID, Ahmed et al. **Solar Energy Engineering and Applications.** Springer, 2023.\nARCHER, Mary D.; HILL, Robert (ed.). **Clean Electricity from Photovoltaics.** Imperial College Press, 2001.",
+  "unidades": [
+    {
+      "titulo": "1. Fundamentos da conversão fotovoltaica — 6h",
+      "carga_horaria": 6,
+      "topicos": [
+        "Radiação solar, irradiância e irradiação.",
+        "Efeito fotovoltaico e semicondutores.",
+        "Curvas I-V e P-V; potência de pico.",
+        "Influência da temperatura e irradiância.",
+        "Tecnologias de células e módulos.",
+        "Topologias on-grid, off-grid e híbridas."
+      ]
+    },
+    {
+      "titulo": "2. Recurso solar e levantamento de demanda — 8h",
+      "carga_horaria": 8,
+      "topicos": [
+        "Dados meteorológicos e horas de sol pleno.",
+        "Orientação, inclinação e sombreamento.",
+        "Perfil horário de consumo e demanda.",
+        "Leitura de faturas e inventário de cargas.",
+        "Perdas, rendimento global e produtividade.",
+        "Estimativa de geração mensal e anual.",
+        "Prática: levantamento de dados com PVGIS."
+      ]
+    },
+    {
+      "titulo": "3. Módulos, arranjos e estruturas — 8h",
+      "carga_horaria": 8,
+      "topicos": [
+        "Interpretação de fichas técnicas de módulos.",
+        "Tensão de circuito aberto e corrente de curto-circuito.",
+        "Associação em série e paralelo; strings.",
+        "Efeitos de descasamento e diodos de bypass.",
+        "Dimensionamento elétrico e área disponível.",
+        "Critérios de montagem e manutenção."
+      ]
+    },
+    {
+      "titulo": "4. Inversores e condicionamento de potência — 8h",
+      "carga_horaria": 8,
+      "topicos": [
+        "Conversão CC-CA e rastreamento MPPT.",
+        "Faixas de tensão e corrente de entrada.",
+        "Inversores string, microinversores e híbridos.",
+        "Relação de potência CC/CA e perdas por clipping.",
+        "Compatibilidade entre módulos e inversores.",
+        "Eficiência, fator de potência e qualidade de energia.",
+        "Prática: seleção de equipamentos por catálogo."
+      ]
+    },
+    {
+      "titulo": "5. Dimensionamento de sistemas on-grid — 10h",
+      "carga_horaria": 10,
+      "topicos": [
+        "Demanda energética e potência do gerador.",
+        "Estimativa da energia injetada e autoconsumida.",
+        "Número de módulos e configuração de strings.",
+        "Verificação de tensões extremas e corrente admissível.",
+        "Seleção da potência e das entradas MPPT do inversor.",
+        "Ponto de conexão e medição bidirecional.",
+        "Simulação de geração e comparação de alternativas."
+      ]
+    },
+    {
+      "titulo": "6. Dimensionamento de sistemas off-grid — 10h",
+      "carga_horaria": 10,
+      "topicos": [
+        "Inventário de cargas, potência e energia diária.",
+        "Autonomia e profundidade de descarga.",
+        "Seleção e dimensionamento de banco de baterias.",
+        "Controladores PWM e MPPT.",
+        "Inversores isolados e capacidade de partida.",
+        "Balanço energético e disponibilidade em períodos críticos.",
+        "Topologias híbridas e fontes auxiliares.",
+        "Simulação de cenários de consumo e armazenamento."
+      ]
+    },
+    {
+      "titulo": "7. Projeto elétrico e proteção — 10h",
+      "carga_horaria": 10,
+      "topicos": [
+        "Dimensionamento de condutores CC e CA.",
+        "Capacidade de condução e queda de tensão.",
+        "Fusíveis, disjuntores e chaves seccionadoras.",
+        "Dispositivos de proteção contra surtos.",
+        "Aterramento e equipotencialização.",
+        "Coordenação de proteção e segurança elétrica.",
+        "Elaboração de diagramas unifilares CC/CA.",
+        "Memorial descritivo e lista de materiais."
+      ]
+    },
+    {
+      "titulo": "8. Normas e conexão à rede — 6h",
+      "carga_horaria": 6,
+      "topicos": [
+        "ABNT NBR 16149: requisitos de interface com a rede.",
+        "ABNT NBR 16150: ensaios de conformidade.",
+        "ABNT NBR IEC 62116: prevenção de ilhamento.",
+        "ABNT NBR 16690 e NBR 5410: projeto elétrico.",
+        "Requisitos da distribuidora e geração distribuída.",
+        "Documentação técnica, inspeção e comissionamento."
+      ]
+    },
+    {
+      "titulo": "9. Simulação e desempenho energético — 8h",
+      "carga_horaria": 8,
+      "topicos": [
+        "Laboratório virtual com SAM, PVGIS e planilhas.",
+        "Modelagem de módulos, inversores e perdas.",
+        "Comparação entre cenários de irradiação e inclinação.",
+        "Análise de produção, autoconsumo e excedentes.",
+        "Indicadores de desempenho e análise de sensibilidade.",
+        "Interpretação de falhas e estratégias de monitoramento.",
+        "Relatório técnico com hipóteses e limitações."
+      ]
+    },
+    {
+      "titulo": "10. Viabilidade econômica e projeto integrador — 6h",
+      "carga_horaria": 6,
+      "topicos": [
+        "Investimento inicial e custos operacionais.",
+        "Fluxo de caixa, VPL, TIR e payback.",
+        "Custo nivelado de energia e cenários tarifários.",
+        "Degradação, manutenção e substituição de equipamentos.",
+        "Integração do dimensionamento e diagrama unifilar.",
+        "Entrega de memorial de cálculo e análise econômica."
+      ]
+    }
+  ]
+}
