@@ -26,6 +26,7 @@ def init(conn):
         revogado BOOLEAN NOT NULL DEFAULT FALSE
     )""")
     init_payment(cur)
+    init_test_document(cur)
     raw=os.getenv("SIGEU_ACEITE_ALUNO_SEED_JSON","")
     if not raw:
         cur.close(); return
@@ -62,6 +63,40 @@ def init(conn):
         cur.execute("RELEASE SAVEPOINT seed_aceite_aluno")
         print("Seed de aceite não aplicado:",type(e).__name__,flush=True)
     finally: cur.close()
+
+def init_test_document(cur):
+    # Test records are separate from all student accounts and academic records.
+    cur.execute("ALTER TABLE documentos_aceite_aluno ADD COLUMN IF NOT EXISTS teste BOOLEAN NOT NULL DEFAULT FALSE")
+    cur.execute("ALTER TABLE documentos_aceite_aluno ALTER COLUMN aluno_id DROP NOT NULL")
+    cur.execute("""DO $ BEGIN
+        IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname='aceite_aluno_ou_teste_ck' AND conrelid='documentos_aceite_aluno'::regclass) THEN
+            ALTER TABLE documentos_aceite_aluno ADD CONSTRAINT aceite_aluno_ou_teste_ck
+            CHECK ((teste AND aluno_id IS NULL) OR (NOT teste AND aluno_id IS NOT NULL));
+        END IF;
+    END $""")
+    raw=os.getenv("SIGEU_ACEITE_TESTE_JSON","")
+    if not raw: return
+    cur.execute("SAVEPOINT seed_teste_aceite")
+    try:
+        d=json.loads(raw)
+        ref=d["referencia"]; token=d["token"]
+        if not re.fullmatch(r"teste-checkout-[0-9-]{10,30}",ref) or not re.fullmatch(r"[A-Za-z0-9_-]{54}",token):
+            raise ValueError("configuração de teste inválida")
+        nome="USUÁRIO FICTÍCIO — TESTE"
+        ra="TESTE"; cpf="00000000000"; tel="00000000000"
+        titulo="SIMULAÇÃO — teste de assinatura e checkout"
+        corpo="Documento técnico de teste, sem validade acadêmica ou contratual. Não constitui matrícula nem declaração de conclusão. O checkout de produção poderá cobrar R$ 2,00, ou R$ 1,00 com o cupom TESTE1, somente se o operador decidir efetuar o pagamento. Não utilize dados ou assinatura de terceiros."
+        payload=json.dumps([nome,ra,cpf,titulo,corpo],ensure_ascii=False,separators=(",",":"))
+        cur.execute("""INSERT INTO documentos_aceite_aluno
+            (aluno_id,teste,referencia,titulo,corpo,nome,ra,cpf,telefone,token,hash_documento,expira_em,valor_cobranca_centavos,cupom_codigo,cupom_desconto_centavos)
+            VALUES(NULL,TRUE,%s,%s,%s,%s,%s,%s,%s,%s,%s,NOW()+INTERVAL '24 hours',200,'TESTE1',100)
+            ON CONFLICT(referencia) DO NOTHING""",(ref,titulo,corpo,nome,ra,cpf,tel,token,digest(payload)))
+        cur.execute("RELEASE SAVEPOINT seed_teste_aceite")
+        print("Documento isolado de teste configurado.",flush=True)
+    except Exception as e:
+        cur.execute("ROLLBACK TO SAVEPOINT seed_teste_aceite")
+        cur.execute("RELEASE SAVEPOINT seed_teste_aceite")
+        print("Seed de teste não aplicado:",type(e).__name__,flush=True)
 
 def init_payment(cur):
     for field, definition in (
