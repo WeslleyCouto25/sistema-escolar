@@ -397,6 +397,13 @@ def main():
     except Exception:
         app.logger.exception("SIGEU FV: emissão não concluída; rascunho preservado.")
 
+    # Emissão curricular de Psicologia, sem matrícula nem efetivação acadêmica.
+    from planos_catalogo.publicar_psicologia import emitir as emitir_planos_psico
+    try:
+        emitir_planos_psico()
+    except Exception:
+        app.logger.exception("SIGEU PSICO: emissão não concluída; rascunho preservado.")
+
     from course_editorial_smoke import smoke_editorial
     smoke_editorial()
     print("[MIGRATE] Banco conferido. DDL fora das requisições HTTP.", flush=True)
