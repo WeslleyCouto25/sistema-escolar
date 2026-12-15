@@ -11489,10 +11489,37 @@ def _aprovar_solicitacao_integrada_direto(solicitacao_id):
         conn.close()
 
 
+def _plano_catalogo_integrado(cur, disciplina_id, incluir_pdf=False):
+    """Consulta o plano curricular publicado e vinculado, sem criar registro acadêmico."""
+    campos_pdf = ",p.documento_pdf" if incluir_pdf else ""
+    cur.execute("""
+        SELECT p.codigo,p.hash_pdf,p.hash_conteudo,p.emitido_em""" + campos_pdf + """
+        FROM disciplina_plano p JOIN disciplinas d ON d.id=p.disciplina_id
+        WHERE p.disciplina_id=%s AND p.status='publicado'
+          AND p.documento_pdf IS NOT NULL AND p.hash_pdf IS NOT NULL
+          AND p.carga_horaria=d.carga_horaria
+        ORDER BY p.emitido_em DESC NULLS LAST,p.id DESC LIMIT 1
+    """,(disciplina_id,))
+    row=cur.fetchone()
+    if not row:
+        return None
+    doc=dict(row)
+    doc.update(origem="catalogo",id=None,conteudo_html="",data_geracao=doc.get("emitido_em"))
+    return doc
+
+
 def _copiar_pdf_integrado_existente(doc, destino):
     """Reutiliza os bytes da via já emitida quando o arquivo e SHA estão registrados."""
     if not doc:
         return False
+    if doc.get("origem")=="catalogo":
+        data=bytes(doc.get("documento_pdf") or b"")
+        digest=str(doc.get("hash_pdf") or "").lower()
+        if not data.startswith(b"%PDF-") or len(data)>50*1024*1024 or not re.fullmatch(r"[0-9a-f]{64}",digest) or hashlib.sha256(data).hexdigest()!=digest:
+            raise ValueError("Integridade do plano de catálogo não confirmada: "+str(doc.get("codigo") or ""))
+        with open(destino,"wb") as fh:
+            fh.write(data)
+        return True
     raw = doc.get("metadados")
     try:
         meta = raw if isinstance(raw, dict) else json.loads(raw or "{}")
@@ -11617,6 +11644,10 @@ def _gerar_previa_admin_integrada(solicitacao_id, itens_incluir=None, itens_rege
                 existentes["declaracao_conclusao"][did] = dict(row) if row else None
 
             for did in sorted(selecao["plano_ensino"]):
+                catalogo = _plano_catalogo_integrado(cur, did, incluir_pdf=True)
+                if catalogo:
+                    existentes["plano_ensino"][did] = catalogo
+                    continue
                 cur.execute("""
                     SELECT id,codigo,conteudo_html,hash_documento,data_geracao,metadados
                     FROM documentos_autenticados
@@ -11642,6 +11673,10 @@ def _gerar_previa_admin_integrada(solicitacao_id, itens_incluir=None, itens_rege
         planos_preparados = {}
         for did in sorted(selecao["plano_ensino"]):
             atual = existentes["plano_ensino"].get(did)
+            if atual and atual.get("origem")=="catalogo":
+                # A via curricular publicada é reutilizada byte por byte; a revisão
+                # é feita no catálogo, não por geração automática no pacote.
+                continue
             precisa_gerar = (atual is None) or (f"plano_ensino:{did}" in regenerar_canon)
             if precisa_gerar:
                 planos_preparados[did] = _preparar_plano_regenerado_integrado(did, base_url)
@@ -11690,7 +11725,8 @@ def _gerar_previa_admin_integrada(solicitacao_id, itens_incluir=None, itens_rege
                               "novo_plano":novo,"alterar":True})
             else:
                 specs.append({"tipo":"plano_ensino","disciplina_id":did,"codigo":atual.get("codigo"),
-                              "html":atual["conteudo_html"],"documento_id":atual["id"],"alterar":False})
+                              "html":atual["conteudo_html"],"documento_id":atual["id"],"alterar":False,
+                              "origem":atual.get("origem","legado")})
 
         if not specs:
             raise ValueError("Nenhum componente disponível para montar o pacote.")
@@ -11777,6 +11813,8 @@ def _gerar_previa_admin_integrada(solicitacao_id, itens_incluir=None, itens_rege
                     )
 
                 item = {"id": doc_id, "tipo": spec["tipo"], "codigo": spec.get("codigo")}
+                if spec.get("origem")=="catalogo":
+                    item["origem"]="catalogo"
                 if spec.get("disciplina_id") is not None:
                     item["disciplina_id"] = spec["disciplina_id"]
                 componentes.append(item)
@@ -12188,6 +12226,12 @@ def _opcoes_admin_documentos_aluno(aluno_id):
             """, (aluno_id, did))
             decl = cur.fetchone()
             d["declaracao_existente"] = dict(decl) if decl else None
+
+            catalogo = _plano_catalogo_integrado(cur, did)
+            if catalogo:
+                d["plano_existente"] = catalogo
+                d["plano_padrao_atual"] = True
+                continue
 
             cur.execute("""
                 SELECT id,codigo,data_geracao,conteudo_html
