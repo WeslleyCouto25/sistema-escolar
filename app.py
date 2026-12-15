@@ -8167,8 +8167,14 @@ def mew_planos_ensino():
         ORDER BY lista.id DESC LIMIT 500
     """); planos=cursor.fetchall()
     cursor.execute("SELECT id,nome FROM disciplinas ORDER BY nome"); disciplinas=cursor.fetchall()
-    cursor.execute("SELECT id,nome,ra FROM alunos ORDER BY nome"); alunos=cursor.fetchall(); conn.close()
-    return render_template("mew/planos_ensino.html",planos=planos,total_planos=len(planos),disciplinas=disciplinas,alunos=alunos)
+    cursor.execute("SELECT id,nome,ra FROM alunos ORDER BY nome"); alunos=cursor.fetchall()
+    cursor.execute("""SELECT p.codigo,p.nome,p.carga_horaria,d.nome AS disciplina_vinculada
+        FROM disciplina_plano p LEFT JOIN disciplinas d ON d.id=p.disciplina_id
+        WHERE p.status='publicado' AND p.documento_pdf IS NOT NULL AND p.hash_pdf IS NOT NULL
+        ORDER BY p.emitido_em DESC NULLS LAST,p.id DESC""")
+    planos_catalogo=cursor.fetchall()
+    conn.close()
+    return render_template("mew/planos_ensino.html",planos=planos,total_planos=len(planos),disciplinas=disciplinas,alunos=alunos,planos_catalogo=planos_catalogo)
 
 
 
