@@ -40,6 +40,8 @@ def init_declaracoes_livres(conn):
     """)
     cur.execute("ALTER TABLE declaracoes_livres ADD COLUMN IF NOT EXISTS modelo TEXT NOT NULL DEFAULT 'extensao'")
     cur.close()
+    from documentos_aceite_aluno import init as init_aceite_aluno
+    init_aceite_aluno(conn)
 
 def cpf_valido(cpf):
     if not re.fullmatch(r"[0-9]{11}", cpf) or len(set(cpf)) == 1:
@@ -58,7 +60,7 @@ label{display:block;margin:14px 0}input,textarea{display:block;width:100%;box-si
 button{padding:11px 18px;background:#353b40;color:white;border:0;cursor:pointer}a{color:#354b60}
 article{border:1px solid #d0d5da;padding:20px;margin:12px 0;border-radius:8px}small{color:#555}nav{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0;border-bottom:1px solid #d0d5da;padding-bottom:14px}nav a{padding:10px 14px;text-decoration:none;border:1px solid #d0d5da;border-radius:6px}nav a[aria-current="page"]{background:#353b40;color:white}
 </style><a href="/mew/dashboard">Painel MEW</a>
-<h1>Declarações livres</h1><p>Rascunhos privados não geram validação pública. A aprovação nominal é registrada na data real.</p>
+<h1>Declarações livres</h1><p><a href="/mew/documentos-assinatura">Documentos para assinatura do aluno</a></p><p>Rascunhos privados não geram validação pública. A aprovação nominal é registrada na data real.</p>
 <nav aria-label="Seções de declarações">{% for chave,rotulo in [("nova","Nova declaração"),("importar","Importar rascunhos"),("pendencias","Pendências (" ~ pendentes ~ ")"),("emitidas","Emitidas (" ~ emitidas ~ ")")] %}<a href="{{url_for('declaracoes_livres', aba=chave)}}" {% if aba == chave %}aria-current="page"{% endif %}>{{rotulo}}</a>{% endfor %}</nav>
 {% if aba == "importar" %}
 <h2>Importar rascunhos</h2><p>Envie um arquivo JSON com até 50 declarações. O sistema valida os campos e grava somente rascunhos privados, sem emitir ou assinar documentos.</p>
@@ -113,6 +115,8 @@ def render_doc(d, codigo, qr, digest, agora):
     """ + _document_end()
 
 def registrar_declaracoes_livres(app, main):
+    from documentos_aceite_aluno import register as register_aceite_aluno
+    register_aceite_aluno(app, main)
     @app.route("/mew/declaracoes-livres", methods=["GET", "POST"])
     def declaracoes_livres():
         if not session.get("mew_admin"):
