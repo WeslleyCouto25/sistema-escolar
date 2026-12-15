@@ -242,6 +242,42 @@ def publicar(servico, codigo):
         conn.close()
 
 
+def atrelar_plano(get_db, codigo, disciplina_id):
+    """Vincula documento publicado a cadastro existente, sem criar registros acadêmicos."""
+    import unicodedata
+    def norm(v):
+        return " ".join("".join(c for c in unicodedata.normalize("NFKD",str(v).casefold()) if not unicodedata.combining(c)).split())
+    if not isinstance(disciplina_id,int) or disciplina_id < 1:
+        raise ValueError("Selecione uma disciplina existente.")
+    conn=get_db()
+    try:
+        cur=conn.cursor()
+        cur.execute("SELECT id,nome,carga_horaria FROM disciplinas WHERE id=%s FOR UPDATE",(disciplina_id,))
+        disc=cur.fetchone()
+        if not disc:
+            raise ValueError("Disciplina inexistente.")
+        cur.execute("SELECT codigo,nome,carga_horaria,status,disciplina_id,documento_pdf,hash_pdf FROM disciplina_plano WHERE codigo=%s FOR UPDATE",(codigo,))
+        plano=cur.fetchone()
+        if not plano or plano["status"]!="publicado" or not plano["documento_pdf"] or not plano["hash_pdf"]:
+            raise ValueError("Selecione um plano publicado e íntegro.")
+        if not hmac.compare_digest(hashlib.sha256(bytes(plano["documento_pdf"])).hexdigest(),plano["hash_pdf"]):
+            raise ValueError("Falha de integridade do PDF.")
+        if norm(plano["nome"])!=norm(disc["nome"]):
+            raise ValueError("Os títulos da disciplina e do plano são diferentes. Confira a correspondência curricular; não será feito um vínculo incorreto.")
+        if plano["carga_horaria"]!=disc["carga_horaria"]:
+            raise ValueError("As cargas horárias não coincidem.")
+        if plano["disciplina_id"] not in (None,disciplina_id):
+            raise ValueError("Este plano está associado a outra disciplina.")
+        cur.execute("UPDATE disciplina_plano SET disciplina_id=NULL WHERE disciplina_id=%s AND codigo<>%s AND status='publicado'",(disciplina_id,codigo))
+        cur.execute("UPDATE disciplina_plano SET disciplina_id=%s WHERE codigo=%s",(disciplina_id,codigo))
+        conn.commit()
+    except Exception:
+        conn.rollback()
+        raise
+    finally:
+        conn.close()
+
+
 def efetivar(get_db, codigo):
     """Ação administrativa explícita: cadastro acadêmico, sem matrícula nem provas fictícias."""
     conn = get_db()
@@ -386,6 +422,9 @@ def registrar(app, servico):
                 elif acao=="publicar":
                     if request.form.get("confirmacao")!="1": raise ValueError("Confirme a revisão e autorização.")
                     publicar(servico,codigo)
+                elif acao=="atrelar":
+                    atrelar_plano(servico.get_db_connection,codigo,request.form.get("disciplina_id",type=int))
+                    return redirect(url_for("disciplina_plano_admin",vinculado=1)+"#atrelar-plano")
                 elif acao=="efetivar":
                     if request.form.get("confirmacao")!="1": raise ValueError("Confirme a efetivação.")
                     efetivar(servico.get_db_connection,codigo)
@@ -413,12 +452,19 @@ def registrar(app, servico):
                 erro="Operação interrompida; consulte os logs. Nenhuma alteração parcial confirmada."
         rows=consulta("SELECT codigo,nome,carga_horaria,valor,docente,status,disciplina_id,conteudo FROM disciplina_plano ORDER BY id DESC",all=True)
         docentes=consulta("SELECT nome,confirmado FROM disciplina_plano_docentes ORDER BY nome",all=True)
+        disciplinas=consulta("SELECT id,nome,carga_horaria FROM disciplinas ORDER BY nome,id",all=True)
         modelo={"nome":"","carga_horaria":80,"valor":"799.90","docente":"","ementa":"","objetivo_geral":"","objetivos_especificos":"","habilidades":"","pre_requisitos":"Nenhum","enquadramento_curricular":"","metodologia":"","avaliacao":"","bibliografia_basica":"","bibliografia_complementar":"","unidades":[{"titulo":"","carga_horaria":8,"topicos":["","","","","",""]} for _ in range(10)]}
         return render_template_string(ESTILO+CAB+"""<main><a href="/mew/dashboard">← Painel MEW</a><h1>Disciplinas com plano de ensino</h1><p>Catálogo independente. Publicar um plano não cria disciplina, vínculo docente ou matrícula.</p><p><a href="/planos-de-ensino" target="_blank">Abrir catálogo público</a></p>{% if erro %}<section class="erro">{{erro}}</section>{% endif %}
         <section><h2>CRIAR PLANO DE DISCIPLINA SIGEU</h2><p>Cole o conteúdo revisado em JSON. Não utiliza API paga. Os links provisórios são armazenados somente no catálogo.</p><form method="post"><input type="hidden" name="csrf" value="{{csrf}}"><input type="hidden" name="acao" value="criar"><textarea name="json" required>{{modelo}}</textarea><button>Salvar rascunho</button></form></section>
+        <section id="atrelar-plano"><h2>Atrelar plano a disciplina existente</h2><p>Selecione uma disciplina cadastrada e um plano publicado. O novo vínculo substitui o plano de catálogo anterior sem alterar matrícula, capítulos ou notas.</p>
+        {% if vinculado %}<p class="ok" role="status">Plano vinculado com sucesso.</p>{% endif %}
+        <form method="post"><input type="hidden" name="csrf" value="{{csrf}}"><input type="hidden" name="acao" value="atrelar">
+        <p><label for="disciplina_id">Disciplina cadastrada</label><br><select id="disciplina_id" name="disciplina_id" required><option value="">Selecione...</option>{% for d in disciplinas %}<option value="{{d.id}}">{{d.nome}} — {{d.carga_horaria}}h (#{{d.id}})</option>{% endfor %}</select></p>
+        <p><label for="codigo_plano">Plano publicado</label><br><select id="codigo_plano" name="codigo" required><option value="">Selecione...</option>{% for r in rows if r.status=='publicado' %}<option value="{{r.codigo}}">{{r.nome}} — {{r.carga_horaria}}h · {{r.codigo}}{% if r.disciplina_id %} (vinculado #{{r.disciplina_id}}){% endif %}</option>{% endfor %}</select></p>
+        <button>Atrelar plano</button></form></section>
         <section><h2>Planos cadastrados</h2>{% for r in rows %}<article><b>{{r.nome}}</b> · {{r.carga_horaria}}h · {{moeda(r.valor)}} · {{r.status}}<p>Docente: {{r.docente or 'A designar'}} · {{r.codigo}}</p>
         {% if r.status=='rascunho' %}<details><summary>Conferir conteúdo curricular antes da publicação</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere">{{r.conteudo|tojson(indent=2)}}</pre></details><form method="post"><input type="hidden" name="csrf" value="{{csrf}}"><input type="hidden" name="codigo" value="{{r.codigo}}"><input type="hidden" name="acao" value="publicar"><label><input type="checkbox" name="confirmacao" value="1" required> Revisei conteúdo, bibliografia e autorizo a emissão institucional.</label><br><button>Publicar plano autenticado</button></form>
         {% elif r.status=='publicado' %}<p><a href="{{url_for('disciplina_plano_publico',codigo=r.codigo)}}" target="_blank">Link público</a> · <a href="{{url_for('disciplina_plano_pdf',codigo=r.codigo)}}" target="_blank">PDF</a></p>
-        {% if not r.disciplina_id %}<form method="post"><input type="hidden" name="csrf" value="{{csrf}}"><input type="hidden" name="codigo" value="{{r.codigo}}"><input type="hidden" name="acao" value="efetivar"><label><input type="checkbox" required name="confirmacao" value="1"> Autorizo criar o cadastro acadêmico sem matrícula; materiais e avaliações ainda precisam ser cadastrados.</label><br><button>Efetivar disciplina</button></form>{% else %}<p class="ok">Disciplina acadêmica #{{r.disciplina_id}} criada.</p>{% endif %}
+        {% if not r.disciplina_id %}<form method="post"><input type="hidden" name="csrf" value="{{csrf}}"><input type="hidden" name="codigo" value="{{r.codigo}}"><input type="hidden" name="acao" value="efetivar"><label><input type="checkbox" required name="confirmacao" value="1"> Autorizo criar o cadastro acadêmico sem matrícula; materiais e avaliações ainda precisam ser cadastrados.</label><br><button>Efetivar disciplina</button></form>{% else %}<p class="ok">Vinculado à disciplina acadêmica #{{r.disciplina_id}}.</p>{% endif %}
         <form method="post"><input type="hidden" name="csrf" value="{{csrf}}"><input type="hidden" name="codigo" value="{{r.codigo}}"><input type="hidden" name="acao" value="retirar"><button onclick="return confirm('Retirar este plano do catálogo?')">Retirar oferta</button></form>{% endif %}</article>{% else %}<p>Nenhum plano cadastrado.</p>{% endfor %}</section>
-        <section><h2>Cadastro docente de referência ({{docentes|length}})</h2><p>Lista interna de possíveis docentes. Confirme a autorização real antes de atribuir o nome a qualquer plano.</p>{% for d in docentes %}<form method="post"><input type="hidden" name="csrf" value="{{csrf}}"><input type="hidden" name="acao" value="confirmar_docente"><input type="hidden" name="docente" value="{{d.nome}}"><b>{{d.nome}}</b> {% if d.confirmado %}<span class="ok">Autorização confirmada</span>{% else %}<label><input type="checkbox" name="confirmacao" value="1" required> Autorização verificada</label> <button>Confirmar</button>{% endif %}</form>{% endfor %}</section></main>""",rows=rows,docentes=docentes,csrf=token(),erro=erro,modelo=json.dumps(modelo,ensure_ascii=False,indent=2),moeda=moeda)
+        <section><h2>Cadastro docente de referência ({{docentes|length}})</h2><p>Lista interna de possíveis docentes. Confirme a autorização real antes de atribuir o nome a qualquer plano.</p>{% for d in docentes %}<form method="post"><input type="hidden" name="csrf" value="{{csrf}}"><input type="hidden" name="acao" value="confirmar_docente"><input type="hidden" name="docente" value="{{d.nome}}"><b>{{d.nome}}</b> {% if d.confirmado %}<span class="ok">Autorização confirmada</span>{% else %}<label><input type="checkbox" name="confirmacao" value="1" required> Autorização verificada</label> <button>Confirmar</button>{% endif %}</form>{% endfor %}</section></main>""",rows=rows,docentes=docentes,disciplinas=disciplinas,vinculado=request.args.get("vinculado")=="1",csrf=token(),erro=erro,modelo=json.dumps(modelo,ensure_ascii=False,indent=2),moeda=moeda)
