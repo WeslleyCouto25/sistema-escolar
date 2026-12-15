@@ -1906,10 +1906,14 @@ def disciplina(disciplina_id):
     disciplina = cursor.fetchone()
 
     capitulos = _editorial_chapters(cursor, disciplina_id)
-    cursor.execute(
-        "SELECT r2_key FROM planos_ensino_r2 WHERE disciplina_id=%s",
-        (disciplina_id,),
-    )
+    cursor.execute("""
+        SELECT 1 FROM disciplina_plano
+        WHERE disciplina_id=%s AND status='publicado'
+          AND documento_pdf IS NOT NULL AND hash_pdf IS NOT NULL
+        UNION ALL
+        SELECT 1 FROM planos_ensino_r2 WHERE disciplina_id=%s
+        LIMIT 1
+    """, (disciplina_id, disciplina_id))
     plano_disponivel = cursor.fetchone() is not None
     editorial = course_editorial_global.resolve_course(disciplina["nome"], capitulos) if disciplina else None
     editorial_open, editorial_graded, editorial_progress = [], [], {}
@@ -1978,17 +1982,29 @@ def plano_ensino_privado(disciplina_id):
             row = cur.fetchone()
             if not row or row.get("status") != "pago":
                 abort(403)
-        cur.execute(
-            "SELECT r2_key FROM planos_ensino_r2 WHERE disciplina_id=%s",
-            (disciplina_id,),
-        )
-        plan = cur.fetchone()
+        cur.execute("""
+            SELECT codigo FROM disciplina_plano
+            WHERE disciplina_id=%s AND status='publicado'
+              AND documento_pdf IS NOT NULL AND hash_pdf IS NOT NULL
+            ORDER BY emitido_em DESC NULLS LAST,id DESC LIMIT 1
+        """, (disciplina_id,))
+        catalogo = cur.fetchone()
+        plan = None
+        if not catalogo:
+            cur.execute(
+                "SELECT r2_key FROM planos_ensino_r2 WHERE disciplina_id=%s",
+                (disciplina_id,),
+            )
+            plan = cur.fetchone()
     finally:
         conn.close()
-    if not plan:
+    if catalogo:
+        response = redirect(url_for("disciplina_plano_pdf", codigo=catalogo["codigo"]))
+    elif plan:
+        from r2_storage import presigned_url
+        response = redirect(presigned_url(plan["r2_key"], expires=600))
+    else:
         abort(404)
-    from r2_storage import presigned_url
-    response = redirect(presigned_url(plan["r2_key"], expires=600))
     response.headers["Cache-Control"] = "private, no-store"
     response.headers["Referrer-Policy"] = "no-referrer"
     return response
