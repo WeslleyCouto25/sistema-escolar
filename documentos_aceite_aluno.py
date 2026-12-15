@@ -1,6 +1,10 @@
 """Documentos de aceite do aluno, sem alterar notas, pagamentos ou histórico."""
 import os, json, re, secrets, hashlib, base64, io
 from datetime import datetime, timezone
+from decimal import Decimal, InvalidOperation
+from urllib.parse import urlsplit
+import hmac
+from flask import jsonify
 from flask import abort, redirect, request, session, render_template_string, url_for, make_response, send_file
 from werkzeug.security import generate_password_hash
 from PIL import Image, ImageChops
@@ -21,6 +25,7 @@ def init(conn):
         telefone_confirmado TEXT, aceite_hash TEXT, tentativas INTEGER NOT NULL DEFAULT 0,
         revogado BOOLEAN NOT NULL DEFAULT FALSE
     )""")
+    init_payment(cur)
     raw=os.getenv("SIGEU_ACEITE_ALUNO_SEED_JSON","")
     if not raw:
         cur.close(); return
@@ -50,12 +55,63 @@ def init(conn):
                                VALUES(%s,%s,%s,%s,%s,%s,%s,%s)""",
                             (aluno["id"],cpf,tel,d["endereco"],d["cidade"],d["estado"],d["cep"],d["email_alternativo"]))
             insert(cur,aluno,cpf,tel,d["titulo"],d["corpo"],d["referencia"])
+        seed_payment(cur)
         cur.execute("RELEASE SAVEPOINT seed_aceite_aluno")
     except Exception as e:
         cur.execute("ROLLBACK TO SAVEPOINT seed_aceite_aluno")
         cur.execute("RELEASE SAVEPOINT seed_aceite_aluno")
         print("Seed de aceite não aplicado:",type(e).__name__,flush=True)
     finally: cur.close()
+
+def init_payment(cur):
+    for field, definition in (
+        ("valor_cobranca_centavos","BIGINT NOT NULL DEFAULT 0"),
+        ("cupom_codigo","TEXT"), ("cupom_desconto_centavos","BIGINT NOT NULL DEFAULT 0"),
+        ("checkout_url","TEXT"), ("checkout_referencia","TEXT UNIQUE"),
+        ("checkout_valor_centavos","BIGINT"), ("checkout_cupom","TEXT"),
+        ("checkout_payment_id","TEXT"), ("checkout_status","TEXT"),
+    ):
+        cur.execute(f"ALTER TABLE documentos_aceite_aluno ADD COLUMN IF NOT EXISTS {field} {definition}")
+
+def cents(value):
+    try:
+        n=Decimal(str(value or "0").strip().replace(",","."))
+        if not n.is_finite() or n<0 or n>1000000 or n!=n.quantize(Decimal("0.01")): raise ValueError()
+        return int(n*100)
+    except (InvalidOperation,ValueError,OverflowError):
+        abort(400,"Valor inválido; use até duas casas decimais.")
+
+def configure(cur,did,amount,code,discount):
+    code=str(code or "").strip().upper()
+    if amount<0 or discount<0 or (discount and discount>=amount) or bool(code)!=bool(discount) or (code and not re.fullmatch(r"[A-Z0-9_-]{3,40}",code)):
+        abort(400,"Confira valor e cupom. O desconto deve ser inferior à cobrança.")
+    cur.execute("""UPDATE documentos_aceite_aluno SET valor_cobranca_centavos=%s,cupom_codigo=%s,cupom_desconto_centavos=%s
+                   WHERE id=%s AND checkout_referencia IS NULL AND NOT revogado""",(amount,code or None,discount,did))
+    if cur.rowcount!=1: abort(409,"Documento não disponível ou checkout já criado.")
+
+def seed_payment(cur):
+    raw=os.getenv("SIGEU_ACEITE_COBRANCA_JSON","")
+    if not raw: return
+    p=json.loads(raw)
+    cur.execute("SELECT id,valor_cobranca_centavos,checkout_referencia FROM documentos_aceite_aluno WHERE referencia=%s FOR UPDATE",(p["referencia"],))
+    d=cur.fetchone()
+    if d and not d["valor_cobranca_centavos"] and not d["checkout_referencia"]:
+        configure(cur,d["id"],cents(p["valor"]),p["cupom"],cents(p["desconto"]))
+
+def checkout_total(d,code):
+    if not d["valor_cobranca_centavos"]: abort(400,"Não há cobrança neste documento.")
+    code=str(code or "").strip().upper()
+    if code and (not d["cupom_codigo"] or not secrets.compare_digest(code,d["cupom_codigo"])):
+        return None
+    return d["valor_cobranca_centavos"]-(d["cupom_desconto_centavos"] if code else 0)
+
+def brl(n):
+    return "R$ "+format(Decimal(n or 0)/100,",.2f").replace(",","_").replace(".",",").replace("_",".")
+
+def checkout_link(value):
+    u=urlsplit(value or "")
+    host=u.hostname or ""
+    return u.scheme=="https" and not u.username and not u.password and (host=="mercadopago.com.br" or host.endswith(".mercadopago.com.br") or host=="mercadopago.com" or host.endswith(".mercadopago.com"))
 
 def insert(cur,a,cpf,tel,titulo,corpo,ref=None):
     token=secrets.token_urlsafe(40)
@@ -70,13 +126,13 @@ STYLE="""<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="vie
 ADMIN=STYLE+"""<a href="/mew/dashboard">Painel MEW</a> · <a href="/mew/declaracoes-livres">Declarações livres</a><h1>Documentos para assinatura do aluno</h1>
 <form method="get"><label>Localizar aluno por nome ou RA<input name="q" value="{{q}}" required></label><button>Buscar aluno</button></form>
 {% for a in alunos %}<form method="post"><input type="hidden" name="csrf" value="{{csrf}}"><input type="hidden" name="aluno_id" value="{{a.id}}"><input type="hidden" name="acao" value="criar"><b>{{a.nome}} · RA {{a.ra}}</b>
-<label>Título<input name="titulo" maxlength="180" required></label><label>Texto integral do documento<textarea name="corpo" rows="9" maxlength="20000" required></textarea></label><label><input type="checkbox" name="confirmar" required> Revisei o documento e autorizo o envio individual ao aluno.</label><button>Gerar link de assinatura</button></form>{% endfor %}
+<label>Título<input name="titulo" maxlength="180" required></label><label>Texto integral do documento<textarea name="corpo" rows="9" maxlength="20000" required></textarea></label><label><input type="checkbox" name="confirmar" required> Revisei o documento e autorizo o envio individual ao aluno.</label><label>Valor a cobrar após assinatura (opcional, em reais)<input name="valor_cobranca" inputmode="decimal" placeholder="0,00"></label><label>Código do cupom (opcional)<input name="cupom_codigo" maxlength="40"></label><label>Desconto fixo em reais<input name="cupom_desconto" inputmode="decimal" placeholder="0,00"></label><button>Gerar link de assinatura</button></form>{% endfor %}
 <h2>Documentos cadastrados</h2>{% for d in docs %}<article><b>{{d.titulo}}</b><p>{{d.nome}} · RA {{d.ra}} · {{'Assinado' if d.assinado_em else ('Revogado' if d.revogado else 'Aguardando assinatura')}}</p>
-{% if d.assinado_em %}<a href="{{url_for('aceite_aluno_pdf',did=d.id)}}">PDF assinado</a>{% elif not d.revogado %}<label>Link individual (enviar somente ao aluno)<input readonly value="{{base}}/assinar-documento/{{d.token}}" onclick="this.select()"></label><form method="post"><input type="hidden" name="csrf" value="{{csrf}}"><input type="hidden" name="acao" value="revogar"><input type="hidden" name="id" value="{{d.id}}"><button>Revogar link</button></form>{% endif %}</article>{% else %}<p>Nenhum documento.</p>{% endfor %}</html>"""
+{% if not d.revogado %}<p>Cobrança: {{brl(d.valor_cobranca_centavos)}} · Cupom: {{d.cupom_codigo or "Nenhum"}} · Desconto: {{brl(d.cupom_desconto_centavos)}} · {{d.checkout_status or "Checkout não criado"}}</p>{% if not d.checkout_referencia %}<form method="post"><input type="hidden" name="csrf" value="{{csrf}}"><input type="hidden" name="acao" value="configurar_cobranca"><input type="hidden" name="id" value="{{d.id}}"><label>Valor (R$)<input name="valor_cobranca" value="{{d.valor_cobranca_centavos/100}}"></label><label>Cupom<input name="cupom_codigo" value="{{d.cupom_codigo or ''}}"></label><label>Desconto (R$)<input name="cupom_desconto" value="{{d.cupom_desconto_centavos/100}}"></label><button>Salvar cobrança</button></form>{% endif %}{% endif %}{% if d.assinado_em %}<a href="{{url_for('aceite_aluno_pdf',did=d.id)}}">PDF assinado</a>{% elif not d.revogado %}<label>Link individual (enviar somente ao aluno)<input readonly value="{{base}}/assinar-documento/{{d.token}}" onclick="this.select()"></label><form method="post"><input type="hidden" name="csrf" value="{{csrf}}"><input type="hidden" name="acao" value="revogar"><input type="hidden" name="id" value="{{d.id}}"><button>Revogar link</button></form>{% endif %}</article>{% else %}<p>Nenhum documento.</p>{% endfor %}</html>"""
 PUBLIC=STYLE+"""<h1>SiGEU Educacional</h1><h2>Confirmação de documento</h2>
 {% if not verificado %}<form method="post"><input type="hidden" name="csrf" value="{{csrf}}"><input type="hidden" name="acao" value="verificar"><p>Confirme seus dados para acessar o documento individual.</p><label>CPF<input name="cpf" inputmode="numeric" autocomplete="off" required></label><label>Celular cadastrado (DDD e número)<input name="telefone" type="tel" autocomplete="off" required></label><button>Conferir documento</button></form>
 {% else %}<article><h2>{{d.titulo}}</h2><p>{{d.nome}} · RA {{d.ra}} · CPF final {{d.cpf[-2:]}}</p><div class="corpo">{{d.corpo}}</div><small>Integridade SHA-256: {{d.hash_documento}}</small></article>
-{% if d.assinado_em %}<article><b>Assinatura registrada em {{d.assinado_em}}.</b><p><a href="{{url_for('aceite_aluno_publico_pdf',token=d.token)}}">Baixar PDF assinado</a></p></article>
+{% if d.assinado_em %}<article><b>Assinatura registrada em {{d.assinado_em}}.</b><p><a href="{{url_for('aceite_aluno_publico_pdf',token=d.token)}}">Baixar PDF assinado</a></p></article>{% if d.valor_cobranca_centavos %}<article><h2>Prosseguir para pagamento</h2><p>Valor original da cobrança: {{brl(d.valor_cobranca_centavos)}}</p>{% if d.checkout_status == 'approved' %}<b>Pagamento confirmado pelo Mercado Pago.</b>{% elif d.checkout_url %}<p>Valor do checkout: <b>{{brl(d.checkout_valor_centavos)}}</b></p><p><a href="{{d.checkout_url}}" rel="noreferrer">Continuar para Mercado Pago</a></p>{% else %}<form method="post"><input type="hidden" name="csrf" value="{{csrf}}"><label>Tem algum cupom?<input name="cupom" maxlength="40" value="{{cupom or ''}}" placeholder="Digite seu código"></label>{% if erro %}<p role="alert">{{erro}}</p>{% endif %}<button name="acao" value="simular_cupom">Aplicar cupom</button>{% if total is not none %}<p>Desconto: {{brl(d.valor_cobranca_centavos-total)}}</p><p>Total a pagar: <b>{{brl(total)}}</b></p><button name="acao" value="checkout">Prosseguir para Mercado Pago</button>{% endif %}</form>{% endif %}<small>O pagamento só será confirmado após validação pelo Mercado Pago.</small></article>{% endif %}
 {% else %}<form method="post" id="sign"><input type="hidden" name="csrf" value="{{csrf}}"><input type="hidden" name="acao" value="assinar"><input type="hidden" name="assinatura" id="assinatura"><label><input type="checkbox" name="aceite" required> Li e concordo com o conteúdo acima. Confirmo que esta é minha assinatura e autorizo seu armazenamento como evidência deste aceite.</label><p>Assine com o dedo ou mouse:</p><canvas id="pad" width="900" height="270"></canvas><p><button type="button" id="clear">Limpar</button> <button>Confirmar assinatura</button></p></form>
 <script>const c=document.getElementById('pad'),x=c.getContext('2d');let down=false,ink=false;x.strokeStyle='#172a40';x.lineWidth=4;x.lineCap='round';function p(e){const r=c.getBoundingClientRect();return [(e.clientX-r.left)*c.width/r.width,(e.clientY-r.top)*c.height/r.height]}c.onpointerdown=e=>{down=true;c.setPointerCapture(e.pointerId);x.beginPath();x.moveTo(...p(e))};c.onpointermove=e=>{if(down){x.lineTo(...p(e));x.stroke();ink=true}};c.onpointerup=c.onpointercancel=()=>down=false;document.getElementById('clear').onclick=()=>{x.clearRect(0,0,c.width,c.height);ink=false};document.getElementById('sign').onsubmit=e=>{if(!ink){e.preventDefault();alert('Desenhe sua assinatura.');return}document.getElementById('assinatura').value=c.toDataURL('image/png')}</script>{% endif %}{% endif %}</html>"""
 PDF=STYLE+"""<article><h1>SiGEU Educacional</h1><h2>{{d.titulo}}</h2><p>{{d.nome}} · RA {{d.ra}} · CPF final {{d.cpf[-2:]}}</p><div class="corpo">{{d.corpo}}</div><hr><p>Assinatura registrada em {{d.assinado_em}}.</p><img style="width:300px;max-width:100%" src="data:image/png;base64,{{sig}}" alt="Assinatura do aluno"><p>Documento SHA-256: {{d.hash_documento}}</p><p>Assinatura SHA-256: {{d.hash_assinatura}}</p><p>Registro de aceite: {{d.aceite_hash}}</p></article></html>"""
@@ -107,18 +163,21 @@ def register(app,main):
                 if not secrets.compare_digest(csrf,request.form.get("csrf","")): abort(403)
                 if request.form.get("acao")=="revogar":
                     cur.execute("UPDATE documentos_aceite_aluno SET revogado=TRUE WHERE id=%s AND assinado_em IS NULL",(request.form.get("id",type=int),))
+                elif request.form.get("acao")=="configurar_cobranca":
+                    configure(cur,request.form.get("id",type=int),cents(request.form.get("valor_cobranca")),request.form.get("cupom_codigo"),cents(request.form.get("cupom_desconto")))
                 elif request.form.get("acao")=="criar":
                     cur.execute("SELECT a.id,a.nome,a.ra,p.cpf,p.telefone FROM alunos a JOIN dados_pessoais p ON p.aluno_id=a.id WHERE a.id=%s",(request.form.get("aluno_id",type=int),))
                     a=cur.fetchone(); titulo=request.form.get("titulo","").strip(); corpo=request.form.get("corpo","").strip()
                     if not a or len(digits(a["cpf"]))!=11 or len(digits(a["telefone"])) not in (10,11) or not 1<=len(titulo)<=180 or not 1<=len(corpo)<=20000 or not request.form.get("confirmar"): abort(400,"Confira identificação, telefone e documento.")
-                    insert(cur,a,digits(a["cpf"]),digits(a["telefone"]),titulo,corpo)
+                    did=insert(cur,a,digits(a["cpf"]),digits(a["telefone"]),titulo,corpo)
+                    configure(cur,did,cents(request.form.get("valor_cobranca")),request.form.get("cupom_codigo"),cents(request.form.get("cupom_desconto")))
                 else: abort(400)
                 conn.commit(); return redirect(url_for("aceite_aluno_admin"))
             q=request.args.get("q","").strip()[:100]; alunos=[]
             if q:
                 cur.execute("SELECT id,nome,ra FROM alunos WHERE nome ILIKE %s OR ra=%s ORDER BY nome LIMIT 30",("%"+q+"%",q)); alunos=cur.fetchall()
-            cur.execute("SELECT id,nome,ra,titulo,token,assinado_em,revogado FROM documentos_aceite_aluno ORDER BY id DESC LIMIT 100")
-            return private_response(render_template_string(ADMIN,csrf=csrf,q=q,alunos=alunos,docs=cur.fetchall(),base=BASE))
+            cur.execute("SELECT id,nome,ra,titulo,token,assinado_em,revogado,valor_cobranca_centavos,cupom_codigo,cupom_desconto_centavos,checkout_referencia,checkout_status FROM documentos_aceite_aluno ORDER BY id DESC LIMIT 100")
+            return private_response(render_template_string(ADMIN,csrf=csrf,q=q,alunos=alunos,docs=cur.fetchall(),base=BASE,brl=brl))
         finally: cur.close(); conn.close()
 
     @app.route("/assinar-documento/<token>",methods=["GET","POST"])
@@ -131,8 +190,25 @@ def register(app,main):
             if not d or d["revogado"]: abort(404)
             if d["expira_em"]<datetime.now(timezone.utc): abort(410,"Link expirado. Solicite novo link.")
             verified=session.get("aceite_verificado")==digest(token)
+            total=d["valor_cobranca_centavos"]; cupom=""; erro=None
             if request.method=="POST":
                 if not secrets.compare_digest(csrf,request.form.get("csrf","")): abort(403)
+                if request.form.get("acao") in ("simular_cupom","checkout"):
+                    if not verified or not d["assinado_em"]: abort(403)
+                    if d["checkout_url"]: return redirect(url_for("aceite_aluno_publico",token=token))
+                    cupom=request.form.get("cupom","").strip().upper(); total=checkout_total(d,cupom)
+                    if total is None: erro="Cupom inválido para este documento."
+                    if request.form.get("acao")=="checkout" and total is not None:
+                        if d["checkout_referencia"]: abort(409,"Checkout em processamento. Consulte a secretaria.")
+                        ref="SIGEU-ACEITE-"+secrets.token_hex(20)
+                        pref={"items":[{"id":ref,"title":"Pagamento de documento SiGEU","quantity":1,"currency_id":"BRL","unit_price":float(Decimal(total)/100)}],"external_reference":ref,"notification_url":BASE+"/webhook/mercadopago/documentos-assinatura","back_urls":{k:BASE+"/pagamento/mercadopago/"+v for k,v in (("success","sucesso"),("pending","pendente"),("failure","falha"))},"auto_return":"approved"}
+                        result=main.get_mercadopago_sdk().preference().create(pref)
+                        response=result.get("response",{}) if isinstance(result,dict) else {}
+                        link=response.get("sandbox_init_point") if os.getenv("MERCADOPAGO_ACCESS_TOKEN","").startswith("TEST-") else response.get("init_point")
+                        if not response.get("id") or not checkout_link(link): abort(502,"Mercado Pago não retornou um checkout válido.")
+                        cur.execute("UPDATE documentos_aceite_aluno SET checkout_url=%s,checkout_referencia=%s,checkout_valor_centavos=%s,checkout_cupom=%s,checkout_status='pending' WHERE id=%s",(link,ref,total,cupom or None,d["id"]))
+                        conn.commit(); return redirect(link,code=303)
+                    return private_response(render_template_string(PUBLIC,d=d,csrf=csrf,verificado=verified,brl=brl,total=total,cupom=cupom,erro=erro))
                 if request.form.get("acao")=="verificar":
                     if d["tentativas"]>=10: abort(429,"Solicite novo link à secretaria.")
                     ok=secrets.compare_digest(digits(request.form.get("cpf")),d["cpf"]) and secrets.compare_digest(digits(request.form.get("telefone")),d["telefone"])
@@ -146,7 +222,35 @@ def register(app,main):
                     cur.execute("UPDATE documentos_aceite_aluno SET assinatura=%s,hash_assinatura=%s,aceite_hash=%s,assinado_em=%s,telefone_confirmado=%s WHERE id=%s AND assinado_em IS NULL",(b,sha,aceite,agora,d["telefone"],d["id"]))
                 else: abort(400)
                 conn.commit(); return redirect(url_for("aceite_aluno_publico",token=token))
-            return private_response(render_template_string(PUBLIC,d=d,csrf=csrf,verificado=verified))
+            return private_response(render_template_string(PUBLIC,d=d,csrf=csrf,verificado=verified,brl=brl,total=total,cupom=cupom,erro=erro))
+        finally: cur.close(); conn.close()
+
+    @app.post("/webhook/mercadopago/documentos-assinatura")
+    def aceite_aluno_webhook():
+        dados=request.get_json(silent=True) or {}
+        if (dados.get("type") or request.args.get("type")) not in (None,"payment"): return jsonify(ok=True)
+        pid=request.args.get("data.id")
+        secret=os.getenv("MERCADOPAGO_WEBHOOK_SECRET","")
+        parts=dict(p.strip().split("=",1) for p in request.headers.get("x-signature","").split(",") if "=" in p)
+        reqid=request.headers.get("x-request-id")
+        if not secret or not pid or not reqid or not parts.get("ts") or not parts.get("v1"): abort(401)
+        manifest=f"id:{pid.lower()};request-id:{reqid};ts:{parts['ts']};"
+        expected=hmac.new(secret.encode(),manifest.encode(),hashlib.sha256).hexdigest()
+        if not hmac.compare_digest(expected,parts["v1"]): abort(401)
+        r=main.get_mercadopago_sdk().payment().get(pid)
+        p=r.get("response",{}) if isinstance(r,dict) else {}
+        ref=p.get("external_reference") or ""
+        if not ref.startswith("SIGEU-ACEITE-"): return jsonify(ok=True)
+        conn=main.get_db_connection(); cur=conn.cursor()
+        try:
+            cur.execute("SELECT * FROM documentos_aceite_aluno WHERE checkout_referencia=%s FOR UPDATE",(ref,))
+            d=cur.fetchone()
+            if not d: return jsonify(ok=True)
+            if p.get("currency_id")!="BRL" or cents(p.get("transaction_amount"))!=d["checkout_valor_centavos"]: abort(409)
+            status=p.get("status") or "unknown"
+            if d["checkout_status"]=="approved" and str(pid)!=d["checkout_payment_id"]: return jsonify(ok=True)
+            cur.execute("UPDATE documentos_aceite_aluno SET checkout_status=%s,checkout_payment_id=%s WHERE id=%s",(status,str(pid),d["id"]))
+            conn.commit(); return jsonify(ok=True)
         finally: cur.close(); conn.close()
 
     def pdf(d):
