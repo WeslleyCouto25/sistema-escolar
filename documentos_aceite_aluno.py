@@ -4,6 +4,7 @@ from datetime import datetime, timezone
 from decimal import Decimal, InvalidOperation
 from urllib.parse import urlsplit
 import hmac
+import requests
 from flask import jsonify
 from flask import abort, redirect, request, session, render_template_string, url_for, make_response, send_file
 from werkzeug.security import generate_password_hash
@@ -92,10 +93,71 @@ def init_test_document(cur):
             ON CONFLICT(referencia) DO NOTHING""",(ref,titulo,corpo,nome,ra,cpf,tel,token,digest(payload)))
         cur.execute("RELEASE SAVEPOINT seed_teste_aceite")
         print("Documento isolado de teste configurado.",flush=True)
+        if os.getenv("SIGEU_ACEITE_DIAGNOSTICO_MP")=="1":
+            diagnostico_mp_teste(cur,ref)
     except Exception as e:
         cur.execute("ROLLBACK TO SAVEPOINT seed_teste_aceite")
         cur.execute("RELEASE SAVEPOINT seed_teste_aceite")
         print("Seed de teste não aplicado:",type(e).__name__,flush=True)
+
+def mp_preference(ref,total):
+    pref={"items":[{"id":ref,"title":"Pagamento de documento SiGEU","quantity":1,"currency_id":"BRL","unit_price":float(Decimal(total)/100)}],"external_reference":ref,"notification_url":BASE+"/webhook/mercadopago/documentos-assinatura","back_urls":{k:BASE+"/pagamento/mercadopago/"+v for k,v in (("success","sucesso"),("pending","pendente"),("failure","falha"))},"auto_return":"approved"}
+    token=os.getenv("MERCADOPAGO_ACCESS_TOKEN","").strip()
+    if not token:
+        print("[SIGEU MP] credencial ausente",flush=True)
+        return None,"credencial ausente"
+    try:
+        r=requests.post("https://api.mercadopago.com/checkout/preferences",headers={"Authorization":"Bearer "+token,"Content-Type":"application/json"},json=pref,timeout=12,allow_redirects=False)
+        data=r.json()
+        if not isinstance(data,dict): data={}
+        # Never log credentials, response URLs, buyer data or raw bodies.
+        def safe(v):
+            s=str(v or "")
+            s=re.sub(r"(?i)(APP_USR|TEST)[-_][A-Za-z0-9_-]+","[redacted]",s)
+            s=re.sub(r"https?://\S+","[url]",s)
+            s=re.sub(r"[\w.+-]+@[\w.-]+","[email]",s)
+            s=re.sub(r"\b\d{7,}\b","[id]",s)
+            return re.sub(r"[\r\n\t]+"," ",s)[:180]
+        err=safe(data.get("error"))
+        msg=safe(data.get("message"))
+        cause=data.get("cause")
+        causes=[]
+        if isinstance(cause,list):
+            causes=[safe(x.get("code") or x.get("description")) for x in cause[:4] if isinstance(x,dict)]
+        link=data.get("sandbox_init_point") if token.startswith("TEST-") else data.get("init_point")
+        host=urlsplit(link).hostname if isinstance(link,str) else None
+        host=host if host and re.fullmatch(r"[A-Za-z0-9.-]{1,100}",host) else "-"
+        print(f"[SIGEU MP] status={r.status_code} error={err} message={msg} causes={causes} id_present={bool(data.get('id'))} checkout_host={host}",flush=True)
+        if r.ok and data.get("id") and checkout_link(link): return link,None
+        return None,f"HTTP {r.status_code}; {err or ('endereco de checkout rejeitado' if data.get('id') else 'resposta sem ID')}"
+    except Exception as e:
+        print(f"[SIGEU MP] falha de comunicacao: {type(e).__name__}",flush=True)
+        return None,"falha de comunicacao com a API"
+
+def diagnostico_mp_teste(cur,ref):
+    # Retry only the already signed, isolated test document, never student contracts.
+    # Creating a preference does not debit any funds.
+    cur.execute("SAVEPOINT mp_diag")
+    try:
+        cur.execute("""SELECT id,checkout_referencia FROM documentos_aceite_aluno
+                       WHERE referencia=%s AND teste AND assinado_em IS NOT NULL AND NOT revogado
+                       AND expira_em>NOW() FOR UPDATE""",(ref,))
+        d=cur.fetchone()
+        if d and not d["checkout_referencia"]:
+            external="SIGEU-ACEITE-"+secrets.token_hex(20)
+            link,err=mp_preference(external,100)
+            if link:
+                cur.execute("""UPDATE documentos_aceite_aluno SET checkout_url=%s,checkout_referencia=%s,
+                    checkout_valor_centavos=100,checkout_cupom='TESTE1',checkout_status='pending'
+                    WHERE id=%s AND checkout_referencia IS NULL""",(link,external,d["id"]))
+                print("[SIGEU MP] checkout isolado de R$1 criado",flush=True)
+            else:
+                print("[SIGEU MP] diagnostico do teste sem checkout",flush=True)
+        cur.execute("RELEASE SAVEPOINT mp_diag")
+    except Exception as e:
+        cur.execute("ROLLBACK TO SAVEPOINT mp_diag")
+        cur.execute("RELEASE SAVEPOINT mp_diag")
+        print("[SIGEU MP] diagnostico isolado:",type(e).__name__,flush=True)
 
 def init_payment(cur):
     for field, definition in (
@@ -235,11 +297,10 @@ def register(app,main):
                     if request.form.get("acao")=="checkout" and total is not None:
                         if d["checkout_referencia"]: abort(409,"Checkout em processamento. Consulte a secretaria.")
                         ref="SIGEU-ACEITE-"+secrets.token_hex(20)
-                        pref={"items":[{"id":ref,"title":"Pagamento de documento SiGEU","quantity":1,"currency_id":"BRL","unit_price":float(Decimal(total)/100)}],"external_reference":ref,"notification_url":BASE+"/webhook/mercadopago/documentos-assinatura","back_urls":{k:BASE+"/pagamento/mercadopago/"+v for k,v in (("success","sucesso"),("pending","pendente"),("failure","falha"))},"auto_return":"approved"}
-                        result=main.get_mercadopago_sdk().preference().create(pref)
-                        response=result.get("response",{}) if isinstance(result,dict) else {}
-                        link=response.get("sandbox_init_point") if os.getenv("MERCADOPAGO_ACCESS_TOKEN","").startswith("TEST-") else response.get("init_point")
-                        if not response.get("id") or not checkout_link(link): abort(502,"Mercado Pago não retornou um checkout válido.")
+                        link,err=mp_preference(ref,total)
+                        if not link:
+                            erro="Mercado Pago: "+err+". Confira o diagnóstico com a secretaria. Nenhum pagamento foi realizado."
+                            return private_response(render_template_string(PUBLIC,d=d,csrf=csrf,verificado=verified,brl=brl,total=total,cupom=cupom,erro=erro))
                         cur.execute("UPDATE documentos_aceite_aluno SET checkout_url=%s,checkout_referencia=%s,checkout_valor_centavos=%s,checkout_cupom=%s,checkout_status='pending' WHERE id=%s",(link,ref,total,cupom or None,d["id"]))
                         conn.commit(); return redirect(link,code=303)
                     return private_response(render_template_string(PUBLIC,d=d,csrf=csrf,verificado=verified,brl=brl,total=total,cupom=cupom,erro=erro))
