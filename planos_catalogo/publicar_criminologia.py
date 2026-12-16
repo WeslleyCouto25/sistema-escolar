@@ -895,6 +895,147 @@ PLANOS = json.loads(r'''[
         }
       ]
     }
+  ],
+  [
+    "PE-CALCULO-DIFERENCIAL-INTEGRAL-II-80H-20261216",
+    {
+      "nome": "Cálculo Diferencial e Integral II",
+      "carga_horaria": 80,
+      "valor": "799.90",
+      "docente": "",
+      "pre_requisitos": "Recomenda-se domínio dos conteúdos de Cálculo Diferencial e Integral I, incluindo limites, derivadas e integrais de funções de uma variável.",
+      "enquadramento_curricular": "Ciências exatas, matemática superior e formação básica em engenharias, computação e áreas afins.",
+      "ementa": "Técnicas avançadas de integração, integrais impróprias e aplicações geométricas e físicas. Curvas paramétricas e coordenadas polares. Sequências e séries numéricas, critérios de convergência, séries de potências e de Taylor. Funções reais de várias variáveis, limites, continuidade, derivadas parciais e diferenciação total. Gradiente, derivadas direcionais e otimização com e sem restrições. Integrais duplas e triplas, mudanças de coordenadas e aplicações. Introdução às equações diferenciais ordinárias de primeira ordem.",
+      "objetivo_geral": "Aprofundar os fundamentos do cálculo diferencial e integral, desenvolvendo métodos de análise de séries, diferenciação e integração multivariável e resolução de problemas aplicados às ciências e engenharias.",
+      "objetivos_especificos": "Aplicar técnicas avançadas de integração; determinar a convergência de sequências e séries; representar funções por séries de potências; analisar funções de várias variáveis; calcular derivadas parciais e resolver problemas de otimização; calcular integrais múltiplas e resolver equações diferenciais elementares.",
+      "habilidades": "Raciocínio lógico e analítico; interpretação geométrica de funções e superfícies; demonstração e aplicação de critérios de convergência; modelagem matemática multivariável; cálculo de derivadas parciais e integrais múltiplas; escolha de sistemas de coordenadas; interpretação e verificação de resultados.",
+      "metodologia": "Videoaulas, leituras orientadas, listas graduadas de exercícios, estudos dirigidos, resolução comentada de problemas, atividades no AVA e exploração de curvas e superfícies com ferramentas computacionais. As atividades articulam fundamentos teóricos, técnicas analíticas e aplicações científicas e tecnológicas.",
+      "avaliacao": "Avaliações parciais, atividades formativas e avaliação final integradora conforme o regimento acadêmico aplicável. Critérios: correção matemática, desenvolvimento do raciocínio, interpretação de resultados, clareza dos procedimentos e aplicação dos conceitos a problemas.",
+      "bibliografia_basica": "STEWART, James. **Cálculo.** Vols. 1 e 2. Cengage Learning.\nTHOMAS, George B. et al. **Cálculo.** Vols. 1 e 2. Pearson.\nGUIDORIZZI, Hamilton Luiz. **Um curso de cálculo.** Vols. 2 e 3. LTC.\nANTON, Howard; BIVENS, Irl; DAVIS, Stephen. **Cálculo.** Vol. 2. Bookman.\nLEITHOLD, Louis. **O cálculo com geometria analítica.** Vols. 1 e 2. Harbra.",
+      "bibliografia_complementar": "APOSTOL, Tom M. **Calculus.** Vols. 1 e 2. Wiley.\nCOURANT, Richard; JOHN, Fritz. **Introduction to Calculus and Analysis.** Springer.\nLARSON, Ron; EDWARDS, Bruce H. **Calculus.** Cengage Learning.\nMARSDEN, Jerrold E.; TROMBA, Anthony J. **Vector Calculus.** W. H. Freeman.\nBOYCE, William E.; DIPRIMA, Richard C. **Elementary Differential Equations and Boundary Value Problems.** Wiley.",
+      "unidades": [
+        {
+          "titulo": "1. Técnicas avançadas de integração",
+          "carga_horaria": 8,
+          "topicos": [
+            "Revisão de integração por substituição e por partes",
+            "Integrais de produtos e potências trigonométricas",
+            "Substituições trigonométricas e identidades fundamentais",
+            "Integração de funções racionais por frações parciais",
+            "Integrais impróprias com intervalos ilimitados",
+            "Convergência de integrais impróprias e comparação"
+          ]
+        },
+        {
+          "titulo": "2. Aplicações da integração e curvas",
+          "carga_horaria": 8,
+          "topicos": [
+            "Comprimento de arco de curvas planas regulares",
+            "Área de superfícies geradas por revolução",
+            "Trabalho realizado por forças variáveis",
+            "Momentos, centros de massa e centroides",
+            "Curvas paramétricas e coordenadas polares",
+            "Cálculo de áreas em coordenadas polares"
+          ]
+        },
+        {
+          "titulo": "3. Sequências e séries numéricas",
+          "carga_horaria": 8,
+          "topicos": [
+            "Sequências reais e critérios de convergência",
+            "Limites de sequências monótonas e limitadas",
+            "Séries geométricas e séries telescópicas",
+            "Testes da integral, comparação e comparação por limite",
+            "Testes da razão e da raiz para séries numéricas",
+            "Séries alternadas e convergência absoluta e condicional"
+          ]
+        },
+        {
+          "titulo": "4. Séries de potências e aproximação",
+          "carga_horaria": 8,
+          "topicos": [
+            "Definição e operações com séries de potências",
+            "Raio e intervalo de convergência de séries",
+            "Representação de funções por séries de potências",
+            "Polinômios e séries de Taylor e Maclaurin",
+            "Estimativas de erro e resto na aproximação de Taylor",
+            "Derivação e integração de séries de potências"
+          ]
+        },
+        {
+          "titulo": "5. Funções de várias variáveis",
+          "carga_horaria": 8,
+          "topicos": [
+            "Geometria analítica no espaço tridimensional",
+            "Funções reais de duas e três variáveis independentes",
+            "Domínios, gráficos, curvas de nível e superfícies",
+            "Limites e análise de continuidade multivariável",
+            "Limites por caminhos e critérios de inexistência",
+            "Interpretação geométrica e modelagem de superfícies"
+          ]
+        },
+        {
+          "titulo": "6. Derivadas parciais e diferenciação",
+          "carga_horaria": 8,
+          "topicos": [
+            "Derivadas parciais de primeira ordem e interpretação",
+            "Derivadas de ordem superior e teorema de Clairaut",
+            "Diferenciabilidade e aproximação por planos tangentes",
+            "Diferencial total e propagação de pequenas variações",
+            "Regra da cadeia para funções de várias variáveis",
+            "Derivação implícita e funções definidas por relações"
+          ]
+        },
+        {
+          "titulo": "7. Gradiente e otimização multivariável",
+          "carga_horaria": 8,
+          "topicos": [
+            "Derivadas direcionais e vetor gradiente",
+            "Direções de crescimento máximo e curvas de nível",
+            "Pontos críticos de funções de duas variáveis",
+            "Classificação de extremos por meio da matriz Hessiana",
+            "Extremos absolutos em regiões fechadas e limitadas",
+            "Otimização com restrições e multiplicadores de Lagrange"
+          ]
+        },
+        {
+          "titulo": "8. Integrais duplas e aplicações",
+          "carga_horaria": 8,
+          "topicos": [
+            "Integrais duplas sobre regiões retangulares",
+            "Integrais iteradas e aplicação do teorema de Fubini",
+            "Integração em regiões planas de tipos I e II",
+            "Mudança da ordem de integração em regiões planas",
+            "Integrais duplas em coordenadas polares",
+            "Cálculo de áreas, volumes e massas de lâminas"
+          ]
+        },
+        {
+          "titulo": "9. Integrais triplas e mudanças de variáveis",
+          "carga_horaria": 8,
+          "topicos": [
+            "Integrais triplas em coordenadas cartesianas",
+            "Coordenadas cilíndricas e seus elementos de volume",
+            "Coordenadas esféricas e seus elementos de volume",
+            "Mudança de variáveis e determinante jacobiano",
+            "Cálculo de massa e centro de massa de sólidos",
+            "Aplicações geométricas e físicas das integrais múltiplas"
+          ]
+        },
+        {
+          "titulo": "10. Introdução às equações diferenciais e síntese",
+          "carga_horaria": 8,
+          "topicos": [
+            "Equações diferenciais ordinárias de primeira ordem",
+            "Equações separáveis e problemas de valor inicial",
+            "Equações lineares de primeira ordem e fator integrante",
+            "Modelos de crescimento e decaimento exponencial",
+            "Resolução integrada de problemas científicos e técnicos",
+            "Verificação analítica e computacional de resultados"
+          ]
+        }
+      ]
+    }
   ]
 ]''')
 
