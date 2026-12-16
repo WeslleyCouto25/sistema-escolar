@@ -754,6 +754,147 @@ PLANOS = json.loads(r'''[
         }
       ]
     }
+  ],
+  [
+    "PE-CALCULO-DIFERENCIAL-INTEGRAL-I-80H-20261216",
+    {
+      "nome": "Cálculo Diferencial e Integral I",
+      "carga_horaria": 80,
+      "valor": "799.90",
+      "docente": "",
+      "pre_requisitos": "Recomenda-se domínio de álgebra elementar, trigonometria e geometria analítica.",
+      "enquadramento_curricular": "Ciências exatas, matemática superior e formação básica em engenharias e computação.",
+      "ementa": "Funções reais de uma variável real. Limites, continuidade e suas propriedades. Derivadas, regras de diferenciação e interpretação geométrica. Teoremas de Rolle e do valor médio. Aplicações da derivada: taxas de variação, otimização, análise e esboço de gráficos. Primitivas e integrais indefinidas. Integral definida, somas de Riemann e teorema fundamental do cálculo. Métodos de integração por substituição, partes, técnicas trigonométricas e frações parciais simples. Aplicações da integral ao cálculo de áreas, volumes e grandezas acumuladas.",
+      "objetivo_geral": "Desenvolver a capacidade de compreender, calcular e aplicar limites, derivadas e integrais de funções reais de uma variável, articulando fundamentos matemáticos, interpretação gráfica e resolução de problemas científicos e tecnológicos.",
+      "objetivos_especificos": "Identificar propriedades de funções reais; calcular limites e analisar continuidade; determinar derivadas por definição e regras; aplicar derivadas em problemas de variação e otimização; calcular integrais definidas e indefinidas; interpretar o teorema fundamental do cálculo e aplicar integrais a áreas, volumes e modelos físicos.",
+      "habilidades": "Raciocínio lógico e analítico; manipulação algébrica; interpretação de funções e gráficos; formulação de modelos matemáticos; aplicação de técnicas de diferenciação e integração; argumentação matemática; verificação e comunicação de resultados.",
+      "metodologia": "Videoaulas, leituras orientadas, listas graduadas de exercícios, estudos dirigidos, resolução comentada de problemas, atividades no AVA e exploração gráfica com ferramentas computacionais. A aprendizagem articula conceitos, procedimentos algébricos, interpretação geométrica e aplicações contextualizadas.",
+      "avaliacao": "Avaliações parciais, atividades formativas e avaliação final integradora conforme o regimento acadêmico aplicável. Critérios: correção matemática, desenvolvimento do raciocínio, interpretação dos resultados, clareza dos procedimentos e aplicação dos conceitos a problemas.",
+      "bibliografia_basica": "STEWART, James. **Cálculo.** Vol. 1. Cengage Learning.\nTHOMAS, George B. et al. **Cálculo.** Vol. 1. Pearson.\nGUIDORIZZI, Hamilton Luiz. **Um curso de cálculo.** Vol. 1. LTC.\nLEITHOLD, Louis. **O cálculo com geometria analítica.** Vol. 1. Harbra.\nANTON, Howard; BIVENS, Irl; DAVIS, Stephen. **Cálculo.** Vol. 1. Bookman.",
+      "bibliografia_complementar": "APOSTOL, Tom M. **Calculus.** Vol. 1. Wiley.\nSPIVAK, Michael. **Calculus.** Publish or Perish.\nCOURANT, Richard; JOHN, Fritz. **Introduction to Calculus and Analysis.** Vol. 1. Springer.\nAYRES, Frank; MENDELSON, Elliott. **Schaum's Outline of Calculus.** McGraw-Hill.\nLARSON, Ron; EDWARDS, Bruce H. **Calculus.** Cengage Learning.",
+      "unidades": [
+        {
+          "titulo": "1. Funções reais e modelos matemáticos",
+          "carga_horaria": 8,
+          "topicos": [
+            "Conjuntos numéricos e intervalos da reta real",
+            "Domínio, contradomínio e imagem de funções reais",
+            "Funções polinomiais, racionais e definidas por partes",
+            "Funções exponenciais, logarítmicas e trigonométricas",
+            "Composição de funções e determinação de inversas",
+            "Transformações gráficas e modelagem de grandezas"
+          ]
+        },
+        {
+          "titulo": "2. Limites de funções reais",
+          "carga_horaria": 8,
+          "topicos": [
+            "Noção intuitiva e definição formal de limite",
+            "Limites laterais e critérios de existência",
+            "Propriedades algébricas e teorema do confronto",
+            "Indeterminações e técnicas de simplificação algébrica",
+            "Limites trigonométricos fundamentais",
+            "Limites infinitos, no infinito e assíntotas"
+          ]
+        },
+        {
+          "titulo": "3. Continuidade e teoremas fundamentais",
+          "carga_horaria": 8,
+          "topicos": [
+            "Continuidade em um ponto e em intervalos",
+            "Classificação de descontinuidades de funções reais",
+            "Continuidade de somas, produtos e composições",
+            "Teorema do valor intermediário e suas aplicações",
+            "Teorema dos valores extremos em intervalos fechados",
+            "Interpretação gráfica e resolução de problemas"
+          ]
+        },
+        {
+          "titulo": "4. Derivadas e interpretação geométrica",
+          "carga_horaria": 8,
+          "topicos": [
+            "Taxas médias e instantâneas de variação",
+            "Definição de derivada pelo limite incremental",
+            "Reta tangente e reta normal ao gráfico de uma função",
+            "Derivabilidade e relações com a continuidade",
+            "Derivadas de funções elementares e regras algébricas",
+            "Interpretação de velocidade, aceleração e crescimento"
+          ]
+        },
+        {
+          "titulo": "5. Técnicas de diferenciação",
+          "carga_horaria": 8,
+          "topicos": [
+            "Regras do produto e do quociente de funções",
+            "Regra da cadeia e derivação de funções compostas",
+            "Derivação implícita de relações entre variáveis",
+            "Derivação logarítmica e de funções inversas",
+            "Derivadas de ordem superior e suas interpretações",
+            "Diferenciais e aproximações lineares de funções"
+          ]
+        },
+        {
+          "titulo": "6. Aplicações da derivada",
+          "carga_horaria": 8,
+          "topicos": [
+            "Teoremas de Rolle e do valor médio",
+            "Crescimento, decrescimento e pontos críticos",
+            "Concavidade e identificação de pontos de inflexão",
+            "Testes da primeira e da segunda derivadas",
+            "Problemas de otimização e taxas relacionadas",
+            "Esboço de curvas e regra de L'Hôpital"
+          ]
+        },
+        {
+          "titulo": "7. Primitivas e integração indefinida",
+          "carga_horaria": 8,
+          "topicos": [
+            "Antiderivadas e famílias de funções primitivas",
+            "Constante de integração e condições iniciais",
+            "Propriedades algébricas da integral indefinida",
+            "Integração de funções polinomiais e racionais simples",
+            "Integração de funções exponenciais e trigonométricas",
+            "Substituição de variáveis e verificação por derivação"
+          ]
+        },
+        {
+          "titulo": "8. Integração definida e teorema fundamental",
+          "carga_horaria": 8,
+          "topicos": [
+            "Somas de Riemann e aproximação de áreas",
+            "Definição de integral definida e integrabilidade",
+            "Propriedades da integral e aditividade em intervalos",
+            "Teorema fundamental do cálculo: primeira parte",
+            "Teorema fundamental do cálculo: segunda parte",
+            "Funções de acumulação e interpretação geométrica"
+          ]
+        },
+        {
+          "titulo": "9. Métodos de integração",
+          "carga_horaria": 8,
+          "topicos": [
+            "Integração por substituição em integrais definidas",
+            "Integração por partes e escolha de fatores",
+            "Integração de potências de funções trigonométricas",
+            "Decomposição em frações parciais simples",
+            "Estratégias de seleção de métodos de integração",
+            "Conferência de resultados por derivação e estimativa"
+          ]
+        },
+        {
+          "titulo": "10. Aplicações da integral e síntese",
+          "carga_horaria": 8,
+          "topicos": [
+            "Área entre curvas e interpretação de áreas com sinal",
+            "Volumes de sólidos por discos e arruelas",
+            "Volumes de revolução pelo método das cascas",
+            "Valor médio de uma função em um intervalo",
+            "Aplicações físicas: deslocamento, trabalho e acumulação",
+            "Resolução de problemas integradores de cálculo"
+          ]
+        }
+      ]
+    }
   ]
 ]''')
 
