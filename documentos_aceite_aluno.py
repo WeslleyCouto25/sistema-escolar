@@ -28,6 +28,7 @@ def init(conn):
     )""")
     init_payment(cur)
     init_test_document(cur)
+    init_production_validation(cur)
     raw=os.getenv("SIGEU_ACEITE_ALUNO_SEED_JSON","")
     if not raw:
         cur.close(); return
@@ -71,9 +72,7 @@ def init_test_document(cur):
     cur.execute("ALTER TABLE documentos_aceite_aluno ALTER COLUMN aluno_id DROP NOT NULL")
     cur.execute("SELECT pg_advisory_xact_lock(713609243)")
     cur.execute("SELECT 1 FROM pg_constraint WHERE conname=%s AND conrelid='documentos_aceite_aluno'::regclass", ("aceite_aluno_ou_teste_ck",))
-    if not cur.fetchone():
-        cur.execute("""ALTER TABLE documentos_aceite_aluno ADD CONSTRAINT aceite_aluno_ou_teste_ck
-            CHECK ((teste AND aluno_id IS NULL) OR (NOT teste AND aluno_id IS NOT NULL))""")
+    cur.fetchone()  # Legacy constraint is superseded by init_production_validation.
     raw=os.getenv("SIGEU_ACEITE_TESTE_JSON","")
     if not raw: return
     cur.execute("SAVEPOINT seed_teste_aceite")
@@ -100,10 +99,48 @@ def init_test_document(cur):
         cur.execute("RELEASE SAVEPOINT seed_teste_aceite")
         print("Seed de teste não aplicado:",type(e).__name__,flush=True)
 
-def mp_preference(ref,total,teste=False):
+def init_production_validation(cur):
+    # Live payment validation is neither a student record nor a sandbox transaction.
+    cur.execute("ALTER TABLE documentos_aceite_aluno ADD COLUMN IF NOT EXISTS validacao_producao BOOLEAN NOT NULL DEFAULT FALSE")
+    cur.execute("ALTER TABLE documentos_aceite_aluno ADD COLUMN IF NOT EXISTS email_validacao TEXT")
+    cur.execute("SELECT pg_advisory_xact_lock(713609244)")
+    cur.execute("SELECT 1 FROM pg_constraint WHERE conname=%s AND conrelid='documentos_aceite_aluno'::regclass",("aceite_aluno_ambiente_ck",))
+    if not cur.fetchone():
+        cur.execute("ALTER TABLE documentos_aceite_aluno ADD CONSTRAINT aceite_aluno_ambiente_ck CHECK ((aluno_id IS NULL AND (teste <> validacao_producao)) OR (aluno_id IS NOT NULL AND NOT teste AND NOT validacao_producao))")
+    cur.execute("ALTER TABLE documentos_aceite_aluno DROP CONSTRAINT IF EXISTS aceite_aluno_ou_teste_ck")
+    raw=os.getenv("SIGEU_ACEITE_VALIDACAO_PRODUCAO_JSON","")
+    if not raw: return
+    cur.execute("SAVEPOINT validacao_prod")
+    try:
+        d=json.loads(raw)
+        ref=d["referencia"]; token=d["token"]; cpf=digits(d["cpf"]); email=d["email"].strip().lower()
+        if not re.fullmatch(r"validacao-prod-[0-9-]{10,30}",ref) or not re.fullmatch(r"[A-Za-z0-9_-]{54}",token) or len(cpf)!=11 or not re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+",email):
+            raise ValueError("configuracao de validacao invalida")
+        nome="Responsável pela validação"; ra="VALIDACAO"
+        titulo="Termo de validação de pagamento em produção"
+        corpo=("FINALIDADE: validar a assinatura eletrônica e a integração de pagamento do SiGEU em ambiente de produção.\n\n"
+               "VALOR E PAGAMENTO: R$ 2,00 (dois reais), em cobrança real e única. O responsável poderá escolher Pix no Mercado Pago, quando disponível. A assinatura não efetua o pagamento automaticamente.\n\n"
+               "ESCOPO: este termo não constitui matrícula, contratação de curso, aquisição de disciplina, declaração acadêmica ou certificação. Não modifica registros de alunos.\n\n"
+               "ACEITE: ao assinar, o responsável confirma que leu o termo e concorda em realizar, voluntariamente, a validação técnica. A confirmação do pagamento depende do retorno verificado do Mercado Pago.")
+        payload=json.dumps([nome,ra,cpf,titulo,corpo],ensure_ascii=False,separators=(",",":"))
+        cur.execute("""INSERT INTO documentos_aceite_aluno
+            (aluno_id,teste,validacao_producao,email_validacao,referencia,titulo,corpo,nome,ra,cpf,telefone,token,hash_documento,expira_em,valor_cobranca_centavos)
+            VALUES(NULL,FALSE,TRUE,%s,%s,%s,%s,%s,%s,%s,'',%s,%s,NOW()+INTERVAL '24 hours',200)
+            ON CONFLICT(referencia) DO NOTHING""",(email,ref,titulo,corpo,nome,ra,cpf,token,digest(payload)))
+        cur.execute("RELEASE SAVEPOINT validacao_prod")
+        print("[SIGEU MP] documento isolado de validacao em producao R$2 configurado",flush=True)
+    except Exception as e:
+        cur.execute("ROLLBACK TO SAVEPOINT validacao_prod")
+        cur.execute("RELEASE SAVEPOINT validacao_prod")
+        print("[SIGEU MP] seed validacao producao:",type(e).__name__,flush=True)
+
+def mp_preference(ref,total,teste=False,payer=None):
     pref={"items":[{"id":ref,"title":"Pagamento de documento SiGEU","quantity":1,"currency_id":"BRL","unit_price":float(Decimal(total)/100)}],"external_reference":ref,"notification_url":BASE+"/webhook/mercadopago/documentos-assinatura","back_urls":{k:BASE+"/pagamento/mercadopago/"+v for k,v in (("success","sucesso"),("pending","pendente"),("failure","falha"))},"auto_return":"approved"}
     if teste:
         pref["notification_url"] += "/teste"
+    if payer and not teste:
+        pref["payer"]=payer
+        pref["payment_methods"]={"default_payment_method_id":"pix"}
     token=os.getenv("MERCADOPAGO_TEST_ACCESS_TOKEN" if teste else "MERCADOPAGO_ACCESS_TOKEN","").strip()
     if not token:
         print("[SIGEU MP] credencial ausente",flush=True)
@@ -275,10 +312,10 @@ PUBLIC="""<!doctype html>
 <div class="aceite-step {{'done' if verificado else 'active'}}"><span>{{'✓' if verificado else '1'}}</span> Identificação</div>
 <div class="aceite-step {{'done' if verificado and d.assinado_em else ('active' if verificado else '')}}"><span>{{'✓' if verificado and d.assinado_em else '2'}}</span> Documento e assinatura</div>
 <div class="aceite-step {{'done' if verificado and d.checkout_status=='approved' else ('active' if verificado and d.assinado_em else '')}}"><span>{{'✓' if verificado and d.checkout_status=='approved' else '3'}}</span> {{'Pagamento' if d.valor_cobranca_centavos else 'Conclusão'}}</div></div></section>
-<div class="aceite-main">
-{% if not verificado %}<form method="post"><input type="hidden" name="csrf" value="{{csrf}}"><input type="hidden" name="acao" value="verificar"><h2>Identifique-se</h2><p>Confirme seus dados cadastrados para acessar o documento individual.</p><label>CPF<input name="cpf" inputmode="numeric" autocomplete="off" required></label><label>Celular cadastrado (DDD e número)<input name="telefone" type="tel" autocomplete="off" required></label><button>Conferir documento</button></form>
+<div class="aceite-main">{% if d.validacao_producao %}<p class="aceite-alert"><b>Validação em produção:</b> esta cobrança de R$ 2,00 é real. Não constitui matrícula ou contratação acadêmica.</p>{% endif %}
+{% if not verificado %}<form method="post"><input type="hidden" name="csrf" value="{{csrf}}"><input type="hidden" name="acao" value="verificar"><h2>Identifique-se</h2><p>Confirme seus dados cadastrados para acessar o documento individual.</p><label>CPF<input name="cpf" inputmode="numeric" autocomplete="off" required></label>{% if d.validacao_producao %}<label>E-mail cadastrado<input name="email" type="email" autocomplete="off" required></label>{% else %}<label>Celular cadastrado (DDD e número)<input name="telefone" type="tel" autocomplete="off" required></label>{% endif %}<button>Conferir documento</button></form>
 {% else %}<article><h2>{{d.titulo}}</h2><p class="aceite-meta">{{d.nome}} · RA {{d.ra}} · CPF final {{d.cpf[-2:]}}</p><div class="corpo">{{d.corpo}}</div><small class="aceite-hash">Integridade do documento (SHA-256): {{d.hash_documento}}</small></article>
-{% if d.assinado_em %}<article><h2>Assinatura registrada</h2><p class="aceite-status">✓ Documento assinado em {{d.assinado_em}}.</p><p><a class="aceite-btn secondary" href="{{url_for('aceite_aluno_publico_pdf',token=d.token)}}">Baixar documento assinado (PDF)</a></p></article>{% if d.valor_cobranca_centavos %}<article class="aceite-payment"><div class="aceite-kicker">Etapa financeira</div><h2>Prosseguir para pagamento</h2><p>Valor original da cobrança: {{brl(d.valor_cobranca_centavos)}}</p>{% if d.checkout_status == 'approved' %}<p class="aceite-status"><b>✓ Pagamento confirmado pelo Mercado Pago.</b></p>{% elif d.checkout_url %}<div class="aceite-total"><p><span>Desconto aplicado</span><b>{{brl(d.valor_cobranca_centavos-d.checkout_valor_centavos)}}</b></p><p><span>Total a pagar</span><b>{{brl(d.checkout_valor_centavos)}}</b></p></div><p><a class="aceite-btn" href="{{d.checkout_url}}" rel="noreferrer">Continuar para Mercado Pago →</a></p>{% else %}<form method="post"><input type="hidden" name="csrf" value="{{csrf}}"><label>Tem algum cupom?<input name="cupom" maxlength="40" value="{{cupom or ''}}" placeholder="Digite seu código"></label>{% if erro %}<p class="aceite-alert" role="alert">{{erro}}</p>{% endif %}<button class="secondary" name="acao" value="simular_cupom">Aplicar cupom</button>{% if total is not none %}<div class="aceite-total"><p><span>Desconto</span><b>{{brl(d.valor_cobranca_centavos-total)}}</b></p><p><span>Total a pagar</span><b>{{brl(total)}}</b></p></div><button name="acao" value="checkout">Prosseguir para Mercado Pago</button>{% endif %}</form>{% endif %}<small>Você será direcionado ao ambiente do Mercado Pago. O pagamento só será confirmado após a validação pelo provedor.</small></article>{% endif %}
+{% if d.assinado_em %}<article><h2>Assinatura registrada</h2><p class="aceite-status">✓ Documento assinado em {{d.assinado_em}}.</p><p><a class="aceite-btn secondary" href="{{url_for('aceite_aluno_publico_pdf',token=d.token)}}">Baixar documento assinado (PDF)</a></p></article>{% if d.valor_cobranca_centavos %}<article class="aceite-payment"><div class="aceite-kicker">Etapa financeira</div><h2>Prosseguir para pagamento</h2><p>Valor original da cobrança: {{brl(d.valor_cobranca_centavos)}}</p>{% if d.checkout_status == 'approved' %}<p class="aceite-status"><b>✓ Pagamento confirmado pelo Mercado Pago.</b></p>{% elif d.checkout_url %}<div class="aceite-total"><p><span>Desconto aplicado</span><b>{{brl(d.valor_cobranca_centavos-d.checkout_valor_centavos)}}</b></p><p><span>Total a pagar</span><b>{{brl(d.checkout_valor_centavos)}}</b></p></div><p><a class="aceite-btn" href="{{d.checkout_url}}" rel="noreferrer">Continuar para Mercado Pago →</a></p>{% else %}<form method="post"><input type="hidden" name="csrf" value="{{csrf}}">{% if not d.validacao_producao %}<label>Tem algum cupom?<input name="cupom" maxlength="40" value="{{cupom or ''}}" placeholder="Digite seu código"></label>{% endif %}{% if erro %}<p class="aceite-alert" role="alert">{{erro}}</p>{% endif %}{% if not d.validacao_producao %}<button class="secondary" name="acao" value="simular_cupom">Aplicar cupom</button>{% endif %}{% if total is not none %}<div class="aceite-total"><p><span>Desconto</span><b>{{brl(d.valor_cobranca_centavos-total)}}</b></p><p><span>Total a pagar</span><b>{{brl(total)}}</b></p></div><button name="acao" value="checkout">Prosseguir para Mercado Pago</button>{% endif %}</form>{% endif %}<small>Você será direcionado ao ambiente do Mercado Pago. O pagamento só será confirmado após a validação pelo provedor.</small></article>{% endif %}
 {% else %}<form method="post" id="sign"><input type="hidden" name="csrf" value="{{csrf}}"><input type="hidden" name="acao" value="assinar"><input type="hidden" name="assinatura" id="assinatura"><h2>Assinatura eletrônica</h2><label class="aceite-consent"><input type="checkbox" name="aceite" required><span> Li e concordo com o conteúdo acima. Confirmo que esta é minha assinatura e autorizo seu armazenamento como evidência deste aceite.</span></label><p>Assine com o dedo ou mouse:</p><canvas id="pad" width="900" height="270"></canvas><div class="aceite-actions"><button type="button" class="secondary" id="clear">Limpar assinatura</button><button>Confirmar assinatura</button></div></form>
 <script>const c=document.getElementById('pad'),x=c.getContext('2d');let down=false,ink=false;x.strokeStyle='#172a40';x.lineWidth=4;x.lineCap='round';function p(e){const r=c.getBoundingClientRect();return [(e.clientX-r.left)*c.width/r.width,(e.clientY-r.top)*c.height/r.height]}c.onpointerdown=e=>{down=true;c.setPointerCapture(e.pointerId);x.beginPath();x.moveTo(...p(e))};c.onpointermove=e=>{if(down){x.lineTo(...p(e));x.stroke();ink=true}};c.onpointerup=c.onpointercancel=()=>down=false;document.getElementById('clear').onclick=()=>{x.clearRect(0,0,c.width,c.height);ink=false};document.getElementById('sign').onsubmit=e=>{if(!ink){e.preventDefault();alert('Desenhe sua assinatura.');return}document.getElementById('assinatura').value=c.toDataURL('image/png')}</script>{% endif %}{% endif %}</div><p class="aceite-note">Documento individual · Acesso mediante confirmação de dados · Instituto SIGEduc</p></main>{% include '_public_footer.html' %}</body></html>"""
 PDF=STYLE+"""<article><h1>SiGEU Educacional</h1><h2>{{d.titulo}}</h2><p>{{d.nome}} · RA {{d.ra}} · CPF final {{d.cpf[-2:]}}</p><div class="corpo">{{d.corpo}}</div><hr><p>Assinatura registrada em {{d.assinado_em}}.</p><img style="width:300px;max-width:100%" src="data:image/png;base64,{{sig}}" alt="Assinatura do aluno"><p>Documento SHA-256: {{d.hash_documento}}</p><p>Assinatura SHA-256: {{d.hash_assinatura}}</p><p>Registro de aceite: {{d.aceite_hash}}</p></article></html>"""
@@ -347,7 +384,8 @@ def register(app,main):
                     if request.form.get("acao")=="checkout" and total is not None:
                         if d["checkout_referencia"]: abort(409,"Checkout em processamento. Consulte a secretaria.")
                         ref="SIGEU-ACEITE-"+secrets.token_hex(20)
-                        link,err=mp_preference(ref,total,teste=bool(d["teste"]))
+                        payer={"email":d["email_validacao"],"identification":{"type":"CPF","number":d["cpf"]}} if d["validacao_producao"] else None
+                        link,err=mp_preference(ref,total,teste=bool(d["teste"]),payer=payer)
                         if not link:
                             erro="Mercado Pago: "+err+". Confira o diagnóstico com a secretaria. Nenhum pagamento foi realizado."
                             return private_response(render_template_string(PUBLIC,d=d,csrf=csrf,verificado=verified,brl=brl,total=total,cupom=cupom,erro=erro))
@@ -356,7 +394,8 @@ def register(app,main):
                     return private_response(render_template_string(PUBLIC,d=d,csrf=csrf,verificado=verified,brl=brl,total=total,cupom=cupom,erro=erro))
                 if request.form.get("acao")=="verificar":
                     if d["tentativas"]>=10: abort(429,"Solicite novo link à secretaria.")
-                    ok=secrets.compare_digest(digits(request.form.get("cpf")),d["cpf"]) and secrets.compare_digest(digits(request.form.get("telefone")),d["telefone"])
+                    contato_ok=secrets.compare_digest(request.form.get("email","").strip().lower().encode(),str(d["email_validacao"] or "").encode()) if d["validacao_producao"] else secrets.compare_digest(digits(request.form.get("telefone")),d["telefone"])
+                    ok=secrets.compare_digest(digits(request.form.get("cpf")),d["cpf"]) and contato_ok
                     if not ok:
                         cur.execute("UPDATE documentos_aceite_aluno SET tentativas=tentativas+1 WHERE id=%s",(d["id"],)); conn.commit(); abort(403,"Dados não conferem.")
                     session["aceite_verificado"]=digest(token)
