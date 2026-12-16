@@ -1,7 +1,7 @@
 """Emissão isolada de três planos curriculares propostos a pedido da administração. Sem atribuição docente, matrícula ou alteração de registros acadêmicos."""
 import json
 
-PLANOS = json.loads(r'''[
+PLANOS_ANTERIORES = json.loads(r'''[
   [
     "PE-ANALISE-CRIMINAL-80H-20261216",
     {
@@ -331,6 +331,432 @@ PLANOS = json.loads(r'''[
   ]
 ]''')
 
+PLANOS = json.loads(r'''[
+  [
+    "PE-ANALISE-CRIMINAL-80H-20261216",
+    {
+      "nome": "Tecnologias Aplicadas à Análise Criminal",
+      "carga_horaria": 80,
+      "valor": "799.90",
+      "docente": "",
+      "pre_requisitos": "Nenhum pré-requisito formal no catálogo.",
+      "enquadramento_curricular": "Ciências sociais aplicadas, criminologia, segurança pública e tecnologias de informação.",
+      "ementa": "Fundamentos da análise criminal e sua aplicação à segurança pública. Produção, qualidade e governança de dados; estatística descritiva e inferencial; análise espacial e temporal; sistemas de informação geográfica; visualização e indicadores; inteligência analítica; tecnologias digitais, automação e inteligência artificial. Limites de inferência, vieses, direitos fundamentais, proteção de dados e avaliação de políticas públicas.",
+      "objetivo_geral": "Compreender e aplicar métodos analíticos e tecnologias de informação à interpretação responsável de fenômenos criminais e à avaliação de estratégias de prevenção.",
+      "objetivos_especificos": "Distinguir tipos de análise criminal; avaliar qualidade das fontes; interpretar indicadores e padrões espaço-temporais; construir visualizações; examinar aplicações tecnológicas e suas limitações; comunicar evidências com responsabilidade.",
+      "habilidades": "Tratamento de dados agregados; leitura crítica de indicadores; elaboração de mapas e relatórios; interpretação estatística; avaliação de vieses e riscos; comunicação técnica e proteção de dados.",
+      "metodologia": "Videoaulas, leituras orientadas, atividades no AVA, análise de dados públicos agregados e conjuntos sintéticos, exercícios de estatística e geovisualização, estudos de caso e relatório analítico. Não serão usados dados pessoais identificáveis.",
+      "avaliacao": "Avaliações parciais, atividades formativas e avaliação final integradora conforme o regimento acadêmico aplicável. Critérios: domínio conceitual, fundamentação, análise crítica, comunicação técnica e ética.",
+      "bibliografia_basica": "SANTOS, Rachel Boba. **Crime Analysis with Crime Mapping.**\nCHAINEY, Spencer; RATCLIFFE, Jerry. **GIS and Crime Mapping.**\nRATCLIFFE, Jerry H. **Intelligence-Led Policing.**\nCLARKE, Ronald V.; ECK, John E. **Crime Analysis for Problem Solvers in 60 Small Steps.**\nHARRIES, Keith. **Mapping Crime: Principle and Practice.**",
+      "bibliografia_complementar": "WICKHAM, Hadley; GROLEMUND, Garrett. **R for Data Science.**\nMCKINNEY, Wes. **Python for Data Analysis.**\nPROVOST, Foster; FAWCETT, Tom. **Data Science for Business.**\nTUFTE, Edward R. **The Visual Display of Quantitative Information.**\nGIL, Antonio Carlos. **Métodos e técnicas de pesquisa social.**",
+      "unidades": [
+        {
+          "titulo": "1. Fundamentos de análise criminal",
+          "carga_horaria": 8,
+          "topicos": [
+            "Conceitos de crime, violência e segurança pública",
+            "Análise estratégica, tática e administrativa",
+            "Criminologia ambiental e prevenção",
+            "Ciclo de produção de conhecimento",
+            "Ética e direitos fundamentais",
+            "Relação entre indicadores e decisões de prevenção"
+          ]
+        },
+        {
+          "titulo": "2. Fontes e qualidade dos dados",
+          "carga_horaria": 8,
+          "topicos": [
+            "Registros administrativos e pesquisas de vitimização",
+            "Subnotificação e representatividade",
+            "Estruturação, limpeza e integração",
+            "Dicionários, metadados e rastreabilidade",
+            "Anonimização e segurança da informação",
+            "Verificação de consistência e documentação das fontes"
+          ]
+        },
+        {
+          "titulo": "3. Estatística aplicada",
+          "carga_horaria": 8,
+          "topicos": [
+            "Frequências, taxas e proporções",
+            "Medidas de tendência e dispersão",
+            "Amostragem e intervalos de confiança",
+            "Correlação e limites de causalidade",
+            "Comparações e incerteza",
+            "Interpretação de resultados com denominadores adequados"
+          ]
+        },
+        {
+          "titulo": "4. Análise espacial",
+          "carga_horaria": 8,
+          "topicos": [
+            "Fundamentos de georreferenciamento",
+            "SIG e dados territoriais agregados",
+            "Mapas temáticos e densidades",
+            "Autocorrelação espacial e escala",
+            "Limitações ecológicas e vieses territoriais",
+            "Comunicação cartográfica e interpretação de legendas"
+          ]
+        },
+        {
+          "titulo": "5. Análise temporal e padrões",
+          "carga_horaria": 8,
+          "topicos": [
+            "Séries temporais e tendências",
+            "Sazonalidade e variações",
+            "Comparabilidade de indicadores",
+            "Detecção e interpretação de anomalias",
+            "Avaliação de hipóteses",
+            "Validação de tendências e mudanças estruturais"
+          ]
+        },
+        {
+          "titulo": "6. Tecnologias e ciência de dados",
+          "carga_horaria": 8,
+          "topicos": [
+            "Bancos de dados e consultas SQL",
+            "Python e R para análise exploratória",
+            "Visualização e painéis de indicadores",
+            "Aprendizado de máquina: fundamentos",
+            "Validação, explicabilidade e supervisão humana",
+            "Integração de bases públicas e controle de qualidade"
+          ]
+        },
+        {
+          "titulo": "7. Governança e responsabilidade",
+          "carga_horaria": 8,
+          "topicos": [
+            "Proteção de dados e LGPD",
+            "Auditoria e controle de acesso",
+            "Discriminação algorítmica",
+            "Transparência e proporcionalidade",
+            "Limites legais da vigilância",
+            "Avaliação de impactos sobre grupos vulneráveis"
+          ]
+        },
+        {
+          "titulo": "8. Aplicação e avaliação",
+          "carga_horaria": 8,
+          "topicos": [
+            "Formulação de questões analíticas",
+            "Indicadores de processo e resultado",
+            "Métodos de avaliação de políticas",
+            "Comunicação e visualização de evidências",
+            "Relatório aplicado a dados sintéticos",
+            "Revisão de hipóteses e limites da conclusão"
+          ]
+        },
+        {
+          "titulo": "9. Inteligência analítica e fontes abertas",
+          "carga_horaria": 8,
+          "topicos": [
+            "Diferenças entre informação e conhecimento",
+            "Fontes públicas e critérios de confiabilidade",
+            "Triangulação de dados e revisão por pares",
+            "Análise de redes em dados agregados",
+            "Ciclo de inteligência e controles institucionais",
+            "Limites éticos da coleta e da divulgação"
+          ]
+        },
+        {
+          "titulo": "10. Planejamento e projeto integrador",
+          "carga_horaria": 8,
+          "topicos": [
+            "Definição de problema e indicadores",
+            "Construção de base de dados sintética",
+            "Exploração estatística e espacial",
+            "Documentação de procedimentos e resultados",
+            "Avaliação crítica de vieses e incertezas",
+            "Apresentação de relatório e recomendações preventivas"
+          ]
+        }
+      ]
+    }
+  ],
+  [
+    "PE-EXECUCAO-PENAL-80H-20261216",
+    {
+      "nome": "Prática Profissional em Execução Penal e Finalidades da Pena",
+      "carga_horaria": 80,
+      "valor": "799.90",
+      "docente": "",
+      "pre_requisitos": "Nenhum pré-requisito formal no catálogo.",
+      "enquadramento_curricular": "Ciências jurídicas, criminologia, políticas públicas e práticas profissionais.",
+      "ementa": "Fundamentos da pena e da execução penal no ordenamento brasileiro. Teorias da punição, individualização, regimes, direitos e deveres, órgãos da execução, incidentes, fiscalização, assistência, alternativas penais e reintegração social. Estudo de casos simulados e práticas profissionais orientadas por direitos humanos e ética.",
+      "objetivo_geral": "Analisar a execução penal e as finalidades da pena em perspectiva jurídica, criminológica e social, articulando teoria e prática profissional simulada.",
+      "objetivos_especificos": "Compreender teorias da pena; interpretar a Lei de Execução Penal e princípios constitucionais; distinguir regimes e institutos; analisar direitos, assistências e mecanismos de controle; avaliar alternativas e reintegração.",
+      "habilidades": "Leitura de normas e decisões; elaboração de pareceres acadêmicos; análise de casos fictícios; identificação de direitos e garantias; argumentação fundamentada; reflexão crítica e ética.",
+      "metodologia": "Aulas no AVA, leitura de legislação em versão vigente, estudos de casos fictícios, análise de jurisprudência, elaboração de fluxos e relatório de imersão simulada. As atividades não constituem estágio externo nem prática jurídica privativa.",
+      "avaliacao": "Avaliações parciais, atividades formativas e avaliação final integradora conforme o regimento acadêmico aplicável. Critérios: domínio conceitual, fundamentação, análise crítica, comunicação técnica e ética.",
+      "bibliografia_basica": "MARCÃO, Renato. **Curso de execução penal.**\nNUCCI, Guilherme de Souza. **Leis penais e processuais penais comentadas.**\nGRECO, Rogério. **Curso de direito penal.**\nBITENCOURT, Cezar Roberto. **Tratado de direito penal.**\nCARVALHO, Salo de. **Penas e medidas de segurança no direito penal brasileiro.**",
+      "bibliografia_complementar": "FOUCAULT, Michel. **Vigiar e punir.**\nBARATTA, Alessandro. **Criminologia crítica e crítica do direito penal.**\nZAFFARONI, Eugenio Raúl; PIERANGELI, José Henrique. **Manual de direito penal brasileiro.**\nDAVIS, Angela. **Estarão as prisões obsoletas?**\nZEHR, Howard. **Trocando as lentes: um novo foco sobre o crime e a justiça.**",
+      "unidades": [
+        {
+          "titulo": "1. Fundamentos da pena",
+          "carga_horaria": 8,
+          "topicos": [
+            "Evolução histórica da punição",
+            "Teorias retributivas e preventivas",
+            "Teorias mistas e críticas",
+            "Legalidade e culpabilidade",
+            "Proporcionalidade e dignidade",
+            "Relação entre pena, prevenção e reintegração social"
+          ]
+        },
+        {
+          "titulo": "2. Marco normativo da execução",
+          "carga_horaria": 8,
+          "topicos": [
+            "Constituição e direitos fundamentais",
+            "Lei de Execução Penal",
+            "Individualização da pena",
+            "Aplicação temporal das normas",
+            "Tratados e padrões de direitos humanos",
+            "Princípios do devido processo na execução"
+          ]
+        },
+        {
+          "titulo": "3. Órgãos e atores da execução",
+          "carga_horaria": 8,
+          "topicos": [
+            "Juízo da execução penal",
+            "Ministério Público e Defensoria",
+            "Administração penitenciária",
+            "Conselhos e patronatos",
+            "Competências e controle institucional",
+            "Cooperação institucional e controle de legalidade"
+          ]
+        },
+        {
+          "titulo": "4. Regimes e institutos",
+          "carga_horaria": 8,
+          "topicos": [
+            "Regimes fechado, semiaberto e aberto",
+            "Progressão e regressão",
+            "Remição e detração",
+            "Livramento condicional",
+            "Saídas e requisitos legais",
+            "Requisitos e limites dos benefícios legais"
+          ]
+        },
+        {
+          "titulo": "5. Direitos, deveres e disciplina",
+          "carga_horaria": 8,
+          "topicos": [
+            "Assistência material e à saúde",
+            "Assistência jurídica e educacional",
+            "Trabalho e assistência social",
+            "Deveres e faltas disciplinares",
+            "Contraditório e controle judicial",
+            "Prevenção de tratamentos desumanos e degradantes"
+          ]
+        },
+        {
+          "titulo": "6. Alternativas e reintegração",
+          "carga_horaria": 8,
+          "topicos": [
+            "Penas restritivas de direitos",
+            "Medidas de segurança e limites",
+            "Alternativas ao encarceramento",
+            "Justiça restaurativa e voluntariedade",
+            "Apoio a egressos e redes sociais",
+            "Políticas de acompanhamento e inclusão social"
+          ]
+        },
+        {
+          "titulo": "7. Crítica e políticas públicas",
+          "carga_horaria": 8,
+          "topicos": [
+            "Superlotação e condições de custódia",
+            "Seletividade e desigualdades",
+            "Prevenção de violência institucional",
+            "Indicadores de reincidência",
+            "Avaliação de programas de reintegração",
+            "Controle público e transparência de indicadores"
+          ]
+        },
+        {
+          "titulo": "8. Imersão profissional simulada",
+          "carga_horaria": 8,
+          "topicos": [
+            "Análise de processo fictício",
+            "Fluxo de execução e incidentes",
+            "Estudo de decisões judiciais",
+            "Relatório técnico fundamentado",
+            "Ética e limites da atuação profissional",
+            "Discussão fundamentada de alternativas no caso simulado"
+          ]
+        },
+        {
+          "titulo": "9. Execução penal e direitos humanos",
+          "carga_horaria": 8,
+          "topicos": [
+            "Regras de Mandela e padrões internacionais",
+            "Dignidade, igualdade e não discriminação",
+            "Proteção de grupos em situação de vulnerabilidade",
+            "Controle judicial das condições de custódia",
+            "Acesso à defesa e mecanismos de denúncia",
+            "Responsabilidade estatal e garantias processuais"
+          ]
+        },
+        {
+          "titulo": "10. Projeto integrador de prática profissional",
+          "carga_horaria": 8,
+          "topicos": [
+            "Delimitação do problema jurídico em caso fictício",
+            "Consulta a fontes normativas e jurisprudenciais",
+            "Identificação de direitos, deveres e incidentes",
+            "Análise das finalidades da pena no caso",
+            "Propostas de encaminhamento e reintegração",
+            "Relatório reflexivo e apresentação fundamentada"
+          ]
+        }
+      ]
+    }
+  ],
+  [
+    "PE-VITIMOLOGIA-80H-20261216",
+    {
+      "nome": "Fundamentos e Estudos Aplicados de Vitimologia",
+      "carga_horaria": 80,
+      "valor": "799.90",
+      "docente": "",
+      "pre_requisitos": "Nenhum pré-requisito formal no catálogo.",
+      "enquadramento_curricular": "Criminologia, ciências humanas, direitos humanos, segurança pública e assistência às vítimas.",
+      "ementa": "Fundamentos históricos e teóricos da vitimologia; vitimização primária, secundária e terciária; vitimização direta e indireta; pesquisas e subnotificação; impactos psicossociais; direitos e proteção das vítimas; vulnerabilidades, redes de atendimento, justiça restaurativa e políticas de prevenção. Ética e abordagem informada pelo trauma, sem culpabilização.",
+      "objetivo_geral": "Compreender processos de vitimização e respostas institucionais e sociais, desenvolvendo análise crítica orientada à proteção integral, à dignidade e ao acesso à justiça.",
+      "objetivos_especificos": "Reconhecer teorias e conceitos de vitimologia; interpretar pesquisas; identificar impactos e barreiras de acesso a direitos; analisar respostas institucionais; propor estratégias de prevenção e acolhimento.",
+      "habilidades": "Leitura crítica de evidências; análise de casos fictícios; interpretação de indicadores; identificação de redes de proteção; comunicação respeitosa; sigilo, não discriminação e encaminhamento responsável.",
+      "metodologia": "Videoaulas, leituras, fóruns no AVA, estudos de casos simulados, análise de pesquisas de vitimização e elaboração de mapas de redes de proteção. Atividades sem coleta de relatos pessoais nem atendimento clínico ou jurídico.",
+      "avaliacao": "Avaliações parciais, atividades formativas e avaliação final integradora conforme o regimento acadêmico aplicável. Critérios: domínio conceitual, fundamentação, análise crítica, comunicação técnica e ética.",
+      "bibliografia_basica": "KARMEN, Andrew. **Crime Victims: An Introduction to Victimology.**\nDOERNER, William G.; LAB, Steven P. **Victimology.**\nFATTAH, Ezzat A. **Understanding Criminal Victimization.**\nWALKLATE, Sandra. **Imagining the Victim of Crime.**\nFISHER, Bonnie S.; LAB, Steven P. (org.). **Encyclopedia of Victimology and Crime Prevention.**",
+      "bibliografia_complementar": "HERMAN, Judith Lewis. **Trauma and Recovery.**\nKIRCHENGAST, Tyrone. **The Victim in Criminal Law and Justice.**\nELIAS, Robert. **The Politics of Victimization: Victims, Victimology, and Human Rights.**\nJOHNSTONE, Gerry. **Restorative Justice: Ideas, Values, Debates.**\nDAVIS, Robert C.; LURIGIO, Arthur J.; HERMAN, Susan (org.). **Victims of Crime.**",
+      "unidades": [
+        {
+          "titulo": "1. Fundamentos e história",
+          "carga_horaria": 8,
+          "topicos": [
+            "Objeto de estudo e desenvolvimento histórico",
+            "Vitimologia e criminologia",
+            "Abordagens positivistas e críticas",
+            "Direitos humanos e reconhecimento",
+            "Crítica à culpabilização da vítima",
+            "Vitimologia contemporânea e abordagens interdisciplinares"
+          ]
+        },
+        {
+          "titulo": "2. Processos de vitimização",
+          "carga_horaria": 8,
+          "topicos": [
+            "Vitimização primária, secundária e terciária",
+            "Vítimas diretas e indiretas",
+            "Vitimização repetida e revitimização",
+            "Consequências individuais e coletivas",
+            "Fatores sociais e contextuais",
+            "Interações entre vulnerabilidade e contexto social"
+          ]
+        },
+        {
+          "titulo": "3. Pesquisa e mensuração",
+          "carga_horaria": 8,
+          "topicos": [
+            "Pesquisas de vitimização",
+            "Subnotificação e cifra oculta",
+            "Métodos quantitativos e qualitativos",
+            "Indicadores e comparabilidade",
+            "Ética, consentimento e privacidade",
+            "Interpretação crítica de dados oficiais e amostrais"
+          ]
+        },
+        {
+          "titulo": "4. Impactos psicossociais",
+          "carga_horaria": 8,
+          "topicos": [
+            "Reações ao trauma e ao estresse",
+            "Luto, medo e efeitos sociais",
+            "Resiliência e redes de apoio",
+            "Abordagem informada pelo trauma",
+            "Limites profissionais e encaminhamento",
+            "Autonomia da vítima e prevenção de danos adicionais"
+          ]
+        },
+        {
+          "titulo": "5. Diversidade e vulnerabilidades",
+          "carga_horaria": 8,
+          "topicos": [
+            "Violência doméstica e de gênero",
+            "Crianças e adolescentes",
+            "Pessoas idosas e com deficiência",
+            "Discriminação e barreiras de acesso",
+            "Vitimização em ambientes digitais",
+            "Interseccionalidade e desigualdades no acesso à proteção"
+          ]
+        },
+        {
+          "titulo": "6. Direitos e respostas institucionais",
+          "carga_horaria": 8,
+          "topicos": [
+            "Direito à informação e participação",
+            "Acesso à justiça e proteção",
+            "Prevenção da revitimização institucional",
+            "Acolhimento e escuta respeitosa",
+            "Sigilo e proteção de dados",
+            "Participação da vítima e limites da exposição pública"
+          ]
+        },
+        {
+          "titulo": "7. Redes de atenção e prevenção",
+          "carga_horaria": 8,
+          "topicos": [
+            "Serviços de saúde e assistência social",
+            "Rede de proteção e encaminhamento",
+            "Prevenção primária, secundária e terciária",
+            "Reparação e justiça restaurativa",
+            "Avaliação de programas de atendimento",
+            "Articulação intersetorial e continuidade do atendimento"
+          ]
+        },
+        {
+          "titulo": "8. Aplicações e análise crítica",
+          "carga_horaria": 8,
+          "topicos": [
+            "Estudo de casos fictícios",
+            "Mapeamento de redes de proteção",
+            "Análise de políticas públicas",
+            "Indicadores de qualidade do atendimento",
+            "Relatório acadêmico e reflexão ética",
+            "Avaliação crítica de barreiras e propostas de melhoria"
+          ]
+        },
+        {
+          "titulo": "9. Direitos humanos e políticas de proteção",
+          "carga_horaria": 8,
+          "topicos": [
+            "Princípios internacionais de proteção das vítimas",
+            "Direito à reparação e garantias de não repetição",
+            "Políticas de assistência e acesso à informação",
+            "Proteção de testemunhas e segurança das vítimas",
+            "Responsabilidades e limites dos agentes públicos",
+            "Monitoramento de direitos e qualidade institucional"
+          ]
+        },
+        {
+          "titulo": "10. Projeto integrador em vitimologia",
+          "carga_horaria": 8,
+          "topicos": [
+            "Seleção de estudo de caso fictício",
+            "Identificação de fatores e tipos de vitimização",
+            "Mapeamento de serviços e barreiras de acesso",
+            "Elaboração de proposta de prevenção e acolhimento",
+            "Indicadores de avaliação e proteção de dados",
+            "Apresentação de relatório crítico fundamentado"
+          ]
+        }
+      ]
+    }
+  ]
+]''')
+
 def emitir():
     import app as servico
     from disciplina_plano import validar, publicar
@@ -346,7 +772,15 @@ def emitir():
                 cur.execute("SELECT status,nome,carga_horaria,conteudo FROM disciplina_plano WHERE codigo=%s",(codigo,))
                 row = cur.fetchone()
                 if row["nome"] != nome or row["carga_horaria"] != carga or row["conteudo"] != campos:
-                    raise ValueError("Código ocupado por conteúdo diferente.")
+                    anterior = dict(PLANOS_ANTERIORES)[codigo]
+                    nome_ant, carga_ant, _, _, campos_ant = validar(anterior)
+                    if row["status"] != "rascunho" or row["nome"] != nome_ant or row["carga_horaria"] != carga_ant or row["conteudo"] != campos_ant:
+                        raise ValueError("Código ocupado por conteúdo diferente.")
+                    cur.execute("""UPDATE disciplina_plano SET nome=%s,carga_horaria=%s,conteudo=%s::jsonb
+                        WHERE codigo=%s AND status='rascunho' AND disciplina_id IS NULL""",
+                        (nome,carga,json.dumps(campos,ensure_ascii=False),codigo))
+                    if cur.rowcount != 1:
+                        raise ValueError("Rascunho não atualizado; nenhum registro vinculado foi alterado.")
                 conn.commit()
             except Exception:
                 conn.rollback()
