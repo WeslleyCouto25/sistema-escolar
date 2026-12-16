@@ -404,6 +404,10 @@ def main():
     except Exception:
         app.logger.exception("SIGEU PSICO: emissão não concluída; rascunho preservado.")
 
+    # Emissão curricular isolada: três novos planos, sem vínculos acadêmicos.
+    from planos_catalogo.publicar_criminologia import emitir as emitir_planos_criminologia
+    emitir_planos_criminologia()
+
     from course_editorial_smoke import smoke_editorial
     smoke_editorial()
     print("[MIGRATE] Banco conferido. DDL fora das requisições HTTP.", flush=True)
