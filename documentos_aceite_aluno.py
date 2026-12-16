@@ -68,12 +68,11 @@ def init_test_document(cur):
     # Test records are separate from all student accounts and academic records.
     cur.execute("ALTER TABLE documentos_aceite_aluno ADD COLUMN IF NOT EXISTS teste BOOLEAN NOT NULL DEFAULT FALSE")
     cur.execute("ALTER TABLE documentos_aceite_aluno ALTER COLUMN aluno_id DROP NOT NULL")
-    cur.execute("""DO $ BEGIN
-        IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname='aceite_aluno_ou_teste_ck' AND conrelid='documentos_aceite_aluno'::regclass) THEN
-            ALTER TABLE documentos_aceite_aluno ADD CONSTRAINT aceite_aluno_ou_teste_ck
-            CHECK ((teste AND aluno_id IS NULL) OR (NOT teste AND aluno_id IS NOT NULL));
-        END IF;
-    END $""")
+    cur.execute("SELECT pg_advisory_xact_lock(713609243)")
+    cur.execute("SELECT 1 FROM pg_constraint WHERE conname=%s AND conrelid='documentos_aceite_aluno'::regclass", ("aceite_aluno_ou_teste_ck",))
+    if not cur.fetchone():
+        cur.execute("""ALTER TABLE documentos_aceite_aluno ADD CONSTRAINT aceite_aluno_ou_teste_ck
+            CHECK ((teste AND aluno_id IS NULL) OR (NOT teste AND aluno_id IS NOT NULL))""")
     raw=os.getenv("SIGEU_ACEITE_TESTE_JSON","")
     if not raw: return
     cur.execute("SAVEPOINT seed_teste_aceite")
