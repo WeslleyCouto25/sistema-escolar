@@ -1036,6 +1036,147 @@ PLANOS = json.loads(r'''[
         }
       ]
     }
+  ],
+  [
+    "PE-ECONOMETRIA-II-80H-20261222",
+    {
+      "nome": "Econometria II",
+      "carga_horaria": 80,
+      "valor": "799.90",
+      "docente": "",
+      "pre_requisitos": "Econometria I",
+      "enquadramento_curricular": "Secretaria de Ciências Sociais e Aplicadas",
+      "ementa": "Especificação, estimação e inferência em modelos econométricos aplicados a dados de corte transversal, painéis e séries temporais. Hipóteses dos mínimos quadrados ordinários, heterocedasticidade, dependência serial e inferência robusta. Endogeneidade, variáveis instrumentais, mínimos quadrados em dois estágios e identificação de sistemas de equações simultâneas. Máxima verossimilhança, escolha binária e respostas censuradas. Heterogeneidade individual, efeitos fixos e aleatórios, avaliação de políticas e painéis dinâmicos. Processos estocásticos, defasagens distribuídas, estacionariedade, raízes unitárias, previsão e volatilidade condicional. Vetores autorregressivos, cointegração e correção de erros. Aplicações com indicadores brasileiros de trabalho, preços e atividade econômica.",
+      "objetivo_geral": "Construir e avaliar modelos econométricos para responder a questões econômicas, justificando a estratégia de identificação, a escolha do estimador e o alcance das conclusões em função da estrutura dos dados.",
+      "objetivos_especificos": "1. Formular hipóteses testáveis e distinguir parâmetros causais de associações condicionais e previsões.\n2. Diagnosticar falhas de especificação e selecionar uma matriz de covariância compatível com os erros.\n3. Identificar equações estruturais e discutir a validade e a força dos instrumentos disponíveis.\n4. Estimar probabilidades, efeitos marginais e mudanças dentro de uma mesma unidade ao longo do tempo.\n5. Investigar persistência, sazonalidade e equilíbrio de longo prazo em séries econômicas.\n6. Comparar previsões fora da amostra e comunicar resultados com medidas de incerteza.",
+      "habilidades": "Organizar bases do IBGE e do Banco Central do Brasil, documentar transformações e conferir unidades, periodicidade e cobertura. Implementar rotinas reproduzíveis em R ou Python. Ler tabelas de regressão e gráficos de resíduos, interpretar elasticidades e intervalos de confiança e avaliar a magnitude econômica dos efeitos estimados. Examinar a sensibilidade das conclusões à janela amostral, às covariáveis e às defasagens. Redigir nota técnica com pergunta, dados, método, resultados e limitações.",
+      "metodologia": "Cada módulo combina 3 horas de estudo orientado, 3 de laboratório e 2 de exercícios aplicados. Em R ou Python, o estudante reproduz uma estimação, altera uma hipótese e compara os resultados. As práticas usam dados simulados para estudar vieses e séries públicas do IBGE e do Banco Central para investigar inflação, juros e atividade econômica.",
+      "avaliacao": "Listas de exercícios, relatórios de laboratório e projeto final com base documentada, código executável e nota técnica. No projeto, o estudante justifica o estimador, compara duas especificações e relata a incerteza dos resultados. Critérios de correção incluem coerência das hipóteses, diagnóstico, interpretação econômica e reprodutibilidade.",
+      "bibliografia_basica": "WOOLDRIDGE, Jeffrey M. **Introductory Econometrics: A Modern Approach**. 7. ed. Cengage, 2020.\nGUJARATI, Damodar N.; PORTER, Dawn C. **Basic Econometrics**. 5. ed. McGraw-Hill/Irwin, 2009.\nSTOCK, James H.; WATSON, Mark W. **Introduction to Econometrics**. 4. ed. Pearson, 2020.\nWOOLDRIDGE, Jeffrey M. **Econometric Analysis of Cross Section and Panel Data**. 2. ed. MIT Press, 2010.\nENDERS, Walter. **Applied Econometric Time Series**. 4. ed. Wiley, 2015.",
+      "bibliografia_complementar": "ANGRIST, Joshua D.; PISCHKE, Jörn-Steffen. **Mostly Harmless Econometrics: An Empiricist’s Companion**. Princeton University Press, 2009.\nCAMERON, A. Colin; TRIVEDI, Pravin K. **Microeconometrics: Methods and Applications**. Cambridge University Press, 2005.\nBALTAGI, Badi H. **Econometric Analysis of Panel Data**. 6. ed. Springer, 2021.\nHAMILTON, James D. **Time Series Analysis**. Princeton University Press, 1994.\nLÜTKEPOHL, Helmut. **New Introduction to Multiple Time Series Analysis**. Springer, 2005.",
+      "unidades": [
+        {
+          "titulo": "Módulo 1 — Especificação e inferência",
+          "carga_horaria": 8,
+          "topicos": [
+            "Regressão múltipla e hipóteses do MQO",
+            "Exogeneidade, consistência e eficiência",
+            "Formas funcionais, interações e elasticidades",
+            "Testes t, F e Wald para restrições lineares",
+            "Variáveis omitidas e teste RESET de Ramsey",
+            "Estimação de uma equação de salários"
+          ]
+        },
+        {
+          "titulo": "Módulo 2 — Diagnóstico dos erros",
+          "carga_horaria": 8,
+          "topicos": [
+            "Resíduos, alavancagem e distância de Cook",
+            "Heterocedasticidade e testes de White e Breusch-Pagan",
+            "Autocorrelação e teste de Breusch-Godfrey",
+            "Erros padrão robustos HC, HAC e por grupo",
+            "Mínimos quadrados ponderados e generalizados",
+            "Comparação de intervalos de confiança"
+          ]
+        },
+        {
+          "titulo": "Módulo 3 — Variáveis instrumentais",
+          "carga_horaria": 8,
+          "topicos": [
+            "Simultaneidade e erros de mensuração",
+            "Relevância, exogeneidade e restrição de exclusão",
+            "Mínimos quadrados em dois estágios (MQ2E)",
+            "Primeiro estágio e instrumentos fracos",
+            "Testes de Durbin-Wu-Hausman e sobreidentificação",
+            "Retorno da escolaridade por MQO e MQ2E"
+          ]
+        },
+        {
+          "titulo": "Módulo 4 — Equações simultâneas",
+          "carga_horaria": 8,
+          "topicos": [
+            "Formas estrutural e reduzida de um sistema",
+            "Variáveis endógenas, exógenas e predeterminadas",
+            "Condições de ordem e de posto",
+            "Identificação exata, insuficiente e excessiva",
+            "Estimação por MQ2E e introdução ao GMM",
+            "Identificação da demanda em equilíbrio de mercado"
+          ]
+        },
+        {
+          "titulo": "Módulo 5 — Escolha discreta e censura",
+          "carga_horaria": 8,
+          "topicos": [
+            "Modelo de probabilidade linear e seus limites",
+            "Máxima verossimilhança em Logit e Probit",
+            "Razões de chances e efeitos marginais médios",
+            "Previsão e calibração de probabilidades",
+            "Censura, truncamento e modelo Tobit",
+            "Probabilidade de participação no mercado de trabalho"
+          ]
+        },
+        {
+          "titulo": "Módulo 6 — Dados em painel",
+          "carga_horaria": 8,
+          "topicos": [
+            "Painéis balanceados e não balanceados",
+            "MQO agrupado e primeiras diferenças",
+            "Efeitos fixos individuais e de tempo",
+            "Efeitos aleatórios e teste de Hausman",
+            "Dependência intragrupo e inferência agrupada",
+            "Renda e escolaridade em um painel municipal"
+          ]
+        },
+        {
+          "titulo": "Módulo 7 — Políticas e dinâmica de painel",
+          "carga_horaria": 8,
+          "topicos": [
+            "Contrafactual e efeito médio sobre os tratados",
+            "Diferenças em diferenças e tendências paralelas",
+            "Estudos de evento e antecipação do tratamento",
+            "Variável dependente defasada e viés de Nickell",
+            "GMM em diferenças e estimador de Arellano-Bond",
+            "Testes AR(2), Hansen e excesso de instrumentos"
+          ]
+        },
+        {
+          "titulo": "Módulo 8 — Séries temporais econômicas",
+          "carga_horaria": 8,
+          "topicos": [
+            "Processos estocásticos, ruído branco e passeio aleatório",
+            "Estacionariedade fraca e autocovariância",
+            "Tendência, sazonalidade e quebras estruturais",
+            "Defasagens distribuídas e multiplicadores dinâmicos",
+            "Raiz unitária, testes ADF e KPSS e regressão espúria",
+            "Transformações do índice de preços em inflação"
+          ]
+        },
+        {
+          "titulo": "Módulo 9 — Previsão e volatilidade",
+          "carga_horaria": 8,
+          "topicos": [
+            "Funções de autocorrelação simples e parcial",
+            "Modelos AR, MA, ARMA, ARIMA e SARIMA",
+            "Box-Jenkins, critérios AIC e BIC e teste de Ljung-Box",
+            "Previsão com janela móvel e intervalos preditivos",
+            "Erros MAE e RMSE frente à previsão ingênua",
+            "Teste ARCH e variância condicional em GARCH"
+          ]
+        },
+        {
+          "titulo": "Módulo 10 — Sistemas multivariados",
+          "carga_horaria": 8,
+          "topicos": [
+            "Seleção de defasagens e estabilidade de um VAR",
+            "Precedência temporal e causalidade de Granger",
+            "Identificação de choques e resposta ao impulso",
+            "Decomposição da variância do erro de previsão",
+            "Cointegração por Engle-Granger e Johansen",
+            "VECM e ajuste de curto prazo entre preços e câmbio"
+          ]
+        }
+      ]
+    }
   ]
 ]''')
 
