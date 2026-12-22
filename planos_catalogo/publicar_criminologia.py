@@ -1177,6 +1177,167 @@ PLANOS = json.loads(r'''[
         }
       ]
     }
+  ],
+  [
+    "PE-ECONOMETRIA-IV-80H-20261222",
+    {
+      "nome": "Econometria IV",
+      "carga_horaria": 80,
+      "valor": "799.90",
+      "docente": "",
+      "pre_requisitos": "Econometria II ou conhecimentos equivalentes de regressão e inferência estatística.",
+      "enquadramento_curricular": "Secretaria de Ciências Sociais e Aplicadas",
+      "ementa": "Econometria de séries temporais univariadas e multivariadas aplicada à análise de preços, juros, câmbio e atividade econômica. Equações em diferenças de primeira e segunda ordem, estabilidade e propagação de choques. Estacionariedade, decomposição de Wold, equações de Yule-Walker e modelos AR, MA, ARMA e ADL. Estimação, diagnóstico e previsão. Passeio aleatório, tendências, raízes unitárias, quebras estruturais e integração sazonal. Modelos ARIMA e SARIMA. Sistemas VAR em forma reduzida e estrutural, respostas a impulsos e decomposição da variância do erro de previsão. Cointegração, Teorema de Representação de Granger e modelos de correção de erros. Volatilidade condicional simétrica e assimétrica. Método generalizado dos momentos aplicado a séries econômicas. Laboratórios em EViews com dados brasileiros.",
+      "objetivo_geral": "Construir, diagnosticar e comparar modelos de séries temporais para estimar relações econômicas, avaliar a persistência de choques e produzir previsões com medidas de incerteza.",
+      "objetivos_especificos": "1. Resolver equações em diferenças e relacionar as raízes características à trajetória de uma variável após um choque.\n2. Derivar autocovariâncias, identificar processos ARMA e estimar multiplicadores em modelos ADL.\n3. Distinguir tendência determinística, raiz unitária e quebra estrutural antes de transformar uma série.\n4. Comparar previsões de um, três e seis meses em amostras reservadas, com a mesma informação em cada data de origem.\n5. Identificar choques em sistemas VAR e examinar como a ordenação das variáveis altera as respostas estimadas.\n6. Testar cointegração, estimar um VECM e interpretar a velocidade de retorno ao equilíbrio.\n7. Modelar a resposta da volatilidade a notícias positivas e negativas de mesma magnitude.\n8. Justificar instrumentos e condições de momento em uma aplicação de GMM à política monetária.",
+      "habilidades": "Preparar séries do IBGE e do Banco Central no EViews, compatibilizar frequências e registrar datas de divulgação. Interpretar correlogramas, raízes, testes e bandas de confiança. Diferenciar precedência temporal de interpretação causal. Programar previsões recursivas e conferir resultados em R ou Python. Documentar decisões de modelagem, limitações e sensibilidade à amostra em nota técnica reproduzível.",
+      "metodologia": "Cada módulo reúne 3h de teoria, 3h de laboratório em EViews e 2h de exercícios. O estudante simula processos conhecidos, estima modelos com dados brasileiros e registra como as conclusões mudam ao variar defasagens, amostra e hipóteses.",
+      "avaliacao": "Listas de derivação e diagnóstico (25%), laboratórios com arquivos do EViews (35%) e projeto final (40%). O projeto exige dados, código, comparação de modelos e nota técnica que discuta incerteza e robustez.",
+      "bibliografia_basica": "ENDERS, Walter. **Applied Econometric Time Series**. 4. ed. Wiley, 2015.\nHAMILTON, James D. **Time Series Analysis**. Princeton University Press, 1994.\nLÜTKEPOHL, Helmut. **New Introduction to Multiple Time Series Analysis**. Springer, 2005.\nMORETTIN, Pedro A. **Econometria financeira: um curso em séries temporais financeiras**. 3. ed. Blucher, 2017.\nHYNDMAN, Rob J.; ATHANASOPOULOS, George. **Forecasting: Principles and Practice**. 3. ed. OTexts, 2021.",
+      "bibliografia_complementar": "BOX, George E. P. et al. **Time Series Analysis: Forecasting and Control**. 5. ed. Wiley, 2015.\nTSAY, Ruey S. **Analysis of Financial Time Series**. 3. ed. Wiley, 2010.\nKILIAN, Lutz; LÜTKEPOHL, Helmut. **Structural Vector Autoregressive Analysis**. Cambridge University Press, 2017.\nJOHANSEN, Søren. **Likelihood-Based Inference in Cointegrated Vector Autoregressive Models**. Oxford University Press, 1995.\nHAYASHI, Fumio. **Econometrics**. Princeton University Press, 2000.",
+      "unidades": [
+        {
+          "titulo": "Módulo 1 — Equações em diferenças",
+          "carga_horaria": 8,
+          "topicos": [
+            "Defasagens, operador L e diferenças sucessivas",
+            "Equações de primeira ordem e condições iniciais",
+            "Solução por iteração e trajetória de equilíbrio",
+            "Equações de segunda ordem e polinômio característico",
+            "Raízes reais, repetidas e complexas conjugadas",
+            "Soluções homogêneas e particulares sob choques",
+            "Estabilidade, convergência e ciclos amortecidos",
+            "EViews: simular trajetórias de renda e consumo"
+          ]
+        },
+        {
+          "titulo": "Módulo 2 — Processos estacionários",
+          "carga_horaria": 8,
+          "topicos": [
+            "Processos estocásticos e realizações amostrais",
+            "Estacionariedade estrita e de segunda ordem",
+            "Ergodicidade e estimação de momentos",
+            "Ruído branco e inovações não correlacionadas",
+            "Autocovariância e autocorrelação por defasagem",
+            "Teorema de Wold e representação em médias móveis",
+            "Causalidade, invertibilidade e raízes de AR e MA",
+            "EViews: estimar e interpretar correlogramas"
+          ]
+        },
+        {
+          "titulo": "Módulo 3 — Modelos ARMA",
+          "carga_horaria": 8,
+          "topicos": [
+            "Momentos dos processos AR(1), AR(2) e MA(1)",
+            "Equações de Yule-Walker para processos AR(p)",
+            "Autocorrelação parcial e identificação de ordens",
+            "Modelos ARMA(p,q) e cancelamento de raízes",
+            "Máxima verossimilhança exata e condicional",
+            "Box-Jenkins e seleção por AIC, AICc e BIC",
+            "Diagnóstico de resíduos pelo teste de Ljung-Box",
+            "EViews: ajustar modelos rivais à inflação mensal"
+          ]
+        },
+        {
+          "titulo": "Módulo 4 — Regressão dinâmica e ADL",
+          "carga_horaria": 8,
+          "topicos": [
+            "Defasagens distribuídas finitas e geométricas",
+            "Modelos autorregressivos com defasagens ADL(p,q)",
+            "Multiplicadores de impacto, intermediários e totais",
+            "Efeito de longo prazo e intervalo pelo método delta",
+            "Exogeneidade e consistência dos mínimos quadrados",
+            "Autocorrelação residual e teste de Breusch-Godfrey",
+            "Inferência robusta HAC e estabilidade por CUSUM",
+            "EViews: medir o repasse do câmbio aos preços"
+          ]
+        },
+        {
+          "titulo": "Módulo 5 — Raízes unitárias e integração",
+          "carga_horaria": 8,
+          "topicos": [
+            "Passeio aleatório com e sem deslocamento",
+            "Tendências determinísticas e estocásticas",
+            "Processos I(0), I(1) e regressões espúrias",
+            "Testes DF e ADF com constante e tendência",
+            "Phillips-Perron e KPSS sob hipóteses nulas distintas",
+            "Quebra estrutural e teste de Zivot-Andrews",
+            "Diferenciação regular, sazonal e sobrediferenciação",
+            "EViews: avaliar a persistência do nível de preços"
+          ]
+        },
+        {
+          "titulo": "Módulo 6 — Previsão e avaliação",
+          "carga_horaria": 8,
+          "topicos": [
+            "Modelos ARIMA e SARIMA para dados mensais",
+            "Previsão ARMA recursiva para múltiplos horizontes",
+            "Variância do erro e intervalos de previsão",
+            "Transformações logarítmicas e viés na reversão",
+            "Janelas móveis e expansivas sem dados futuros",
+            "Referências ingênuas, MAE, RMSE e MASE",
+            "Teste de Diebold-Mariano e perdas por horizonte",
+            "EViews: prever a produção industrial fora da amostra"
+          ]
+        },
+        {
+          "titulo": "Módulo 7 — Sistemas VAR e SVAR",
+          "carga_horaria": 8,
+          "topicos": [
+            "VAR em forma reduzida e estimação por equação",
+            "Matriz companheira, raízes e estabilidade do VAR",
+            "Ordem de defasagem e testes de diagnóstico conjunto",
+            "Causalidade de Granger e restrições em bloco",
+            "VAR estrutural e identificação de choques",
+            "Cholesky, ordenação e restrições de longo prazo",
+            "Respostas a impulsos com bandas por bootstrap",
+            "EViews: decompor a variância do erro de previsão"
+          ]
+        },
+        {
+          "titulo": "Módulo 8 — Cointegração e VECM",
+          "carga_horaria": 8,
+          "topicos": [
+            "Tendências comuns e relações de equilíbrio",
+            "Engle-Granger e testes sobre os resíduos estimados",
+            "Teorema de Representação de Granger",
+            "Johansen e testes do traço e do máximo autovalor",
+            "Posto de cointegração e termos determinísticos",
+            "VECM, vetores de equilíbrio e velocidades de ajuste",
+            "Exogeneidade fraca e restrições de longo prazo",
+            "EViews: estimar o ajuste entre preços e câmbio"
+          ]
+        },
+        {
+          "titulo": "Módulo 9 — Volatilidade condicional",
+          "carga_horaria": 8,
+          "topicos": [
+            "Retornos, caudas pesadas e grupos de volatilidade",
+            "Teste LM de Engle para efeitos ARCH",
+            "Modelos ARCH(q), GARCH(p,q) e forma ARMA dos quadrados",
+            "Positividade, persistência e variância incondicional",
+            "Quase máxima verossimilhança e erros t de Student",
+            "Assimetria em modelos EGARCH e GJR-GARCH",
+            "Resíduos padronizados e previsão de volatilidade",
+            "EViews: comparar previsões pela perda QLIKE"
+          ]
+        },
+        {
+          "titulo": "Módulo 10 — GMM e aplicação integrada",
+          "carga_horaria": 8,
+          "topicos": [
+            "Método generalizado dos momentos (MGM ou GMM)",
+            "Ortogonalidade, identificação e escolha de instrumentos",
+            "Estimação em duas etapas e ponderação ótima",
+            "Matriz HAC para momentos com dependência serial",
+            "Teste J de Hansen e limites com instrumentos fracos",
+            "EViews: estimar uma regra de juros por GMM",
+            "Comparar estimativas por período e por instrumentos",
+            "Defender resultados e entregar rotinas reproduzíveis"
+          ]
+        }
+      ]
+    }
   ]
 ]''')
 
