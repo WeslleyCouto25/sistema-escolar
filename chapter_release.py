@@ -7,12 +7,12 @@ from datetime import date, datetime, timedelta
 from zoneinfo import ZoneInfo
 
 TIMEZONE = ZoneInfo("America/Sao_Paulo")
-MAX_CHAPTERS = 4
+MAX_CHAPTERS = 8
 
 
 def chapter_release_date(enrollment_date: str, number: int) -> date:
     if not isinstance(number, int) or not 1 <= number <= MAX_CHAPTERS:
-        raise ValueError("Numero de capitulo fora do intervalo 1..4")
+        raise ValueError("Número de capítulo fora do intervalo 1..8")
     initial = datetime.strptime(enrollment_date, "%d/%m/%Y").date()
     return initial + timedelta(days=number * 3)
 

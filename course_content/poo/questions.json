@@ -1,0 +1,1232 @@
+{
+  "modules": [
+    [
+      {
+        "p": "Qual característica diferencia a modelagem orientada a objetos?",
+        "o": [
+          "Representar responsabilidades por objetos que combinam estado e comportamento.",
+          "Executar somente comandos em sequência.",
+          "Proibir o uso de funções.",
+          "Armazenar todos os dados em variáveis globais."
+        ],
+        "a": 0,
+        "e": "Objetos reúnem estado e operações ligadas a responsabilidades; outros estilos podem coexistir no mesmo programa."
+      },
+      {
+        "p": "Abstração, em um modelo de software, é principalmente:",
+        "o": [
+          "Copiar todos os detalhes do mundo real.",
+          "Selecionar características pertinentes ao objetivo e omitir detalhes irrelevantes.",
+          "Transformar cada substantivo em uma classe.",
+          "Ocultar qualquer regra do usuário."
+        ],
+        "a": 1,
+        "e": "A abstração é uma seleção orientada ao problema, não uma reprodução integral do mundo."
+      },
+      {
+        "p": "Duas contas com mesmo titular e saldo podem ser objetos distintos porque:",
+        "o": [
+          "O estado nunca pode ser igual.",
+          "Todo atributo cria identidade.",
+          "Identidade pode distinguir ocorrências mesmo quando os valores coincidem.",
+          "A igualdade de valores é impossível em POO."
+        ],
+        "a": 2,
+        "e": "Identidade e igualdade por valor são conceitos diferentes."
+      },
+      {
+        "p": "Coesão alta numa classe significa que:",
+        "o": [
+          "Ela possui muitas dependências externas.",
+          "Suas operações e dados colaboram para uma responsabilidade coerente.",
+          "Todos os seus atributos são públicos.",
+          "Ela precisa herdar de várias classes."
+        ],
+        "a": 1,
+        "e": "Coesão mede a relação interna entre elementos e a responsabilidade da unidade."
+      },
+      {
+        "p": "Acoplamento excessivo tende a:",
+        "o": [
+          "Aumentar a independência entre módulos.",
+          "Tornar mudanças locais sem efeito.",
+          "Fazer componentes dependerem de detalhes uns dos outros.",
+          "Eliminar a necessidade de testes."
+        ],
+        "a": 2,
+        "e": "Dependências concretas e cruzadas ampliam o impacto de mudanças."
+      },
+      {
+        "p": "O estilo procedural e o orientado a objetos:",
+        "o": [
+          "Não podem aparecer no mesmo sistema.",
+          "Podem coexistir quando cada abordagem atende melhor a uma parte.",
+          "São sinônimos.",
+          "Exigem linguagens diferentes."
+        ],
+        "a": 1,
+        "e": "Paradigmas são escolhas de organização, e não barreiras que proíbem combinação."
+      },
+      {
+        "p": "Uma mensagem enviada a um objeto normalmente solicita:",
+        "o": [
+          "Uma operação oferecida por seu contrato.",
+          "A leitura de qualquer variável global.",
+          "A alteração direta de todos os seus campos.",
+          "A troca de sua identidade."
+        ],
+        "a": 0,
+        "e": "A comunicação ocorre por operações ou eventos definidos na interface do objeto."
+      },
+      {
+        "p": "Qual desenho concentra responsabilidades demais?",
+        "o": [
+          "Uma classe Pedido controla seus itens e estado.",
+          "Uma classe que calcula impostos, envia e-mails e grava pagamentos sem coesão.",
+          "Um adapter converte uma API externa.",
+          "Uma estratégia calcula uma modalidade de frete."
+        ],
+        "a": 1,
+        "e": "Misturar regras sem relação cria baixa coesão e dificulta testes e mudanças."
+      },
+      {
+        "p": "Uma classe de domínio deve ser escolhida principalmente por:",
+        "o": [
+          "A presença de um substantivo no enunciado.",
+          "Uma responsabilidade e regras identificáveis no problema.",
+          "O desejo de aumentar a contagem de arquivos.",
+          "Uma convenção de criar uma classe para cada tela."
+        ],
+        "a": 1,
+        "e": "Classes devem sustentar responsabilidades reais, não apenas refletir palavras ou telas."
+      },
+      {
+        "p": "Uma vantagem de manter uma regra dentro do objeto responsável é:",
+        "o": [
+          "Espalhar a regra por vários clientes.",
+          "Proteger invariantes e localizar a mudança.",
+          "Eliminar a necessidade de nomear operações.",
+          "Transformar qualquer erro em sucesso."
+        ],
+        "a": 1,
+        "e": "A regra fica próxima do estado que controla e pode ser validada de modo consistente."
+      }
+    ],
+    [
+      {
+        "p": "Um atributo de instância representa, em geral:",
+        "o": [
+          "Um dado próprio de uma ocorrência do tipo.",
+          "Um valor sempre compartilhado por todas as instâncias.",
+          "Uma tabela do banco obrigatória.",
+          "Uma função global."
+        ],
+        "a": 0,
+        "e": "Atributos de instância pertencem ao estado de um objeto específico."
+      },
+      {
+        "p": "Em Python, `b = a` quando `a` referencia um objeto normalmente:",
+        "o": [
+          "Cria uma cópia profunda.",
+          "Cria uma segunda referência ao mesmo objeto.",
+          "Converte o objeto em texto.",
+          "Torna o objeto imutável."
+        ],
+        "a": 1,
+        "e": "A atribuição de referência não duplica automaticamente o objeto."
+      },
+      {
+        "p": "O operador `is` compara:",
+        "o": [
+          "Conteúdo textual.",
+          "Valores definidos por `__eq__`.",
+          "Identidade da instância referenciada.",
+          "Ordenação numérica."
+        ],
+        "a": 2,
+        "e": "`is` responde se as referências apontam para a mesma instância."
+      },
+      {
+        "p": "Uma lista mutável definida como atributo de classe pode causar:",
+        "o": [
+          "Compartilhamento acidental entre instâncias.",
+          "Cópia automática por objeto.",
+          "Conversão para tupla.",
+          "Erro de sintaxe sempre."
+        ],
+        "a": 0,
+        "e": "Atributos mutáveis de classe são compartilhados; estado próprio deve ser criado por instância."
+      },
+      {
+        "p": "Uma invariante de objeto é:",
+        "o": [
+          "Uma condição que deve permanecer verdadeira após operações públicas.",
+          "Uma variável sem tipo.",
+          "Uma anotação de documentação sem efeito de projeto.",
+          "Uma cópia de segurança."
+        ],
+        "a": 0,
+        "e": "Operações precisam manter as condições que definem estados válidos."
+      },
+      {
+        "p": "Uma propriedade `@property` é útil quando:",
+        "o": [
+          "É preciso expor leitura ou validação com uma interface de atributo.",
+          "Todo campo precisa de getter e setter sem regra.",
+          "A classe não possui estado.",
+          "A intenção é tornar todos os atributos públicos."
+        ],
+        "a": 0,
+        "e": "Propriedades podem calcular valores ou validar atribuições sem criar setters vazios."
+      },
+      {
+        "p": "Objetos de valor costumam ser bons candidatos à imutabilidade quando:",
+        "o": [
+          "A identidade independente não importa e o valor deve ser estável.",
+          "Cada campo precisa mudar livremente.",
+          "Não há regras no domínio.",
+          "É necessário compartilhar mutações ocultas."
+        ],
+        "a": 0,
+        "e": "Imutabilidade reduz efeitos colaterais em valores cujo significado depende do conteúdo."
+      },
+      {
+        "p": "Se `__eq__` considera dois objetos iguais, `__hash__` deve:",
+        "o": [
+          "Ser diferente para cada comparação.",
+          "Ser compatível com a igualdade definida.",
+          "Mudar sempre que o método for chamado.",
+          "Ignorar todos os atributos."
+        ],
+        "a": 1,
+        "e": "Objetos iguais precisam ter hashes iguais para uso correto em conjuntos e dicionários."
+      },
+      {
+        "p": "Uma cópia rasa de uma estrutura aninhada pode:",
+        "o": [
+          "Duplicar todos os objetos internos sem exceção.",
+          "Manter referências compartilhadas nos elementos internos.",
+          "Apagar as referências externas.",
+          "Garantir imutabilidade."
+        ],
+        "a": 1,
+        "e": "A cópia rasa duplica a estrutura externa, mas pode conservar objetos internos compartilhados."
+      },
+      {
+        "p": "Para escolher atributos de uma classe, convém documentar:",
+        "o": [
+          "Significado, tipo, limites, mutabilidade e operações de alteração.",
+          "Somente a cor da tela.",
+          "A ordem alfabética dos arquivos.",
+          "A quantidade de comentários no código."
+        ],
+        "a": 0,
+        "e": "Essas informações tornam explícito o contrato e ajudam a evitar estados impossíveis."
+      }
+    ],
+    [
+      {
+        "p": "Um requisito não funcional descreve principalmente:",
+        "o": [
+          "Uma condição de qualidade, como desempenho ou segurança.",
+          "Uma regra de cálculo de desconto apenas.",
+          "Um nome de classe.",
+          "Um comando SQL específico."
+        ],
+        "a": 0,
+        "e": "Requisitos não funcionais registram qualidades e restrições do sistema."
+      },
+      {
+        "p": "Num caso de uso, um ator é:",
+        "o": [
+          "Sempre uma classe interna.",
+          "Um papel externo que interage com o sistema.",
+          "Uma tabela de dados.",
+          "Um método privado."
+        ],
+        "a": 1,
+        "e": "Atores representam papéis externos, inclusive serviços e outros sistemas."
+      },
+      {
+        "p": "A relação UML `include` indica normalmente:",
+        "o": [
+          "Comportamento obrigatório reutilizado por outro caso de uso.",
+          "Comportamento opcional sem condição.",
+          "Herança entre tabelas.",
+          "Uma dependência de pacote circular."
+        ],
+        "a": 0,
+        "e": "`include` representa uma parte incorporada obrigatoriamente ao fluxo do caso de uso base."
+      },
+      {
+        "p": "Uma relação `extend` é adequada para:",
+        "o": [
+          "Comportamento adicional condicionado ou opcional.",
+          "Todo comportamento obrigatório.",
+          "A composição física de objetos.",
+          "A chave primária de uma tabela."
+        ],
+        "a": 0,
+        "e": "`extend` acrescenta comportamento em pontos de extensão sob condições."
+      },
+      {
+        "p": "Um diagrama de sequência enfatiza:",
+        "o": [
+          "Ordem temporal das mensagens entre participantes.",
+          "Somente colunas de banco.",
+          "Distribuição geográfica de usuários.",
+          "Cores das interfaces."
+        ],
+        "a": 0,
+        "e": "Linhas de vida e mensagens registram a cooperação ao longo do tempo."
+      },
+      {
+        "p": "Um diagrama de objetos mostra:",
+        "o": [
+          "Instâncias e vínculos concretos num cenário.",
+          "Somente tipos abstratos possíveis.",
+          "A implantação dos servidores exclusivamente.",
+          "Requisitos não funcionais sem exemplo."
+        ],
+        "a": 0,
+        "e": "Objetos são exemplos concretos de instâncias do modelo estrutural."
+      },
+      {
+        "p": "Pré-condições e pós-condições ajudam a:",
+        "o": [
+          "Definir o que deve valer antes e depois de uma operação.",
+          "Escolher a fonte do compilador.",
+          "Substituir todos os testes.",
+          "Esconder fluxos de exceção."
+        ],
+        "a": 0,
+        "e": "Contratos registram condições de entrada e resultados esperados."
+      },
+      {
+        "p": "Rastreabilidade liga um requisito a:",
+        "o": [
+          "Responsabilidades, implementação e testes que o atendem.",
+          "Somente a uma cor de diagrama.",
+          "Uma senha de banco de dados.",
+          "Um arquivo aleatório."
+        ],
+        "a": 0,
+        "e": "A rastreabilidade ajuda a conferir cobertura e impacto de mudanças."
+      },
+      {
+        "p": "Multiplicidade em UML descreve:",
+        "o": [
+          "Quantas instâncias podem participar de uma relação.",
+          "O tamanho do arquivo fonte.",
+          "O número de métodos por classe.",
+          "A prioridade do teste."
+        ],
+        "a": 0,
+        "e": "Multiplicidades como 0..1 e 1..* expressam limites da associação."
+      },
+      {
+        "p": "Um diagrama útil deve:",
+        "o": [
+          "Responder a uma pergunta de projeto ou comunicação.",
+          "Conter todos os detalhes do sistema em uma página.",
+          "Ser criado sem relação com requisitos.",
+          "Substituir o comportamento executável."
+        ],
+        "a": 0,
+        "e": "Modelos menores e ligados a decisões concretas são mais fáceis de revisar."
+      }
+    ],
+    [
+      {
+        "p": "Encapsulamento tem como finalidade principal:",
+        "o": [
+          "Controlar acesso ao estado e preservar regras do objeto.",
+          "Tornar todos os campos públicos.",
+          "Evitar métodos de domínio.",
+          "Armazenar apenas dados em arquivos."
+        ],
+        "a": 0,
+        "e": "A interface pública deve proteger invariantes e limitar mudanças inválidas."
+      },
+      {
+        "p": "O prefixo `_atributo` em Python:",
+        "o": [
+          "É uma convenção de uso interno, não uma barreira rígida.",
+          "Cria privacidade inviolável.",
+          "Converte o campo em constante.",
+          "Faz cópia profunda."
+        ],
+        "a": 0,
+        "e": "Python usa convenções e desenho de API; o sublinhado não impede acesso tecnicamente."
+      },
+      {
+        "p": "Uma composição geralmente indica que:",
+        "o": [
+          "A parte participa do ciclo de vida do todo.",
+          "Os objetos nunca têm vínculo.",
+          "A classe herda de si mesma.",
+          "O relacionamento existe só no banco."
+        ],
+        "a": 0,
+        "e": "Composição modela uma relação todo-parte com forte vínculo de ciclo de vida."
+      },
+      {
+        "p": "Uma classe associativa é útil quando:",
+        "o": [
+          "O próprio vínculo precisa guardar dados ou regras.",
+          "Uma classe não pode ter atributos.",
+          "A tela exige uma cor nova.",
+          "O sistema não usa relações."
+        ],
+        "a": 0,
+        "e": "Informações como papel ou data de participação pertencem à relação."
+      },
+      {
+        "p": "Uma relação bidirecional exige cuidado porque:",
+        "o": [
+          "As duas referências precisam permanecer sincronizadas.",
+          "Ela elimina multiplicidade.",
+          "Ela proíbe testes.",
+          "Ela sempre cria herança múltipla."
+        ],
+        "a": 0,
+        "e": "Alterar um lado sem atualizar o outro pode produzir vínculos inconsistentes."
+      },
+      {
+        "p": "Um objeto deve devolver uma coleção interna mutável diretamente quando:",
+        "o": [
+          "A alteração externa é parte explícita e segura do contrato.",
+          "Nunca, sob nenhuma condição.",
+          "A coleção possui mais de três itens.",
+          "O objeto usa UML."
+        ],
+        "a": 0,
+        "e": "A decisão depende do contrato; cópia ou visão imutável costuma proteger invariantes."
+      },
+      {
+        "p": "Uma propriedade simples sem cálculo nem validação pode:",
+        "o": [
+          "Ser desnecessária se apenas repetir o campo.",
+          "Substituir o construtor sempre.",
+          "Garantir segurança de rede.",
+          "Criar composição automática."
+        ],
+        "a": 0,
+        "e": "Métodos e propriedades devem proteger ou expressar uma regra, não apenas repetir acesso."
+      },
+      {
+        "p": "Uma associação não é necessariamente composição porque:",
+        "o": [
+          "O objeto relacionado pode ter vida independente do outro.",
+          "Toda relação implica herança.",
+          "A associação não permite atributos.",
+          "Composição significa importação de módulo."
+        ],
+        "a": 0,
+        "e": "Associação descreve vínculo; composição adiciona uma semântica de todo-parte e ciclo de vida."
+      },
+      {
+        "p": "Uma invariante de saldo deve ser preservada por:",
+        "o": [
+          "Todas as operações públicas que alteram o saldo.",
+          "Apenas pela tela.",
+          "Um comentário no construtor.",
+          "A importação de módulos."
+        ],
+        "a": 0,
+        "e": "Não basta validar na criação: toda transição precisa manter a regra."
+      },
+      {
+        "p": "Um objeto de valor como intervalo de datas pode ser imutável para:",
+        "o": [
+          "Evitar mudanças acidentais e facilitar compartilhamento previsível.",
+          "Permitir estados impossíveis.",
+          "Aumentar acoplamento.",
+          "Ocultar a regra de validade."
+        ],
+        "a": 0,
+        "e": "A estabilidade ajuda a preservar a validade do intervalo após sua criação."
+      }
+    ],
+    [
+      {
+        "p": "O construtor deve:",
+        "o": [
+          "Criar um objeto em estado válido a partir das entradas aceitas.",
+          "Aceitar silenciosamente qualquer dado.",
+          "Executar todos os casos de uso do sistema.",
+          "Gravar sempre no banco."
+        ],
+        "a": 0,
+        "e": "A inicialização deve validar e estabelecer invariantes do objeto."
+      },
+      {
+        "p": "Um teste unitário de saque deve incluir:",
+        "o": [
+          "Casos normais e limites, como valor negativo ou superior ao saldo.",
+          "Apenas uma captura de tela.",
+          "Um servidor externo obrigatório.",
+          "Uma comparação de nomes de arquivo."
+        ],
+        "a": 0,
+        "e": "Limites e entradas inválidas revelam violações de contrato."
+      },
+      {
+        "p": "Um teste de integração verifica principalmente:",
+        "o": [
+          "Cooperação real entre componentes, como aplicação e banco de teste.",
+          "Uma única operação sem dependências.",
+          "A cor do editor.",
+          "O número de comentários."
+        ],
+        "a": 0,
+        "e": "Integração avalia as fronteiras entre componentes reais."
+      },
+      {
+        "p": "No ciclo TDD, a sequência típica é:",
+        "o": [
+          "Teste que falha, implementação mínima, refatoração com testes verdes.",
+          "Deploy, exclusão de teste, compilação.",
+          "Documentação, diagrama, remoção de código.",
+          "Mock de tudo, sem execução."
+        ],
+        "a": 0,
+        "e": "O ciclo orienta a implementação por um comportamento verificável."
+      },
+      {
+        "p": "`Decimal` é preferível a `float` para dinheiro quando:",
+        "o": [
+          "A regra exige precisão decimal previsível.",
+          "O dado é uma imagem.",
+          "Não há cálculos.",
+          "A classe não possui métodos."
+        ],
+        "a": 0,
+        "e": "Representações binárias de ponto flutuante podem introduzir aproximações indesejadas em moeda."
+      },
+      {
+        "p": "Capturar toda exceção e devolver `None` pode:",
+        "o": [
+          "Ocultar falhas e criar resultados ambíguos.",
+          "Garantir tratamento correto.",
+          "Aumentar a precisão de dinheiro.",
+          "Preservar sempre o contexto do erro."
+        ],
+        "a": 0,
+        "e": "Erros precisam ser tratados com tipo e contexto compatíveis com o contrato."
+      },
+      {
+        "p": "Refatoração deve:",
+        "o": [
+          "Alterar a estrutura sem mudar o comportamento observável.",
+          "Adicionar funcionalidades sem teste.",
+          "Excluir todos os nomes de domínio.",
+          "Mudar regras silenciosamente."
+        ],
+        "a": 0,
+        "e": "Testes de regressão ajudam a confirmar que a mudança é estrutural."
+      },
+      {
+        "p": "Um objeto em `set` que muda atributo usado no hash pode:",
+        "o": [
+          "Ficar inacessível por busca coerente na coleção.",
+          "Ser automaticamente copiado.",
+          "Virar uma lista.",
+          "Deixar de existir no programa."
+        ],
+        "a": 0,
+        "e": "Chaves e membros de conjuntos precisam manter igualdade e hash estáveis."
+      },
+      {
+        "p": "Um stub ou fake é útil quando:",
+        "o": [
+          "Uma dependência precisa de resposta controlada no teste.",
+          "A regra de domínio não existe.",
+          "Todo teste deve evitar asserções.",
+          "O banco real é sempre mais rápido."
+        ],
+        "a": 0,
+        "e": "Dublês de teste permitem controlar uma fronteira sem substituir tudo indiscriminadamente."
+      },
+      {
+        "p": "YAGNI recomenda evitar:",
+        "o": [
+          "Flexibilidade especulativa sem necessidade comprovada.",
+          "Testes de limite.",
+          "Nomes claros.",
+          "Controle de versão."
+        ],
+        "a": 0,
+        "e": "Estruturas futuras imaginadas também acrescentam custo de manutenção."
+      }
+    ],
+    [
+      {
+        "p": "A camada de domínio deve concentrar:",
+        "o": [
+          "Regras e conceitos centrais do problema.",
+          "Somente HTML e CSS.",
+          "Credenciais de produção.",
+          "Detalhes específicos de cada provedor externo."
+        ],
+        "a": 0,
+        "e": "O domínio expressa políticas de negócio sem depender de detalhes de infraestrutura."
+      },
+      {
+        "p": "O princípio da responsabilidade única trata de:",
+        "o": [
+          "Uma razão coerente para uma unidade mudar.",
+          "Uma classe com exatamente um método.",
+          "Uma única variável por arquivo.",
+          "Proibir composição."
+        ],
+        "a": 0,
+        "e": "O foco é a coerência da responsabilidade, não uma contagem rígida de métodos."
+      },
+      {
+        "p": "Inversão de dependência orienta:",
+        "o": [
+          "Políticas a depender de abstrações estáveis, não de detalhes concretos.",
+          "Todas as classes a depender do banco.",
+          "Interfaces a importar telas.",
+          "Eliminar contratos."
+        ],
+        "a": 0,
+        "e": "Abstrações ajudam a separar políticas de detalhes voláteis."
+      },
+      {
+        "p": "Injeção de dependência é:",
+        "o": [
+          "Uma forma de fornecer colaboradores necessários a um objeto.",
+          "Sinônimo exato de framework.",
+          "Uma tabela de associação.",
+          "Uma técnica de hash."
+        ],
+        "a": 0,
+        "e": "A dependência pode chegar pelo construtor, método ou mecanismo de composição."
+      },
+      {
+        "p": "Segregação de interfaces incentiva:",
+        "o": [
+          "Contratos focados nos clientes que os utilizam.",
+          "Uma interface gigante para todos.",
+          "Herança múltipla obrigatória.",
+          "Campos públicos."
+        ],
+        "a": 0,
+        "e": "Interfaces menores evitam exigir operações irrelevantes de implementações."
+      },
+      {
+        "p": "Um ciclo entre pacotes pode:",
+        "o": [
+          "Dificultar evolução, teste e implantação independente.",
+          "Garantir coesão alta.",
+          "Eliminar dependências.",
+          "Converter módulos em objetos de valor."
+        ],
+        "a": 0,
+        "e": "Ciclos complicam a direção e o isolamento das dependências."
+      },
+      {
+        "p": "Um diagrama de componentes deve ajudar a compreender:",
+        "o": [
+          "Interfaces, dependências e integração entre partes.",
+          "Somente a aparência dos botões.",
+          "A senha do usuário.",
+          "A ordem alfabética das classes."
+        ],
+        "a": 0,
+        "e": "A visão de componentes explicita fronteiras e contratos de integração."
+      },
+      {
+        "p": "O princípio aberto/fechado sugere:",
+        "o": [
+          "Permitir extensão de variações sem alterar continuamente o núcleo estável.",
+          "Proibir mudanças no sistema.",
+          "Criar subclasses para todo tipo.",
+          "Manter todas as regras em condicionais."
+        ],
+        "a": 0,
+        "e": "Abstrações podem ajudar quando existem variações concretas e recorrentes."
+      },
+      {
+        "p": "Separar apresentação, aplicação, domínio e infraestrutura:",
+        "o": [
+          "Pode reduzir impacto de mudanças se cada limite tiver propósito.",
+          "É obrigatório em qualquer script pequeno.",
+          "Elimina testes.",
+          "Torna toda arquitetura correta automaticamente."
+        ],
+        "a": 0,
+        "e": "Camadas são úteis quando isolam mudanças; sem razão, só aumentam navegação."
+      },
+      {
+        "p": "A substituição de Liskov avalia se:",
+        "o": [
+          "Um subtipo preserva as promessas esperadas do tipo base.",
+          "Uma tabela substitui outra.",
+          "O banco aceita qualquer valor.",
+          "Um pacote importa outro."
+        ],
+        "a": 0,
+        "e": "Clientes do tipo base devem continuar corretos ao receber o subtipo."
+      }
+    ],
+    [
+      {
+        "p": "Um padrão de projeto é melhor entendido como:",
+        "o": [
+          "Uma solução recorrente para uma situação, com consequências e limites.",
+          "Um trecho obrigatório de código.",
+          "Uma certificação de qualidade.",
+          "Um arquivo com nome em inglês."
+        ],
+        "a": 0,
+        "e": "Padrões apoiam decisões, mas precisam de contexto e avaliação de custos."
+      },
+      {
+        "p": "Strategy é adequada quando:",
+        "o": [
+          "Algoritmos alternativos devem ser escolhidos conforme o contexto.",
+          "Uma API precisa de tradução.",
+          "Um objeto deve notificar observadores.",
+          "O sistema não possui regra variável."
+        ],
+        "a": 0,
+        "e": "Strategy encapsula uma família de algoritmos intercambiáveis."
+      },
+      {
+        "p": "Adapter serve para:",
+        "o": [
+          "Converter uma interface externa para um contrato esperado internamente.",
+          "Criar uma hierarquia de tabelas.",
+          "Guardar estado compartilhado global.",
+          "Substituir testes unitários."
+        ],
+        "a": 0,
+        "e": "O adapter traduz interfaces incompatíveis sem espalhar detalhes externos."
+      },
+      {
+        "p": "Factory Method pode separar:",
+        "o": [
+          "A decisão de criação do cliente que usa o produto.",
+          "Uma classe de sua identidade.",
+          "O teste do resultado.",
+          "O estado da interface visual."
+        ],
+        "a": 0,
+        "e": "A fábrica centraliza ou delega decisões de construção quando isso protege o cliente."
+      },
+      {
+        "p": "Observer introduz a necessidade de considerar:",
+        "o": [
+          "Duplicidade, ordem e falhas na entrega de notificações.",
+          "Somente o nome do evento.",
+          "A ausência de consumidores.",
+          "A criação de subclasses para cada mensagem."
+        ],
+        "a": 0,
+        "e": "Notificações desacopladas também precisam de política de confiabilidade."
+      },
+      {
+        "p": "Um framework se diferencia de uma biblioteca porque frequentemente:",
+        "o": [
+          "Controla o ciclo e chama pontos de extensão da aplicação.",
+          "Não pode ser reutilizado.",
+          "É sempre um banco de dados.",
+          "Só contém funções matemáticas."
+        ],
+        "a": 0,
+        "e": "Frameworks costumam aplicar inversão de controle; a aplicação fornece callbacks ou componentes."
+      },
+      {
+        "p": "Um ORM:",
+        "o": [
+          "Mapeia conceitos de objetos para estruturas relacionais, com decisões de persistência.",
+          "Garante que o domínio e as tabelas sejam idênticos.",
+          "É sempre uma interface gráfica.",
+          "Substitui transações."
+        ],
+        "a": 0,
+        "e": "O mapeamento facilita persistência, mas relações e transações ainda precisam ser projetadas."
+      },
+      {
+        "p": "Uma abstração de repositório é útil quando:",
+        "o": [
+          "Protege casos de uso de detalhes de armazenamento que variam.",
+          "Replica toda API do ORM sem motivo.",
+          "Não existe persistência.",
+          "Ela oculta qualquer consulta."
+        ],
+        "a": 0,
+        "e": "O contrato deve servir às operações do domínio e da aplicação."
+      },
+      {
+        "p": "Adotar um padrão sem problema concreto pode:",
+        "o": [
+          "Aumentar estrutura e dificultar leitura sem benefício.",
+          "Eliminar todo acoplamento.",
+          "Garantir extensão futura.",
+          "Substituir análise de requisitos."
+        ],
+        "a": 0,
+        "e": "Padrões têm custo; sua adoção precisa responder a uma variação ou dependência real."
+      },
+      {
+        "p": "Um adapter e uma estratégia podem aparecer juntos quando:",
+        "o": [
+          "Uma implementação externa precisa ser traduzida e selecionada por política.",
+          "Não há contratos.",
+          "Todos os objetos são imutáveis.",
+          "A aplicação não tem interfaces."
+        ],
+        "a": 0,
+        "e": "Cada padrão resolve uma responsabilidade diferente, e ambos podem cooperar."
+      }
+    ],
+    [
+      {
+        "p": "Herança deve representar principalmente:",
+        "o": [
+          "Uma relação de subtipo com contrato compatível.",
+          "Qualquer repetição de código.",
+          "Composição de componentes sem vínculo.",
+          "Uma ligação de banco."
+        ],
+        "a": 0,
+        "e": "Herança expressa especialização e exige substituibilidade."
+      },
+      {
+        "p": "Sobrescrita ocorre quando:",
+        "o": [
+          "Uma subclasse fornece comportamento para uma operação herdada.",
+          "Uma tabela muda de nome.",
+          "Duas funções têm nomes diferentes.",
+          "Um objeto muda de identidade."
+        ],
+        "a": 0,
+        "e": "A operação redefinida deve respeitar o contrato herdado."
+      },
+      {
+        "p": "Python, por padrão, não oferece sobrecarga tradicional de métodos por assinatura porque:",
+        "o": [
+          "Uma definição posterior com o mesmo nome substitui a anterior.",
+          "Métodos não têm nomes.",
+          "Não há despacho dinâmico.",
+          "Classes não podem ter argumentos."
+        ],
+        "a": 0,
+        "e": "Python resolve atributos por nome; pode-se usar parâmetros, protocolos ou outras técnicas para variação."
+      },
+      {
+        "p": "Polimorfismo permite:",
+        "o": [
+          "Um cliente usar implementações diferentes por meio de contrato comum.",
+          "Ignorar o contrato.",
+          "Acessar todos os campos internos.",
+          "Eliminar todos os testes."
+        ],
+        "a": 0,
+        "e": "O cliente depende da capacidade prometida, não necessariamente da classe concreta."
+      },
+      {
+        "p": "Composição pode ser preferível à herança quando:",
+        "o": [
+          "O comportamento varia por colaborador e não existe relação de subtipo.",
+          "A relação todo-parte não existe.",
+          "A interface deve ser removida.",
+          "O objeto precisa herdar sua identidade."
+        ],
+        "a": 0,
+        "e": "Delegar a um colaborador permite combinar comportamentos sem alegar uma relação de subtipo."
+      },
+      {
+        "p": "Uma classe abstrata ou protocolo pode:",
+        "o": [
+          "Declarar operações esperadas por implementações.",
+          "Executar todos os bancos de dados.",
+          "Garantir por si só correção sem testes.",
+          "Substituir requisitos."
+        ],
+        "a": 0,
+        "e": "Contratos ajudam a comunicar e verificar capacidades esperadas."
+      },
+      {
+        "p": "Herança múltipla pode aumentar:",
+        "o": [
+          "Conflitos e dificuldade de compreender a resolução de métodos.",
+          "A simplicidade de todo código.",
+          "A imutabilidade automática.",
+          "A validação de dados."
+        ],
+        "a": 0,
+        "e": "A ordem de resolução e a combinação de comportamentos exigem análise."
+      },
+      {
+        "p": "Um teste de substituição deve verificar:",
+        "o": [
+          "Se implementações preservam pré-condições, resultados e invariantes do contrato.",
+          "Somente se os nomes coincidem.",
+          "A cor dos diagramas.",
+          "Se os objetos são da mesma classe concreta."
+        ],
+        "a": 0,
+        "e": "Compatibilidade de contrato vai além de assinaturas iguais."
+      },
+      {
+        "p": "Uma máquina de estados descreve:",
+        "o": [
+          "Estados, eventos e transições permitidas.",
+          "Somente atributos públicos.",
+          "Instalação de pacotes.",
+          "Uma hierarquia de telas."
+        ],
+        "a": 0,
+        "e": "Estados e transições modelam ciclos de vida e comportamentos permitidos."
+      },
+      {
+        "p": "O despacho dinâmico escolhe a implementação com base:",
+        "o": [
+          "No objeto concreto que recebe a operação.",
+          "No nome do arquivo PDF.",
+          "Na posição da classe no banco.",
+          "Na ordem alfabética do método."
+        ],
+        "a": 0,
+        "e": "A implementação correspondente ao objeto concreto é chamada em tempo de execução."
+      }
+    ]
+  ],
+  "final": [
+    {
+      "p": "Uma solução orientada a objetos deve começar por:",
+      "o": [
+        "Compreender regras, objetivos e mudanças relevantes.",
+        "Criar uma classe por substantivo.",
+        "Escolher o padrão mais famoso.",
+        "Criar todas as tabelas."
+      ],
+      "a": 0,
+      "e": "A modelagem nasce do problema e de suas responsabilidades."
+    },
+    {
+      "p": "Um objeto de domínio deve manter:",
+      "o": [
+        "Invariantes ligadas ao seu estado.",
+        "Toda regra da aplicação.",
+        "A senha de todos os usuários.",
+        "Dependências de todas as telas."
+      ],
+      "a": 0,
+      "e": "A classe protege as condições de validade do estado que controla."
+    },
+    {
+      "p": "Se duas referências apontam para a mesma instância, então:",
+      "o": [
+        "`is` retorna verdadeiro.",
+        "`==` sempre retorna falso.",
+        "As referências viram cópias.",
+        "O objeto fica imutável."
+      ],
+      "a": 0,
+      "e": "`is` compara identidade da instância."
+    },
+    {
+      "p": "Uma relação `1..*` informa que:",
+      "o": [
+        "Existe pelo menos um participante do lado indicado.",
+        "Não há participantes.",
+        "Há exatamente um participante.",
+        "O vínculo é opcional e único."
+      ],
+      "a": 0,
+      "e": "A multiplicidade mínima é um e não há limite superior."
+    },
+    {
+      "p": "Um fluxo alternativo num caso de uso descreve:",
+      "o": [
+        "Uma variação do caminho principal.",
+        "O nome de um atributo.",
+        "Uma classe abstrata.",
+        "Uma transação do banco obrigatória."
+      ],
+      "a": 0,
+      "e": "Fluxos alternativos registram caminhos válidos distintos do principal."
+    },
+    {
+      "p": "O princípio de responsabilidade única pede:",
+      "o": [
+        "Coerência de motivos de mudança.",
+        "Exatamente um método por classe.",
+        "Uma tabela por atributo.",
+        "Ausência de colaboradores."
+      ],
+      "a": 0,
+      "e": "A unidade deve ter uma responsabilidade compreensível."
+    },
+    {
+      "p": "Uma Strategy é escolhida quando:",
+      "o": [
+        "Uma família de algoritmos deve variar de modo controlado.",
+        "É necessário traduzir uma API.",
+        "É preciso armazenar senha.",
+        "Não existe regra alternativa."
+      ],
+      "a": 0,
+      "e": "Strategy separa algoritmos intercambiáveis do cliente."
+    },
+    {
+      "p": "O papel principal de um adapter é:",
+      "o": [
+        "Traduzir uma interface para outra.",
+        "Criar objetos sem regra.",
+        "Fazer herança múltipla.",
+        "Remover validações."
+      ],
+      "a": 0,
+      "e": "O adapter protege o domínio de incompatibilidades externas."
+    },
+    {
+      "p": "Um ORM não elimina a necessidade de:",
+      "o": [
+        "Projetar transações, identidade e consistência.",
+        "Definir entidades.",
+        "Consultar dados.",
+        "Usar armazenamento."
+      ],
+      "a": 0,
+      "e": "O mapeador não resolve sozinho as regras de persistência."
+    },
+    {
+      "p": "Uma refatoração correta preserva:",
+      "o": [
+        "Comportamento observável.",
+        "A posição exata de cada linha.",
+        "Todos os nomes antigos.",
+        "A duplicação original."
+      ],
+      "a": 0,
+      "e": "Refatorar reorganiza a estrutura sem alterar o resultado externo."
+    },
+    {
+      "p": "A composição é útil para:",
+      "o": [
+        "Delegar responsabilidades a colaboradores.",
+        "Declarar subtipos obrigatoriamente.",
+        "Remover objetos do modelo.",
+        "Substituir toda associação."
+      ],
+      "a": 0,
+      "e": "Composição combina objetos sem exigir uma relação de subtipo."
+    },
+    {
+      "p": "Um objeto imutável pode facilitar:",
+      "o": [
+        "Compartilhamento previsível e redução de efeitos colaterais.",
+        "Estados parcialmente atualizados.",
+        "Modificação global invisível.",
+        "Duplicação de dados."
+      ],
+      "a": 0,
+      "e": "Sem mutação após a criação, fica mais fácil raciocinar sobre o valor."
+    },
+    {
+      "p": "`include` em UML representa:",
+      "o": [
+        "Comportamento obrigatório reutilizado.",
+        "Extensão condicional.",
+        "Herança de tabela.",
+        "Deploy de componente."
+      ],
+      "a": 0,
+      "e": "A inclusão integra comportamento necessário ao caso de uso base."
+    },
+    {
+      "p": "Um teste de limite deve examinar:",
+      "o": [
+        "Valores nas fronteiras aceitas e recusadas.",
+        "Somente valores médios.",
+        "A cor do botão.",
+        "A rede de produção em toda execução."
+      ],
+      "a": 0,
+      "e": "Fronteiras são pontos frequentes de erro de regra."
+    },
+    {
+      "p": "Um framework normalmente:",
+      "o": [
+        "Chama pontos de extensão da aplicação dentro de seu ciclo.",
+        "É sempre uma biblioteca de imagens.",
+        "Não admite extensão.",
+        "Substitui o domínio."
+      ],
+      "a": 0,
+      "e": "Frameworks costumam controlar o fluxo e invocar código registrado."
+    },
+    {
+      "p": "A relação de subtipo exige:",
+      "o": [
+        "Compatibilidade com o contrato do tipo base.",
+        "Apenas nomes parecidos.",
+        "A mesma tabela.",
+        "A mesma implementação interna."
+      ],
+      "a": 0,
+      "e": "Subtipos precisam ser substituíveis por clientes do tipo base."
+    },
+    {
+      "p": "Uma classe associativa é indicada quando:",
+      "o": [
+        "A relação possui atributos próprios.",
+        "Um atributo é privado.",
+        "Há somente uma instância.",
+        "O sistema é funcional."
+      ],
+      "a": 0,
+      "e": "O vínculo pode precisar de identidade, atributos e operações próprias."
+    },
+    {
+      "p": "Uma interface pequena reduz:",
+      "o": [
+        "Operações irrelevantes exigidas dos clientes.",
+        "A coesão.",
+        "A clareza.",
+        "A testabilidade sempre."
+      ],
+      "a": 0,
+      "e": "Contratos focados evitam dependência de métodos que o cliente não usa."
+    },
+    {
+      "p": "Uma sequência UML registra principalmente:",
+      "o": [
+        "Mensagens e ordem temporal.",
+        "Multiplicidade das tabelas.",
+        "Custo de memória.",
+        "A hierarquia do sistema operacional."
+      ],
+      "a": 0,
+      "e": "O diagrama destaca cooperação ao longo do tempo."
+    },
+    {
+      "p": "No padrão Factory Method, o cliente pode deixar de conhecer:",
+      "o": [
+        "Detalhes concretos de criação do produto.",
+        "O contrato que usa.",
+        "O resultado esperado.",
+        "O domínio."
+      ],
+      "a": 0,
+      "e": "A criação é separada do cliente quando essa decisão varia ou é complexa."
+    },
+    {
+      "p": "Qual é a função de um diagrama de estados?",
+      "o": [
+        "Mostrar estados e transições ativadas por eventos.",
+        "Definir cores da interface.",
+        "Listar todos os arquivos.",
+        "Substituir testes de integração."
+      ],
+      "a": 0,
+      "e": "Ele explicita o ciclo de vida permitido de uma instância."
+    },
+    {
+      "p": "Injeção de dependência torna explícito:",
+      "o": [
+        "Como colaboradores chegam ao objeto consumidor.",
+        "O hash dos objetos.",
+        "A quantidade de linhas.",
+        "A identidade do usuário."
+      ],
+      "a": 0,
+      "e": "Fornecer dependências facilita composição e teste."
+    },
+    {
+      "p": "Um adapter pode proteger o domínio de:",
+      "o": [
+        "Nomes e formatos específicos de um serviço externo.",
+        "Regras de validade próprias.",
+        "Todos os testes.",
+        "A linguagem de programação."
+      ],
+      "a": 0,
+      "e": "A camada de tradução evita espalhar o protocolo externo pelo domínio."
+    },
+    {
+      "p": "Uma exceção específica é preferível a retorno ambíguo quando:",
+      "o": [
+        "O contrato precisa comunicar uma falha distinguível.",
+        "O método nunca falha.",
+        "O dado é imutável.",
+        "Há um diagrama de classes."
+      ],
+      "a": 0,
+      "e": "O chamador pode tratar ou propagar a condição com contexto claro."
+    },
+    {
+      "p": "Uma arquitetura em camadas é justificável quando:",
+      "o": [
+        "Os limites isolam mudanças ou responsabilidades concretas.",
+        "Todo script exige quatro camadas.",
+        "A equipe quer mais diretórios.",
+        "Não há dependências."
+      ],
+      "a": 0,
+      "e": "Camadas sem propósito criam custo sem proteger uma fronteira real."
+    },
+    {
+      "p": "O padrão Observer pode desacoplar:",
+      "o": [
+        "Um emissor de eventos de seus consumidores.",
+        "Uma tabela de sua chave.",
+        "Um construtor do objeto.",
+        "Uma propriedade de seu valor."
+      ],
+      "a": 0,
+      "e": "Consumidores recebem notificações sem o emissor conhecer cada implementação."
+    },
+    {
+      "p": "Um teste de contrato para duas implementações deve:",
+      "o": [
+        "Executar expectativas comuns para ambas.",
+        "Usar apenas uma classe concreta.",
+        "Ignorar exceções.",
+        "Verificar a mesma linha de código."
+      ],
+      "a": 0,
+      "e": "Contratos verificam o comportamento prometido por implementações diferentes."
+    },
+    {
+      "p": "A sobrecarga tradicional de método por assinatura em Python:",
+      "o": [
+        "Não é o mecanismo padrão; nomes iguais são substituídos na classe.",
+        "É obrigatória para polimorfismo.",
+        "É igual a composição.",
+        "Não pode ser simulada de outras formas."
+      ],
+      "a": 0,
+      "e": "Parâmetros, protocolos e despacho podem expressar variações sem overload tradicional."
+    },
+    {
+      "p": "A revisão integrada final deve comparar:",
+      "o": [
+        "Requisitos, modelos, implementação, persistência e testes.",
+        "Somente o título do curso.",
+        "Apenas a quantidade de classes.",
+        "A cor das páginas."
+      ],
+      "a": 0,
+      "e": "A coerência entre artefatos valida que o código atende aos cenários e contratos."
+    },
+    {
+      "p": "A melhor razão para evitar herança numa relação inválida é:",
+      "o": [
+        "Não afirmar que um subtipo pode cumprir contrato que não consegue preservar.",
+        "Reduzir o número de arquivos.",
+        "Evitar toda reutilização.",
+        "Proibir métodos abstratos."
+      ],
+      "a": 0,
+      "e": "A relação deve refletir substituibilidade, não conveniência superficial."
+    }
+  ]
+}

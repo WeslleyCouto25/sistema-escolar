@@ -1,0 +1,1489 @@
+{
+  "name": "Paradigmas de Programação I: Programação Orientada a Objetos (POO)",
+  "slug": "poo",
+  "aliases": [
+    "Paradigmas de Programação I: Programação Orientada a Objetos (POO)",
+    "Programação Orientada a Objetos (POO)",
+    "POO"
+  ],
+  "version": "20261224-poo-v1",
+  "unit_count": 8,
+  "paragraph_policy": {
+    "min_count": 2,
+    "max_count": 6,
+    "min_words": 250
+  },
+  "references": [
+    "GAMMA, Erich; HELM, Richard; JOHNSON, Ralph; VLISSIDES, John. Design Patterns: Elements of Reusable Object-Oriented Software. Boston: Addison-Wesley, 1994.",
+    "FOWLER, Martin. Refactoring: Improving the Design of Existing Code. 2. ed. Boston: Addison-Wesley, 2018.",
+    "LARMAN, Craig. Applying UML and Patterns: An Introduction to Object-Oriented Analysis and Design and Iterative Development. 3. ed. Upper Saddle River: Prentice Hall, 2004.",
+    "MARTIN, Robert C. Agile Software Development: Principles, Patterns, and Practices. Upper Saddle River: Prentice Hall, 2002.",
+    "MEYER, Bertrand. Object-Oriented Software Construction. 2. ed. Upper Saddle River: Prentice Hall, 1997.",
+    "PYTHON SOFTWARE FOUNDATION. Python documentation: classes, data model and testing. Documentação oficial da linguagem Python.",
+    "SOMMERVILLE, Ian. Software Engineering. 10. ed. Boston: Pearson, 2015."
+  ],
+  "units": [
+    {
+      "title": "AULA 1 - FUNDAMENTOS DA POO",
+      "subtitle": "Fundamentos, paradigmas e responsabilidades",
+      "accent": "#256879",
+      "video": "https://pub-1371be77f091443ba1bcf8b5247fbc21.r2.dev/POO/POOAula1.mp4",
+      "audio_summary": "Síntese da aula 1: Fundamentos, paradigmas e responsabilidades. Reveja os contratos, as responsabilidades e os casos de verificação apresentados na leitura.",
+      "blocks": [
+        {
+          "type": "reading",
+          "id": "leitura-fundamentos",
+          "title": "Conceitos e explicação principal",
+          "start": 0,
+          "end": 1,
+          "required": true
+        },
+        {
+          "type": "video",
+          "id": "video-principal",
+          "title": "Videoaula 01 · Fundamentos da POO",
+          "required": true
+        },
+        {
+          "type": "slides",
+          "id": "slides-1",
+          "title": "Carrossel: perguntas para modelar",
+          "required": false,
+          "frames": [
+            [
+              "Pergunta orientadora",
+              "Qual decisão de fundamentos, paradigmas e responsabilidades protege as regras do sistema?"
+            ],
+            [
+              "Observe o contrato",
+              "Identifique entradas, estado alterado e resultado observável."
+            ],
+            [
+              "Teste a fronteira",
+              "Compare um caso comum com um limite e uma exceção."
+            ],
+            [
+              "Registre a decisão",
+              "Explique a responsabilidade e a consequência da escolha."
+            ]
+          ]
+        },
+        {
+          "type": "graph",
+          "id": "associe-paradigmas",
+          "title": "Associe conceitos e responsabilidades",
+          "required": true,
+          "track": true,
+          "pairs": [
+            [
+              "Abstração",
+              "Seleciona detalhes pertinentes ao objetivo"
+            ],
+            [
+              "Coesão",
+              "Elementos colaboram para uma responsabilidade"
+            ],
+            [
+              "Acoplamento",
+              "Dependências entre unidades"
+            ],
+            [
+              "Mensagem",
+              "Solicitação de operação por um contrato"
+            ]
+          ]
+        },
+        {
+          "type": "reading",
+          "id": "leitura-aplicacao",
+          "title": "Aplicação, limites e verificação",
+          "start": 1,
+          "end": 2,
+          "required": true
+        },
+        {
+          "type": "diagram",
+          "id": "mapa-conceitual",
+          "title": "Mapa de conceitos da aula",
+          "required": false,
+          "labels": [
+            "Problema",
+            "Responsabilidade",
+            "Contrato"
+          ],
+          "descriptions": [
+            "Regra ou cenário que precisa ser atendido",
+            "Objeto que controla o comportamento",
+            "Entrada, resultado e invariantes observáveis"
+          ]
+        },
+        {
+          "type": "slides",
+          "id": "slides-2",
+          "title": "Carrossel: síntese da unidade",
+          "required": false,
+          "frames": [
+            [
+              "Modelo",
+              "Nomeie os conceitos que sustentam uma regra do domínio."
+            ],
+            [
+              "Colaboração",
+              "Mostre quem envia a mensagem e quem mantém a regra."
+            ],
+            [
+              "Verificação",
+              "Associe a decisão a um cenário que possa ser testado."
+            ],
+            [
+              "Revisão",
+              "Remova detalhes que não ajudam a explicar o problema."
+            ]
+          ]
+        },
+        {
+          "type": "scenario",
+          "id": "caso-modelagem",
+          "title": "Caso: biblioteca digital",
+          "required": true,
+          "track": true,
+          "cases": [
+            {
+              "prompt": "O sistema precisa controlar prazo de empréstimo. Onde a regra deve ficar?",
+              "options": [
+                "Espalhada na tela e em relatórios",
+                "Na responsabilidade que controla o empréstimo",
+                "Em uma variável global"
+              ],
+              "answer": 1,
+              "feedback": "A regra fica perto do estado e do comportamento que governa o empréstimo."
+            },
+            {
+              "prompt": "Quando um conceito deve virar classe?",
+              "options": [
+                "Sempre que aparece como substantivo",
+                "Quando sustenta estado, regras ou colaboração identificável",
+                "Quando a classe precisa ter nome em inglês"
+              ],
+              "answer": 1,
+              "feedback": "Classes devem representar responsabilidades relevantes ao problema."
+            }
+          ]
+        },
+        {
+          "type": "study_check",
+          "id": "checagem-estudo",
+          "title": "Checklist de aprendizagem",
+          "required": true,
+          "prompts": [
+            "Consigo explicar a distinção central da aula.",
+            "Consigo apontar uma regra e um caso de fronteira.",
+            "Consigo relacionar o conceito a um teste ou modelo."
+          ]
+        },
+        {
+          "type": "reflection",
+          "id": "reflexao-aplicada",
+          "title": "Caderno de aplicação",
+          "required": false,
+          "prompt": "Descreva uma decisão de projeto ligada a esta aula. Inclua a responsabilidade, uma alternativa considerada e como verificaria o comportamento."
+        },
+        {
+          "type": "book",
+          "id": "apostila-completa",
+          "title": "Apostila técnica da disciplina",
+          "required": false
+        },
+        {
+          "type": "audio",
+          "id": "sintese-audio",
+          "title": "Síntese em áudio e transcrição",
+          "required": false
+        },
+        {
+          "type": "references",
+          "id": "referencias",
+          "title": "Referências da disciplina",
+          "required": false
+        }
+      ]
+    },
+    {
+      "title": "AULA 2 - DEFINIÇÃO DE OBJETO E ATRIBUTOS",
+      "subtitle": "Identidade, estado, atributos e referências",
+      "accent": "#256879",
+      "video": "https://pub-1371be77f091443ba1bcf8b5247fbc21.r2.dev/POO/POOAula2.mp4",
+      "audio_summary": "Síntese da aula 2: Identidade, estado, atributos e referências. Reveja os contratos, as responsabilidades e os casos de verificação apresentados na leitura.",
+      "blocks": [
+        {
+          "type": "reading",
+          "id": "leitura-fundamentos",
+          "title": "Conceitos e explicação principal",
+          "start": 0,
+          "end": 1,
+          "required": true
+        },
+        {
+          "type": "video",
+          "id": "video-principal",
+          "title": "Videoaula 02 · Definição de objeto e atributos",
+          "required": true
+        },
+        {
+          "type": "slides",
+          "id": "slides-1",
+          "title": "Carrossel: perguntas para modelar",
+          "required": false,
+          "frames": [
+            [
+              "Pergunta orientadora",
+              "Qual decisão de identidade, estado, atributos e referências protege as regras do sistema?"
+            ],
+            [
+              "Observe o contrato",
+              "Identifique entradas, estado alterado e resultado observável."
+            ],
+            [
+              "Teste a fronteira",
+              "Compare um caso comum com um limite e uma exceção."
+            ],
+            [
+              "Registre a decisão",
+              "Explique a responsabilidade e a consequência da escolha."
+            ]
+          ]
+        },
+        {
+          "type": "lab",
+          "id": "laboratorio-estado",
+          "title": "Laboratório: valor e estado",
+          "required": true,
+          "track": true,
+          "values": [
+            2,
+            4,
+            6,
+            8,
+            5
+          ]
+        },
+        {
+          "type": "reading",
+          "id": "leitura-aplicacao",
+          "title": "Aplicação, limites e verificação",
+          "start": 1,
+          "end": 2,
+          "required": true
+        },
+        {
+          "type": "diagram",
+          "id": "mapa-conceitual",
+          "title": "Mapa de conceitos da aula",
+          "required": false,
+          "labels": [
+            "Problema",
+            "Responsabilidade",
+            "Contrato"
+          ],
+          "descriptions": [
+            "Regra ou cenário que precisa ser atendido",
+            "Objeto que controla o comportamento",
+            "Entrada, resultado e invariantes observáveis"
+          ]
+        },
+        {
+          "type": "slides",
+          "id": "slides-2",
+          "title": "Carrossel: síntese da unidade",
+          "required": false,
+          "frames": [
+            [
+              "Modelo",
+              "Nomeie os conceitos que sustentam uma regra do domínio."
+            ],
+            [
+              "Colaboração",
+              "Mostre quem envia a mensagem e quem mantém a regra."
+            ],
+            [
+              "Verificação",
+              "Associe a decisão a um cenário que possa ser testado."
+            ],
+            [
+              "Revisão",
+              "Remova detalhes que não ajudam a explicar o problema."
+            ]
+          ]
+        },
+        {
+          "type": "classify",
+          "id": "classifique-atributos",
+          "title": "Classifique os dados do objeto",
+          "required": true,
+          "track": true,
+          "categories": [
+            "Estado da instância",
+            "Valor compartilhado",
+            "Valor derivado"
+          ],
+          "items": [
+            [
+              "Saldo desta conta",
+              0
+            ],
+            [
+              "Taxa fixa comum ao tipo",
+              1
+            ],
+            [
+              "Subtotal calculado pelas linhas",
+              2
+            ],
+            [
+              "Nome individual de um usuário",
+              0
+            ]
+          ]
+        },
+        {
+          "type": "study_check",
+          "id": "checagem-estudo",
+          "title": "Checklist de aprendizagem",
+          "required": true,
+          "prompts": [
+            "Consigo explicar a distinção central da aula.",
+            "Consigo apontar uma regra e um caso de fronteira.",
+            "Consigo relacionar o conceito a um teste ou modelo."
+          ]
+        },
+        {
+          "type": "reflection",
+          "id": "reflexao-aplicada",
+          "title": "Caderno de aplicação",
+          "required": false,
+          "prompt": "Descreva uma decisão de projeto ligada a esta aula. Inclua a responsabilidade, uma alternativa considerada e como verificaria o comportamento."
+        },
+        {
+          "type": "book",
+          "id": "apostila-completa",
+          "title": "Apostila técnica da disciplina",
+          "required": false
+        },
+        {
+          "type": "audio",
+          "id": "sintese-audio",
+          "title": "Síntese em áudio e transcrição",
+          "required": false
+        },
+        {
+          "type": "references",
+          "id": "referencias",
+          "title": "Referências da disciplina",
+          "required": false
+        }
+      ]
+    },
+    {
+      "title": "AULA 3 - DEFINIÇÃO DE CLASSE E PROJETO DE OBJETO",
+      "subtitle": "Requisitos, casos de uso e projeto de classes",
+      "accent": "#256879",
+      "video": "https://pub-1371be77f091443ba1bcf8b5247fbc21.r2.dev/POO/POOAula3.mp4",
+      "audio_summary": "Síntese da aula 3: Requisitos, casos de uso e projeto de classes. Reveja os contratos, as responsabilidades e os casos de verificação apresentados na leitura.",
+      "blocks": [
+        {
+          "type": "reading",
+          "id": "leitura-fundamentos",
+          "title": "Conceitos e explicação principal",
+          "start": 0,
+          "end": 1,
+          "required": true
+        },
+        {
+          "type": "video",
+          "id": "video-principal",
+          "title": "Videoaula 03 · Definição de classe e projeto de objeto",
+          "required": true
+        },
+        {
+          "type": "slides",
+          "id": "slides-1",
+          "title": "Carrossel: perguntas para modelar",
+          "required": false,
+          "frames": [
+            [
+              "Pergunta orientadora",
+              "Qual decisão de requisitos, casos de uso e projeto de classes protege as regras do sistema?"
+            ],
+            [
+              "Observe o contrato",
+              "Identifique entradas, estado alterado e resultado observável."
+            ],
+            [
+              "Teste a fronteira",
+              "Compare um caso comum com um limite e uma exceção."
+            ],
+            [
+              "Registre a decisão",
+              "Explique a responsabilidade e a consequência da escolha."
+            ]
+          ]
+        },
+        {
+          "type": "order",
+          "id": "ordene-modelagem",
+          "title": "Ordene o percurso de modelagem",
+          "required": true,
+          "track": true,
+          "steps": [
+            "Levantar objetivo e regra",
+            "Descrever fluxo principal e exceções",
+            "Identificar objetos e mensagens",
+            "Desenhar relações e multiplicidades",
+            "Verificar o cenário com testes"
+          ]
+        },
+        {
+          "type": "reading",
+          "id": "leitura-aplicacao",
+          "title": "Aplicação, limites e verificação",
+          "start": 1,
+          "end": 2,
+          "required": true
+        },
+        {
+          "type": "diagram",
+          "id": "mapa-conceitual",
+          "title": "Mapa de conceitos da aula",
+          "required": false,
+          "labels": [
+            "Problema",
+            "Responsabilidade",
+            "Contrato"
+          ],
+          "descriptions": [
+            "Regra ou cenário que precisa ser atendido",
+            "Objeto que controla o comportamento",
+            "Entrada, resultado e invariantes observáveis"
+          ]
+        },
+        {
+          "type": "slides",
+          "id": "slides-2",
+          "title": "Carrossel: síntese da unidade",
+          "required": false,
+          "frames": [
+            [
+              "Modelo",
+              "Nomeie os conceitos que sustentam uma regra do domínio."
+            ],
+            [
+              "Colaboração",
+              "Mostre quem envia a mensagem e quem mantém a regra."
+            ],
+            [
+              "Verificação",
+              "Associe a decisão a um cenário que possa ser testado."
+            ],
+            [
+              "Revisão",
+              "Remova detalhes que não ajudam a explicar o problema."
+            ]
+          ]
+        },
+        {
+          "type": "scenario",
+          "id": "caso-uso",
+          "title": "Caso: reserva de equipamento",
+          "required": true,
+          "track": true,
+          "cases": [
+            {
+              "prompt": "Uma pessoa reserva um recurso. Que elemento descreve o papel externo?",
+              "options": [
+                "Ator",
+                "Atributo",
+                "Tabela de junção"
+              ],
+              "answer": 0,
+              "feedback": "O ator representa um papel que interage com a fronteira do sistema."
+            },
+            {
+              "prompt": "Uma falha de autorização deve aparecer em qual artefato?",
+              "options": [
+                "Somente na cor do diagrama",
+                "No fluxo de exceção e no contrato verificável",
+                "Nunca, porque casos de uso mostram só sucesso"
+              ],
+              "answer": 1,
+              "feedback": "Fluxos de exceção e testes registram o comportamento alternativo."
+            }
+          ]
+        },
+        {
+          "type": "study_check",
+          "id": "checagem-estudo",
+          "title": "Checklist de aprendizagem",
+          "required": true,
+          "prompts": [
+            "Consigo explicar a distinção central da aula.",
+            "Consigo apontar uma regra e um caso de fronteira.",
+            "Consigo relacionar o conceito a um teste ou modelo."
+          ]
+        },
+        {
+          "type": "reflection",
+          "id": "reflexao-aplicada",
+          "title": "Caderno de aplicação",
+          "required": false,
+          "prompt": "Descreva uma decisão de projeto ligada a esta aula. Inclua a responsabilidade, uma alternativa considerada e como verificaria o comportamento."
+        },
+        {
+          "type": "book",
+          "id": "apostila-completa",
+          "title": "Apostila técnica da disciplina",
+          "required": false
+        },
+        {
+          "type": "audio",
+          "id": "sintese-audio",
+          "title": "Síntese em áudio e transcrição",
+          "required": false
+        },
+        {
+          "type": "references",
+          "id": "referencias",
+          "title": "Referências da disciplina",
+          "required": false
+        }
+      ]
+    },
+    {
+      "title": "AULA 4 - ESTRUTURAS DO OBJETO E PROPRIEDADES",
+      "subtitle": "Encapsulamento, propriedades e relacionamentos",
+      "accent": "#256879",
+      "video": "https://pub-1371be77f091443ba1bcf8b5247fbc21.r2.dev/POO/POOAula4.mp4",
+      "audio_summary": "Síntese da aula 4: Encapsulamento, propriedades e relacionamentos. Reveja os contratos, as responsabilidades e os casos de verificação apresentados na leitura.",
+      "blocks": [
+        {
+          "type": "reading",
+          "id": "leitura-fundamentos",
+          "title": "Conceitos e explicação principal",
+          "start": 0,
+          "end": 1,
+          "required": true
+        },
+        {
+          "type": "video",
+          "id": "video-principal",
+          "title": "Videoaula 04 · Estruturas do objeto e propriedades",
+          "required": true
+        },
+        {
+          "type": "slides",
+          "id": "slides-1",
+          "title": "Carrossel: perguntas para modelar",
+          "required": false,
+          "frames": [
+            [
+              "Pergunta orientadora",
+              "Qual decisão de encapsulamento, propriedades e relacionamentos protege as regras do sistema?"
+            ],
+            [
+              "Observe o contrato",
+              "Identifique entradas, estado alterado e resultado observável."
+            ],
+            [
+              "Teste a fronteira",
+              "Compare um caso comum com um limite e uma exceção."
+            ],
+            [
+              "Registre a decisão",
+              "Explique a responsabilidade e a consequência da escolha."
+            ]
+          ]
+        },
+        {
+          "type": "matrix",
+          "id": "matriz-relacoes",
+          "title": "Atlas de relações entre objetos",
+          "required": true,
+          "track": true,
+          "groups": [
+            [
+              "Associação",
+              [
+                "Vínculo entre objetos",
+                "Pode ter multiplicidade e papéis"
+              ]
+            ],
+            [
+              "Agregação",
+              [
+                "Relação todo-parte mais fraca",
+                "A parte pode viver independentemente"
+              ]
+            ],
+            [
+              "Composição",
+              [
+                "Relação todo-parte forte",
+                "O ciclo da parte depende do todo"
+              ]
+            ],
+            [
+              "Propriedade",
+              [
+                "Interface de leitura ou validação",
+                "Pode proteger uma invariante"
+              ]
+            ]
+          ]
+        },
+        {
+          "type": "reading",
+          "id": "leitura-aplicacao",
+          "title": "Aplicação, limites e verificação",
+          "start": 1,
+          "end": 2,
+          "required": true
+        },
+        {
+          "type": "diagram",
+          "id": "mapa-conceitual",
+          "title": "Mapa de conceitos da aula",
+          "required": false,
+          "labels": [
+            "Problema",
+            "Responsabilidade",
+            "Contrato"
+          ],
+          "descriptions": [
+            "Regra ou cenário que precisa ser atendido",
+            "Objeto que controla o comportamento",
+            "Entrada, resultado e invariantes observáveis"
+          ]
+        },
+        {
+          "type": "slides",
+          "id": "slides-2",
+          "title": "Carrossel: síntese da unidade",
+          "required": false,
+          "frames": [
+            [
+              "Modelo",
+              "Nomeie os conceitos que sustentam uma regra do domínio."
+            ],
+            [
+              "Colaboração",
+              "Mostre quem envia a mensagem e quem mantém a regra."
+            ],
+            [
+              "Verificação",
+              "Associe a decisão a um cenário que possa ser testado."
+            ],
+            [
+              "Revisão",
+              "Remova detalhes que não ajudam a explicar o problema."
+            ]
+          ]
+        },
+        {
+          "type": "classify",
+          "id": "classifique-ciclos",
+          "title": "Classifique os vínculos do domínio",
+          "required": true,
+          "track": true,
+          "categories": [
+            "Associação",
+            "Agregação",
+            "Composição"
+          ],
+          "items": [
+            [
+              "Pedido mantém suas linhas e controla seu ciclo",
+              2
+            ],
+            [
+              "Pessoa participa de um projeto e existe fora dele",
+              1
+            ],
+            [
+              "Relatório consulta um pedido sem ser parte dele",
+              0
+            ],
+            [
+              "Categoria referencia subcategorias que podem ser movidas",
+              1
+            ]
+          ]
+        },
+        {
+          "type": "study_check",
+          "id": "checagem-estudo",
+          "title": "Checklist de aprendizagem",
+          "required": true,
+          "prompts": [
+            "Consigo explicar a distinção central da aula.",
+            "Consigo apontar uma regra e um caso de fronteira.",
+            "Consigo relacionar o conceito a um teste ou modelo."
+          ]
+        },
+        {
+          "type": "reflection",
+          "id": "reflexao-aplicada",
+          "title": "Caderno de aplicação",
+          "required": false,
+          "prompt": "Descreva uma decisão de projeto ligada a esta aula. Inclua a responsabilidade, uma alternativa considerada e como verificaria o comportamento."
+        },
+        {
+          "type": "book",
+          "id": "apostila-completa",
+          "title": "Apostila técnica da disciplina",
+          "required": false
+        },
+        {
+          "type": "audio",
+          "id": "sintese-audio",
+          "title": "Síntese em áudio e transcrição",
+          "required": false
+        },
+        {
+          "type": "references",
+          "id": "referencias",
+          "title": "Referências da disciplina",
+          "required": false
+        }
+      ]
+    },
+    {
+      "title": "AULA 5 - CRIANDO E TESTANDO CLASSES",
+      "subtitle": "Implementação, testes e refatoração",
+      "accent": "#256879",
+      "video": "https://pub-1371be77f091443ba1bcf8b5247fbc21.r2.dev/POO/POOAula5.mp4",
+      "audio_summary": "Síntese da aula 5: Implementação, testes e refatoração. Reveja os contratos, as responsabilidades e os casos de verificação apresentados na leitura.",
+      "blocks": [
+        {
+          "type": "reading",
+          "id": "leitura-fundamentos",
+          "title": "Conceitos e explicação principal",
+          "start": 0,
+          "end": 1,
+          "required": true
+        },
+        {
+          "type": "video",
+          "id": "video-principal",
+          "title": "Videoaula 05 · Criando e testando classes",
+          "required": true
+        },
+        {
+          "type": "slides",
+          "id": "slides-1",
+          "title": "Carrossel: perguntas para modelar",
+          "required": false,
+          "frames": [
+            [
+              "Pergunta orientadora",
+              "Qual decisão de implementação, testes e refatoração protege as regras do sistema?"
+            ],
+            [
+              "Observe o contrato",
+              "Identifique entradas, estado alterado e resultado observável."
+            ],
+            [
+              "Teste a fronteira",
+              "Compare um caso comum com um limite e uma exceção."
+            ],
+            [
+              "Registre a decisão",
+              "Explique a responsabilidade e a consequência da escolha."
+            ]
+          ]
+        },
+        {
+          "type": "quiz",
+          "id": "quiz-implementacao",
+          "title": "Quiz de implementação e testes",
+          "required": true,
+          "track": true,
+          "questions": [
+            {
+              "prompt": "O construtor deve:",
+              "options": [
+                "Criar um objeto em estado válido a partir das entradas aceitas.",
+                "Aceitar silenciosamente qualquer dado.",
+                "Executar todos os casos de uso do sistema.",
+                "Gravar sempre no banco."
+              ],
+              "answer": 0,
+              "feedback": "A inicialização deve validar e estabelecer invariantes do objeto."
+            },
+            {
+              "prompt": "Um teste unitário de saque deve incluir:",
+              "options": [
+                "Casos normais e limites, como valor negativo ou superior ao saldo.",
+                "Apenas uma captura de tela.",
+                "Um servidor externo obrigatório.",
+                "Uma comparação de nomes de arquivo."
+              ],
+              "answer": 0,
+              "feedback": "Limites e entradas inválidas revelam violações de contrato."
+            },
+            {
+              "prompt": "Um teste de integração verifica principalmente:",
+              "options": [
+                "Cooperação real entre componentes, como aplicação e banco de teste.",
+                "Uma única operação sem dependências.",
+                "A cor do editor.",
+                "O número de comentários."
+              ],
+              "answer": 0,
+              "feedback": "Integração avalia as fronteiras entre componentes reais."
+            }
+          ]
+        },
+        {
+          "type": "reading",
+          "id": "leitura-aplicacao",
+          "title": "Aplicação, limites e verificação",
+          "start": 1,
+          "end": 2,
+          "required": true
+        },
+        {
+          "type": "diagram",
+          "id": "mapa-conceitual",
+          "title": "Mapa de conceitos da aula",
+          "required": false,
+          "labels": [
+            "Problema",
+            "Responsabilidade",
+            "Contrato"
+          ],
+          "descriptions": [
+            "Regra ou cenário que precisa ser atendido",
+            "Objeto que controla o comportamento",
+            "Entrada, resultado e invariantes observáveis"
+          ]
+        },
+        {
+          "type": "slides",
+          "id": "slides-2",
+          "title": "Carrossel: síntese da unidade",
+          "required": false,
+          "frames": [
+            [
+              "Modelo",
+              "Nomeie os conceitos que sustentam uma regra do domínio."
+            ],
+            [
+              "Colaboração",
+              "Mostre quem envia a mensagem e quem mantém a regra."
+            ],
+            [
+              "Verificação",
+              "Associe a decisão a um cenário que possa ser testado."
+            ],
+            [
+              "Revisão",
+              "Remova detalhes que não ajudam a explicar o problema."
+            ]
+          ]
+        },
+        {
+          "type": "order",
+          "id": "ciclo-tdd",
+          "title": "Ordene o ciclo TDD",
+          "required": true,
+          "track": true,
+          "steps": [
+            "Escrever um teste que falha",
+            "Implementar a mudança mínima",
+            "Executar a suíte e observar a falha resolvida",
+            "Refatorar sem mudar o comportamento",
+            "Registrar a mudança e a evidência"
+          ]
+        },
+        {
+          "type": "study_check",
+          "id": "checagem-estudo",
+          "title": "Checklist de aprendizagem",
+          "required": true,
+          "prompts": [
+            "Consigo explicar a distinção central da aula.",
+            "Consigo apontar uma regra e um caso de fronteira.",
+            "Consigo relacionar o conceito a um teste ou modelo."
+          ]
+        },
+        {
+          "type": "reflection",
+          "id": "reflexao-aplicada",
+          "title": "Caderno de aplicação",
+          "required": false,
+          "prompt": "Descreva uma decisão de projeto ligada a esta aula. Inclua a responsabilidade, uma alternativa considerada e como verificaria o comportamento."
+        },
+        {
+          "type": "book",
+          "id": "apostila-completa",
+          "title": "Apostila técnica da disciplina",
+          "required": false
+        },
+        {
+          "type": "audio",
+          "id": "sintese-audio",
+          "title": "Síntese em áudio e transcrição",
+          "required": false
+        },
+        {
+          "type": "references",
+          "id": "referencias",
+          "title": "Referências da disciplina",
+          "required": false
+        }
+      ]
+    },
+    {
+      "title": "AULA 6 - ARQUITETURA DE CLASSES I",
+      "subtitle": "Arquitetura estrutural e princípios SOLID",
+      "accent": "#256879",
+      "video": "https://pub-1371be77f091443ba1bcf8b5247fbc21.r2.dev/POO/POOAula6.mp4",
+      "audio_summary": "Síntese da aula 6: Arquitetura estrutural e princípios SOLID. Reveja os contratos, as responsabilidades e os casos de verificação apresentados na leitura.",
+      "blocks": [
+        {
+          "type": "reading",
+          "id": "leitura-fundamentos",
+          "title": "Conceitos e explicação principal",
+          "start": 0,
+          "end": 1,
+          "required": true
+        },
+        {
+          "type": "video",
+          "id": "video-principal",
+          "title": "Videoaula 06 · Arquitetura de Classes I",
+          "required": true
+        },
+        {
+          "type": "slides",
+          "id": "slides-1",
+          "title": "Carrossel: perguntas para modelar",
+          "required": false,
+          "frames": [
+            [
+              "Pergunta orientadora",
+              "Qual decisão de arquitetura estrutural e princípios solid protege as regras do sistema?"
+            ],
+            [
+              "Observe o contrato",
+              "Identifique entradas, estado alterado e resultado observável."
+            ],
+            [
+              "Teste a fronteira",
+              "Compare um caso comum com um limite e uma exceção."
+            ],
+            [
+              "Registre a decisão",
+              "Explique a responsabilidade e a consequência da escolha."
+            ]
+          ]
+        },
+        {
+          "type": "matrix",
+          "id": "atlas-solid",
+          "title": "Atlas de princípios SOLID",
+          "required": true,
+          "track": true,
+          "groups": [
+            [
+              "SRP",
+              [
+                "Razão coerente de mudança",
+                "Responsabilidade compreensível"
+              ]
+            ],
+            [
+              "OCP",
+              [
+                "Extensão de variações reais",
+                "Núcleo estável"
+              ]
+            ],
+            [
+              "LSP",
+              [
+                "Substituição compatível",
+                "Preservação de promessas"
+              ]
+            ],
+            [
+              "ISP e DIP",
+              [
+                "Interfaces focadas",
+                "Políticas separadas de detalhes"
+              ]
+            ]
+          ]
+        },
+        {
+          "type": "reading",
+          "id": "leitura-aplicacao",
+          "title": "Aplicação, limites e verificação",
+          "start": 1,
+          "end": 2,
+          "required": true
+        },
+        {
+          "type": "diagram",
+          "id": "mapa-conceitual",
+          "title": "Mapa de conceitos da aula",
+          "required": false,
+          "labels": [
+            "Problema",
+            "Responsabilidade",
+            "Contrato"
+          ],
+          "descriptions": [
+            "Regra ou cenário que precisa ser atendido",
+            "Objeto que controla o comportamento",
+            "Entrada, resultado e invariantes observáveis"
+          ]
+        },
+        {
+          "type": "slides",
+          "id": "slides-2",
+          "title": "Carrossel: síntese da unidade",
+          "required": false,
+          "frames": [
+            [
+              "Modelo",
+              "Nomeie os conceitos que sustentam uma regra do domínio."
+            ],
+            [
+              "Colaboração",
+              "Mostre quem envia a mensagem e quem mantém a regra."
+            ],
+            [
+              "Verificação",
+              "Associe a decisão a um cenário que possa ser testado."
+            ],
+            [
+              "Revisão",
+              "Remova detalhes que não ajudam a explicar o problema."
+            ]
+          ]
+        },
+        {
+          "type": "graph",
+          "id": "direcao-dependencias",
+          "title": "Associe fronteiras e dependências",
+          "required": true,
+          "track": true,
+          "pairs": [
+            [
+              "Domínio",
+              "Políticas e regras centrais"
+            ],
+            [
+              "Adapter",
+              "Tradução de protocolo externo"
+            ],
+            [
+              "Injeção",
+              "Fornecimento de colaborador"
+            ],
+            [
+              "Ciclo",
+              "Dependência que dificulta isolamento"
+            ]
+          ]
+        },
+        {
+          "type": "study_check",
+          "id": "checagem-estudo",
+          "title": "Checklist de aprendizagem",
+          "required": true,
+          "prompts": [
+            "Consigo explicar a distinção central da aula.",
+            "Consigo apontar uma regra e um caso de fronteira.",
+            "Consigo relacionar o conceito a um teste ou modelo."
+          ]
+        },
+        {
+          "type": "reflection",
+          "id": "reflexao-aplicada",
+          "title": "Caderno de aplicação",
+          "required": false,
+          "prompt": "Descreva uma decisão de projeto ligada a esta aula. Inclua a responsabilidade, uma alternativa considerada e como verificaria o comportamento."
+        },
+        {
+          "type": "book",
+          "id": "apostila-completa",
+          "title": "Apostila técnica da disciplina",
+          "required": false
+        },
+        {
+          "type": "audio",
+          "id": "sintese-audio",
+          "title": "Síntese em áudio e transcrição",
+          "required": false
+        },
+        {
+          "type": "references",
+          "id": "referencias",
+          "title": "Referências da disciplina",
+          "required": false
+        }
+      ]
+    },
+    {
+      "title": "AULA 7 - ARQUITETURA DE CLASSES I",
+      "subtitle": "Padrões, frameworks e persistência",
+      "accent": "#256879",
+      "video": "https://pub-1371be77f091443ba1bcf8b5247fbc21.r2.dev/POO/POOAula7.mp4",
+      "audio_summary": "Síntese da aula 7: Padrões, frameworks e persistência. Reveja os contratos, as responsabilidades e os casos de verificação apresentados na leitura.",
+      "blocks": [
+        {
+          "type": "reading",
+          "id": "leitura-fundamentos",
+          "title": "Conceitos e explicação principal",
+          "start": 0,
+          "end": 1,
+          "required": true
+        },
+        {
+          "type": "video",
+          "id": "video-principal",
+          "title": "Videoaula 07 · Arquitetura de Classes I",
+          "required": true
+        },
+        {
+          "type": "slides",
+          "id": "slides-1",
+          "title": "Carrossel: perguntas para modelar",
+          "required": false,
+          "frames": [
+            [
+              "Pergunta orientadora",
+              "Qual decisão de padrões, frameworks e persistência protege as regras do sistema?"
+            ],
+            [
+              "Observe o contrato",
+              "Identifique entradas, estado alterado e resultado observável."
+            ],
+            [
+              "Teste a fronteira",
+              "Compare um caso comum com um limite e uma exceção."
+            ],
+            [
+              "Registre a decisão",
+              "Explique a responsabilidade e a consequência da escolha."
+            ]
+          ]
+        },
+        {
+          "type": "classify",
+          "id": "classifique-padroes",
+          "title": "Associe padrões ao problema",
+          "required": true,
+          "track": true,
+          "categories": [
+            "Factory Method",
+            "Adapter",
+            "Strategy",
+            "Observer"
+          ],
+          "items": [
+            [
+              "Alternar algoritmo de frete",
+              2
+            ],
+            [
+              "Converter resposta de API legada",
+              1
+            ],
+            [
+              "Criar produtos sem acoplar cliente",
+              0
+            ],
+            [
+              "Notificar consumidores de um evento",
+              3
+            ]
+          ]
+        },
+        {
+          "type": "reading",
+          "id": "leitura-aplicacao",
+          "title": "Aplicação, limites e verificação",
+          "start": 1,
+          "end": 2,
+          "required": true
+        },
+        {
+          "type": "diagram",
+          "id": "mapa-conceitual",
+          "title": "Mapa de conceitos da aula",
+          "required": false,
+          "labels": [
+            "Problema",
+            "Responsabilidade",
+            "Contrato"
+          ],
+          "descriptions": [
+            "Regra ou cenário que precisa ser atendido",
+            "Objeto que controla o comportamento",
+            "Entrada, resultado e invariantes observáveis"
+          ]
+        },
+        {
+          "type": "slides",
+          "id": "slides-2",
+          "title": "Carrossel: síntese da unidade",
+          "required": false,
+          "frames": [
+            [
+              "Modelo",
+              "Nomeie os conceitos que sustentam uma regra do domínio."
+            ],
+            [
+              "Colaboração",
+              "Mostre quem envia a mensagem e quem mantém a regra."
+            ],
+            [
+              "Verificação",
+              "Associe a decisão a um cenário que possa ser testado."
+            ],
+            [
+              "Revisão",
+              "Remova detalhes que não ajudam a explicar o problema."
+            ]
+          ]
+        },
+        {
+          "type": "lab",
+          "id": "laboratorio-acoplamento",
+          "title": "Laboratório: avaliar acoplamento",
+          "required": true,
+          "track": true,
+          "values": [
+            8,
+            6,
+            4,
+            3,
+            2
+          ]
+        },
+        {
+          "type": "study_check",
+          "id": "checagem-estudo",
+          "title": "Checklist de aprendizagem",
+          "required": true,
+          "prompts": [
+            "Consigo explicar a distinção central da aula.",
+            "Consigo apontar uma regra e um caso de fronteira.",
+            "Consigo relacionar o conceito a um teste ou modelo."
+          ]
+        },
+        {
+          "type": "reflection",
+          "id": "reflexao-aplicada",
+          "title": "Caderno de aplicação",
+          "required": false,
+          "prompt": "Descreva uma decisão de projeto ligada a esta aula. Inclua a responsabilidade, uma alternativa considerada e como verificaria o comportamento."
+        },
+        {
+          "type": "book",
+          "id": "apostila-completa",
+          "title": "Apostila técnica da disciplina",
+          "required": false
+        },
+        {
+          "type": "audio",
+          "id": "sintese-audio",
+          "title": "Síntese em áudio e transcrição",
+          "required": false
+        },
+        {
+          "type": "references",
+          "id": "referencias",
+          "title": "Referências da disciplina",
+          "required": false
+        }
+      ]
+    },
+    {
+      "title": "AULA 8 - POLIMORFISMO E HERANÇA",
+      "subtitle": "Polimorfismo, herança e verificação integrada",
+      "accent": "#256879",
+      "video": "https://pub-1371be77f091443ba1bcf8b5247fbc21.r2.dev/POO/POOAula8.mp4",
+      "audio_summary": "Síntese da aula 8: Polimorfismo, herança e verificação integrada. Reveja os contratos, as responsabilidades e os casos de verificação apresentados na leitura.",
+      "blocks": [
+        {
+          "type": "reading",
+          "id": "leitura-fundamentos",
+          "title": "Conceitos e explicação principal",
+          "start": 0,
+          "end": 1,
+          "required": true
+        },
+        {
+          "type": "video",
+          "id": "video-principal",
+          "title": "Videoaula 08 · Polimorfismo e Herança",
+          "required": true
+        },
+        {
+          "type": "slides",
+          "id": "slides-1",
+          "title": "Carrossel: perguntas para modelar",
+          "required": false,
+          "frames": [
+            [
+              "Pergunta orientadora",
+              "Qual decisão de polimorfismo, herança e verificação integrada protege as regras do sistema?"
+            ],
+            [
+              "Observe o contrato",
+              "Identifique entradas, estado alterado e resultado observável."
+            ],
+            [
+              "Teste a fronteira",
+              "Compare um caso comum com um limite e uma exceção."
+            ],
+            [
+              "Registre a decisão",
+              "Explique a responsabilidade e a consequência da escolha."
+            ]
+          ]
+        },
+        {
+          "type": "scenario",
+          "id": "caso-polimorfismo",
+          "title": "Caso: leitores de arquivo intercambiáveis",
+          "required": true,
+          "track": true,
+          "cases": [
+            {
+              "prompt": "Um leitor CSV e um leitor JSON são substituíveis quando:",
+              "options": [
+                "Ambos cumprem o contrato de leitura",
+                "Possuem o mesmo nome de classe",
+                "Compartilham todos os campos internos"
+              ],
+              "answer": 0,
+              "feedback": "A substituição depende do contrato comportamental."
+            },
+            {
+              "prompt": "Uma subclasse não consegue respeitar a regra da classe base. Qual escolha revisar?",
+              "options": [
+                "Forçar a sobrescrita",
+                "A relação de herança e o contrato",
+                "A cor do diagrama"
+              ],
+              "answer": 1,
+              "feedback": "Uma relação de subtipo inválida deve ser redesenhada, possivelmente por composição."
+            }
+          ]
+        },
+        {
+          "type": "reading",
+          "id": "leitura-aplicacao",
+          "title": "Aplicação, limites e verificação",
+          "start": 1,
+          "end": 2,
+          "required": true
+        },
+        {
+          "type": "diagram",
+          "id": "mapa-conceitual",
+          "title": "Mapa de conceitos da aula",
+          "required": false,
+          "labels": [
+            "Problema",
+            "Responsabilidade",
+            "Contrato"
+          ],
+          "descriptions": [
+            "Regra ou cenário que precisa ser atendido",
+            "Objeto que controla o comportamento",
+            "Entrada, resultado e invariantes observáveis"
+          ]
+        },
+        {
+          "type": "slides",
+          "id": "slides-2",
+          "title": "Carrossel: síntese da unidade",
+          "required": false,
+          "frames": [
+            [
+              "Modelo",
+              "Nomeie os conceitos que sustentam uma regra do domínio."
+            ],
+            [
+              "Colaboração",
+              "Mostre quem envia a mensagem e quem mantém a regra."
+            ],
+            [
+              "Verificação",
+              "Associe a decisão a um cenário que possa ser testado."
+            ],
+            [
+              "Revisão",
+              "Remova detalhes que não ajudam a explicar o problema."
+            ]
+          ]
+        },
+        {
+          "type": "order",
+          "id": "ordene-validacao",
+          "title": "Ordene a verificação integrada",
+          "required": true,
+          "track": true,
+          "steps": [
+            "Definir contratos e estados",
+            "Modelar colaboração e exceções",
+            "Implementar colaboradores",
+            "Testar substituição e persistência",
+            "Comparar resultados com requisitos"
+          ]
+        },
+        {
+          "type": "study_check",
+          "id": "checagem-estudo",
+          "title": "Checklist de aprendizagem",
+          "required": true,
+          "prompts": [
+            "Consigo explicar a distinção central da aula.",
+            "Consigo apontar uma regra e um caso de fronteira.",
+            "Consigo relacionar o conceito a um teste ou modelo."
+          ]
+        },
+        {
+          "type": "reflection",
+          "id": "reflexao-aplicada",
+          "title": "Caderno de aplicação",
+          "required": false,
+          "prompt": "Descreva uma decisão de projeto ligada a esta aula. Inclua a responsabilidade, uma alternativa considerada e como verificaria o comportamento."
+        },
+        {
+          "type": "book",
+          "id": "apostila-completa",
+          "title": "Apostila técnica da disciplina",
+          "required": false
+        },
+        {
+          "type": "audio",
+          "id": "sintese-audio",
+          "title": "Síntese em áudio e transcrição",
+          "required": false
+        },
+        {
+          "type": "references",
+          "id": "referencias",
+          "title": "Referências da disciplina",
+          "required": false
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1531 @@
+{
+  "name": "Programação para Web",
+  "slug": "programacao_web",
+  "aliases": [
+    "Programação para Web",
+    "Programação Web"
+  ],
+  "version": "20261224-programacao-web-v1",
+  "unit_count": 8,
+  "paragraph_policy": {
+    "min_count": 2,
+    "max_count": 6,
+    "min_words": 250
+  },
+  "references": [
+    "CORRÊA, Débora Alvernaz. Programação para Web. 1. ed. Florianópolis: Arqué, 2025.",
+    "DEITEL, Paul; DEITEL, Harvey M. Java: How to Program, Early Objects. 11th ed. Boston: Pearson, 2018.",
+    "WALLS, Craig. Spring in Action. 6th ed. Shelter Island: Manning, 2022.",
+    "TERUEL, Evandro Carlos. HTML 5: guia prático. 2. ed. São Paulo: Érica, 2013.",
+    "CONCI, Aura; ASSIS, João Sérgio. JavaScript para construção de páginas de Web. 1. ed. Niterói: EDUFF, 2012.",
+    "HECKLER, Mark. Spring Boot: Up and Running. 2nd ed. Sebastopol: O’Reilly Media, 2025.",
+    "Documentação oficial de Java, Spring Boot, Spring MVC e Jakarta Faces; consultar as versões adotadas no ambiente do projeto."
+  ],
+  "units": [
+    {
+      "title": "AULA 1 - PROGRAMAÇÃO WEB - O ANTES E DEPOIS",
+      "subtitle": "Arquitetura e evolução da Web",
+      "accent": "#256879",
+      "video": "https://pub-1371be77f091443ba1bcf8b5247fbc21.r2.dev/ProgramacaoWeb/ProgramacaoWebAula1.mp4",
+      "audio_summary": "Síntese da aula 1: Cliente-servidor, requisições, respostas e fronteiras da aplicação.",
+      "blocks": [
+        {
+          "type": "reading",
+          "id": "leitura-fundamentos",
+          "title": "Conceitos e explicação principal",
+          "start": 0,
+          "end": 1,
+          "required": true
+        },
+        {
+          "type": "video",
+          "id": "video-principal",
+          "title": "Videoaula 01 · PROGRAMAÇÃO WEB - O ANTES E DEPOIS",
+          "required": true
+        },
+        {
+          "type": "slides",
+          "id": "slides-perguntas",
+          "title": "Carrossel: perguntas para análise",
+          "required": false,
+          "frames": [
+            [
+              "Observe o contrato",
+              "Anote entrada, estado e resposta."
+            ],
+            [
+              "Localize a fronteira",
+              "Separe cliente, servidor e dados."
+            ],
+            [
+              "Teste uma exceção",
+              "Compare sucesso, negação e falha."
+            ],
+            [
+              "Registre evidência",
+              "Explique o comportamento observado."
+            ]
+          ]
+        },
+        {
+          "type": "graph",
+          "id": "associe-conceitos",
+          "title": "Associe conceitos e responsabilidades",
+          "required": true,
+          "track": true,
+          "pairs": [
+            [
+              "Cliente",
+              "Inicia requisição e apresenta resposta"
+            ],
+            [
+              "Servidor",
+              "Aplica regras e acessa recursos protegidos"
+            ],
+            [
+              "HTTP",
+              "Contrato de método, rota e resposta"
+            ],
+            [
+              "URL",
+              "Identifica e localiza recurso"
+            ]
+          ]
+        },
+        {
+          "type": "reading",
+          "id": "leitura-aplicacao",
+          "title": "Aplicação, limites e verificação",
+          "start": 1,
+          "end": 2,
+          "required": true
+        },
+        {
+          "type": "diagram",
+          "id": "mapa-web",
+          "title": "Mapa do fluxo Web",
+          "required": false,
+          "labels": [
+            "Navegador",
+            "HTTP",
+            "Aplicação",
+            "Dados"
+          ],
+          "descriptions": [
+            "Apresenta interface e inicia solicitação",
+            "Transporta método, rota, cabeçalhos e conteúdo",
+            "Valida acesso e aplica regras",
+            "Armazena ou consulta informação autorizada"
+          ]
+        },
+        {
+          "type": "slides",
+          "id": "slides-sintese",
+          "title": "Carrossel: síntese da unidade",
+          "required": false,
+          "frames": [
+            [
+              "Nomeie responsabilidades",
+              "Identifique a camada adequada."
+            ],
+            [
+              "Acompanhe o fluxo",
+              "Siga uma chamada até a resposta."
+            ],
+            [
+              "Revise o limite",
+              "Evite expor dado ou regra privada."
+            ],
+            [
+              "Compare alternativas",
+              "Escolha com base nos requisitos."
+            ]
+          ]
+        },
+        {
+          "type": "scenario",
+          "id": "cenario-arquitetura",
+          "title": "Cenário: escolha e diagnóstico",
+          "required": true,
+          "track": true,
+          "cases": [
+            {
+              "prompt": "Um sistema precisa autorizar e gravar uma solicitação. Onde deve ficar a verificação decisiva?",
+              "options": [
+                "Somente no CSS",
+                "No servidor, antes da persistência",
+                "Em um campo oculto no HTML"
+              ],
+              "answer": 1,
+              "feedback": "O servidor controla autorização e gravação, pois a entrada do cliente pode ser alterada."
+            },
+            {
+              "prompt": "A interface reutiliza uma resposta antiga após uma publicação. O que investigar primeiro?",
+              "options": [
+                "Política de cache e versão do recurso",
+                "Cor do botão",
+                "Nome do monitor"
+              ],
+              "answer": 0,
+              "feedback": "Cache e versionamento podem explicar uma cópia anterior do arquivo."
+            }
+          ]
+        },
+        {
+          "type": "study_check",
+          "id": "checagem-estudo",
+          "title": "Checklist de aprendizagem",
+          "required": true,
+          "prompts": [
+            "Consigo explicar o conceito central.",
+            "Consigo apontar uma fronteira e um risco.",
+            "Consigo propor um teste observável."
+          ]
+        },
+        {
+          "type": "reflection",
+          "id": "reflexao-projeto",
+          "title": "Caderno de aplicação",
+          "required": false,
+          "prompt": "Registre uma decisão de arquitetura, uma alternativa e uma evidência para verificar o comportamento."
+        },
+        {
+          "type": "book",
+          "id": "apostila-completa",
+          "title": "Apostila técnica da disciplina",
+          "required": false
+        },
+        {
+          "type": "audio",
+          "id": "sintese-audio",
+          "title": "Síntese em áudio e transcrição",
+          "required": false
+        },
+        {
+          "type": "references",
+          "id": "referencias",
+          "title": "Referências da disciplina",
+          "required": false
+        }
+      ]
+    },
+    {
+      "title": "AULA 2 - SITES ESTÁTICOS",
+      "subtitle": "Sites estáticos",
+      "accent": "#256879",
+      "video": "https://pub-1371be77f091443ba1bcf8b5247fbc21.r2.dev/ProgramacaoWeb/ProgramacaoWebAula2.mp4",
+      "audio_summary": "Síntese da aula 2: Arquivos, cache, acessibilidade e limites da execução no navegador.",
+      "blocks": [
+        {
+          "type": "reading",
+          "id": "leitura-fundamentos",
+          "title": "Conceitos e explicação principal",
+          "start": 0,
+          "end": 1,
+          "required": true
+        },
+        {
+          "type": "video",
+          "id": "video-principal",
+          "title": "Videoaula 02 · SITES ESTÁTICOS",
+          "required": true
+        },
+        {
+          "type": "slides",
+          "id": "slides-perguntas",
+          "title": "Carrossel: perguntas para análise",
+          "required": false,
+          "frames": [
+            [
+              "Observe o contrato",
+              "Anote entrada, estado e resposta."
+            ],
+            [
+              "Localize a fronteira",
+              "Separe cliente, servidor e dados."
+            ],
+            [
+              "Teste uma exceção",
+              "Compare sucesso, negação e falha."
+            ],
+            [
+              "Registre evidência",
+              "Explique o comportamento observado."
+            ]
+          ]
+        },
+        {
+          "type": "classify",
+          "id": "classifique-recursos",
+          "title": "Classifique a responsabilidade do recurso",
+          "required": true,
+          "track": true,
+          "categories": [
+            "HTML",
+            "CSS",
+            "JavaScript",
+            "Servidor"
+          ],
+          "items": [
+            [
+              "Hierarquia semântica da página",
+              0
+            ],
+            [
+              "Contraste e adaptação visual",
+              1
+            ],
+            [
+              "Abrir menu após clique",
+              2
+            ],
+            [
+              "Autorizar gravação protegida",
+              3
+            ]
+          ]
+        },
+        {
+          "type": "reading",
+          "id": "leitura-aplicacao",
+          "title": "Aplicação, limites e verificação",
+          "start": 1,
+          "end": 2,
+          "required": true
+        },
+        {
+          "type": "diagram",
+          "id": "mapa-web",
+          "title": "Mapa do fluxo Web",
+          "required": false,
+          "labels": [
+            "Navegador",
+            "HTTP",
+            "Aplicação",
+            "Dados"
+          ],
+          "descriptions": [
+            "Apresenta interface e inicia solicitação",
+            "Transporta método, rota, cabeçalhos e conteúdo",
+            "Valida acesso e aplica regras",
+            "Armazena ou consulta informação autorizada"
+          ]
+        },
+        {
+          "type": "slides",
+          "id": "slides-sintese",
+          "title": "Carrossel: síntese da unidade",
+          "required": false,
+          "frames": [
+            [
+              "Nomeie responsabilidades",
+              "Identifique a camada adequada."
+            ],
+            [
+              "Acompanhe o fluxo",
+              "Siga uma chamada até a resposta."
+            ],
+            [
+              "Revise o limite",
+              "Evite expor dado ou regra privada."
+            ],
+            [
+              "Compare alternativas",
+              "Escolha com base nos requisitos."
+            ]
+          ]
+        },
+        {
+          "type": "lab",
+          "id": "laboratorio-cache",
+          "title": "Laboratório: política de cache",
+          "required": true,
+          "track": true,
+          "values": [
+            2,
+            8,
+            4,
+            7,
+            3
+          ]
+        },
+        {
+          "type": "study_check",
+          "id": "checagem-estudo",
+          "title": "Checklist de aprendizagem",
+          "required": true,
+          "prompts": [
+            "Consigo explicar o conceito central.",
+            "Consigo apontar uma fronteira e um risco.",
+            "Consigo propor um teste observável."
+          ]
+        },
+        {
+          "type": "reflection",
+          "id": "reflexao-projeto",
+          "title": "Caderno de aplicação",
+          "required": false,
+          "prompt": "Registre uma decisão de arquitetura, uma alternativa e uma evidência para verificar o comportamento."
+        },
+        {
+          "type": "book",
+          "id": "apostila-completa",
+          "title": "Apostila técnica da disciplina",
+          "required": false
+        },
+        {
+          "type": "audio",
+          "id": "sintese-audio",
+          "title": "Síntese em áudio e transcrição",
+          "required": false
+        },
+        {
+          "type": "references",
+          "id": "referencias",
+          "title": "Referências da disciplina",
+          "required": false
+        }
+      ]
+    },
+    {
+      "title": "AULA 3 - APLICAÇÕES WEB DINÂMICAS",
+      "subtitle": "Aplicações dinâmicas",
+      "accent": "#256879",
+      "video": "https://pub-1371be77f091443ba1bcf8b5247fbc21.r2.dev/ProgramacaoWeb/ProgramacaoWebAula3.mp4",
+      "audio_summary": "Síntese da aula 3: HTTP, Java, dados, APIs, ambientes e estados de interface.",
+      "blocks": [
+        {
+          "type": "reading",
+          "id": "leitura-fundamentos",
+          "title": "Conceitos e explicação principal",
+          "start": 0,
+          "end": 1,
+          "required": true
+        },
+        {
+          "type": "video",
+          "id": "video-principal",
+          "title": "Videoaula 03 · APLICAÇÕES WEB DINÂMICAS",
+          "required": true
+        },
+        {
+          "type": "slides",
+          "id": "slides-perguntas",
+          "title": "Carrossel: perguntas para análise",
+          "required": false,
+          "frames": [
+            [
+              "Observe o contrato",
+              "Anote entrada, estado e resposta."
+            ],
+            [
+              "Localize a fronteira",
+              "Separe cliente, servidor e dados."
+            ],
+            [
+              "Teste uma exceção",
+              "Compare sucesso, negação e falha."
+            ],
+            [
+              "Registre evidência",
+              "Explique o comportamento observado."
+            ]
+          ]
+        },
+        {
+          "type": "order",
+          "id": "ordene-requisicao",
+          "title": "Ordene o diagnóstico de uma chamada",
+          "required": true,
+          "track": true,
+          "steps": [
+            "Identificar ação e URL",
+            "Inspecionar método e cabeçalhos",
+            "Conferir status e corpo da resposta",
+            "Localizar regra no servidor",
+            "Verificar resultado nos dados"
+          ]
+        },
+        {
+          "type": "reading",
+          "id": "leitura-aplicacao",
+          "title": "Aplicação, limites e verificação",
+          "start": 1,
+          "end": 2,
+          "required": true
+        },
+        {
+          "type": "diagram",
+          "id": "mapa-web",
+          "title": "Mapa do fluxo Web",
+          "required": false,
+          "labels": [
+            "Navegador",
+            "HTTP",
+            "Aplicação",
+            "Dados"
+          ],
+          "descriptions": [
+            "Apresenta interface e inicia solicitação",
+            "Transporta método, rota, cabeçalhos e conteúdo",
+            "Valida acesso e aplica regras",
+            "Armazena ou consulta informação autorizada"
+          ]
+        },
+        {
+          "type": "slides",
+          "id": "slides-sintese",
+          "title": "Carrossel: síntese da unidade",
+          "required": false,
+          "frames": [
+            [
+              "Nomeie responsabilidades",
+              "Identifique a camada adequada."
+            ],
+            [
+              "Acompanhe o fluxo",
+              "Siga uma chamada até a resposta."
+            ],
+            [
+              "Revise o limite",
+              "Evite expor dado ou regra privada."
+            ],
+            [
+              "Compare alternativas",
+              "Escolha com base nos requisitos."
+            ]
+          ]
+        },
+        {
+          "type": "scenario",
+          "id": "cenario-api",
+          "title": "Cenário: API indisponível",
+          "required": true,
+          "track": true,
+          "cases": [
+            {
+              "prompt": "A consulta externa expirou. Como a interface deve responder?",
+              "options": [
+                "Exibir erro controlado e preservar estado",
+                "Declarar sucesso sem dado",
+                "Mostrar credenciais do serviço"
+              ],
+              "answer": 0,
+              "feedback": "A falha deve ser comunicada sem expor segredos nem afirmar sucesso."
+            },
+            {
+              "prompt": "Uma pessoa autenticada não pode alterar o recurso. Qual status é apropriado?",
+              "options": [
+                "201",
+                "403",
+                "304"
+              ],
+              "answer": 1,
+              "feedback": "403 representa identidade sem permissão para a operação."
+            }
+          ]
+        },
+        {
+          "type": "study_check",
+          "id": "checagem-estudo",
+          "title": "Checklist de aprendizagem",
+          "required": true,
+          "prompts": [
+            "Consigo explicar o conceito central.",
+            "Consigo apontar uma fronteira e um risco.",
+            "Consigo propor um teste observável."
+          ]
+        },
+        {
+          "type": "reflection",
+          "id": "reflexao-projeto",
+          "title": "Caderno de aplicação",
+          "required": false,
+          "prompt": "Registre uma decisão de arquitetura, uma alternativa e uma evidência para verificar o comportamento."
+        },
+        {
+          "type": "book",
+          "id": "apostila-completa",
+          "title": "Apostila técnica da disciplina",
+          "required": false
+        },
+        {
+          "type": "audio",
+          "id": "sintese-audio",
+          "title": "Síntese em áudio e transcrição",
+          "required": false
+        },
+        {
+          "type": "references",
+          "id": "referencias",
+          "title": "Referências da disciplina",
+          "required": false
+        }
+      ]
+    },
+    {
+      "title": "AULA 4 - FRAMEWORKS I: APRESENTAÇÃO",
+      "subtitle": "Frameworks e arquitetura MVC",
+      "accent": "#256879",
+      "video": "https://pub-1371be77f091443ba1bcf8b5247fbc21.r2.dev/ProgramacaoWeb/ProgramacaoWebAula4.mp4",
+      "audio_summary": "Síntese da aula 4: Convenções, dependências, Spring Boot e comparação cuidadosa com JSF.",
+      "blocks": [
+        {
+          "type": "reading",
+          "id": "leitura-fundamentos",
+          "title": "Conceitos e explicação principal",
+          "start": 0,
+          "end": 1,
+          "required": true
+        },
+        {
+          "type": "video",
+          "id": "video-principal",
+          "title": "Videoaula 04 · FRAMEWORKS I: APRESENTAÇÃO",
+          "required": true
+        },
+        {
+          "type": "slides",
+          "id": "slides-perguntas",
+          "title": "Carrossel: perguntas para análise",
+          "required": false,
+          "frames": [
+            [
+              "Observe o contrato",
+              "Anote entrada, estado e resposta."
+            ],
+            [
+              "Localize a fronteira",
+              "Separe cliente, servidor e dados."
+            ],
+            [
+              "Teste uma exceção",
+              "Compare sucesso, negação e falha."
+            ],
+            [
+              "Registre evidência",
+              "Explique o comportamento observado."
+            ]
+          ]
+        },
+        {
+          "type": "matrix",
+          "id": "matriz-frameworks",
+          "title": "Compare os papéis das tecnologias",
+          "required": true,
+          "track": true,
+          "groups": [
+            [
+              "Spring Boot",
+              [
+                "Inicializa aplicações do ecossistema Spring",
+                "Convenções de configuração e componentes"
+              ]
+            ],
+            [
+              "Spring MVC",
+              [
+                "Associa rotas e controladores a requisições",
+                "Organiza respostas HTTP"
+              ]
+            ],
+            [
+              "JSF",
+              [
+                "Interface Java orientada a componentes",
+                "Ciclo de vida de interface no servidor"
+              ]
+            ],
+            [
+              "MVC",
+              [
+                "Separação conceitual de responsabilidades",
+                "Nomes concretos variam por tecnologia"
+              ]
+            ]
+          ]
+        },
+        {
+          "type": "reading",
+          "id": "leitura-aplicacao",
+          "title": "Aplicação, limites e verificação",
+          "start": 1,
+          "end": 2,
+          "required": true
+        },
+        {
+          "type": "diagram",
+          "id": "mapa-web",
+          "title": "Mapa do fluxo Web",
+          "required": false,
+          "labels": [
+            "Navegador",
+            "HTTP",
+            "Aplicação",
+            "Dados"
+          ],
+          "descriptions": [
+            "Apresenta interface e inicia solicitação",
+            "Transporta método, rota, cabeçalhos e conteúdo",
+            "Valida acesso e aplica regras",
+            "Armazena ou consulta informação autorizada"
+          ]
+        },
+        {
+          "type": "slides",
+          "id": "slides-sintese",
+          "title": "Carrossel: síntese da unidade",
+          "required": false,
+          "frames": [
+            [
+              "Nomeie responsabilidades",
+              "Identifique a camada adequada."
+            ],
+            [
+              "Acompanhe o fluxo",
+              "Siga uma chamada até a resposta."
+            ],
+            [
+              "Revise o limite",
+              "Evite expor dado ou regra privada."
+            ],
+            [
+              "Compare alternativas",
+              "Escolha com base nos requisitos."
+            ]
+          ]
+        },
+        {
+          "type": "classify",
+          "id": "classifique-camadas",
+          "title": "Classifique responsabilidades da arquitetura",
+          "required": true,
+          "track": true,
+          "categories": [
+            "Controlador",
+            "Serviço",
+            "Repositório"
+          ],
+          "items": [
+            [
+              "Recebe método e rota",
+              0
+            ],
+            [
+              "Calcula regra de negócio",
+              1
+            ],
+            [
+              "Consulta persistência",
+              2
+            ],
+            [
+              "Adapta a solicitação HTTP",
+              0
+            ]
+          ]
+        },
+        {
+          "type": "study_check",
+          "id": "checagem-estudo",
+          "title": "Checklist de aprendizagem",
+          "required": true,
+          "prompts": [
+            "Consigo explicar o conceito central.",
+            "Consigo apontar uma fronteira e um risco.",
+            "Consigo propor um teste observável."
+          ]
+        },
+        {
+          "type": "reflection",
+          "id": "reflexao-projeto",
+          "title": "Caderno de aplicação",
+          "required": false,
+          "prompt": "Registre uma decisão de arquitetura, uma alternativa e uma evidência para verificar o comportamento."
+        },
+        {
+          "type": "book",
+          "id": "apostila-completa",
+          "title": "Apostila técnica da disciplina",
+          "required": false
+        },
+        {
+          "type": "audio",
+          "id": "sintese-audio",
+          "title": "Síntese em áudio e transcrição",
+          "required": false
+        },
+        {
+          "type": "references",
+          "id": "referencias",
+          "title": "Referências da disciplina",
+          "required": false
+        }
+      ]
+    },
+    {
+      "title": "AULA 5 - FRAMEWORKS II: DOS BENEFÍCIOS",
+      "subtitle": "Benefícios e custos de frameworks",
+      "accent": "#256879",
+      "video": "https://pub-1371be77f091443ba1bcf8b5247fbc21.r2.dev/ProgramacaoWeb/ProgramacaoWebAula5.mp4",
+      "audio_summary": "Síntese da aula 5: Reúso, configuração, segurança, JWT, testes e manutenção.",
+      "blocks": [
+        {
+          "type": "reading",
+          "id": "leitura-fundamentos",
+          "title": "Conceitos e explicação principal",
+          "start": 0,
+          "end": 1,
+          "required": true
+        },
+        {
+          "type": "video",
+          "id": "video-principal",
+          "title": "Videoaula 05 · FRAMEWORKS II: DOS BENEFÍCIOS",
+          "required": true
+        },
+        {
+          "type": "slides",
+          "id": "slides-perguntas",
+          "title": "Carrossel: perguntas para análise",
+          "required": false,
+          "frames": [
+            [
+              "Observe o contrato",
+              "Anote entrada, estado e resposta."
+            ],
+            [
+              "Localize a fronteira",
+              "Separe cliente, servidor e dados."
+            ],
+            [
+              "Teste uma exceção",
+              "Compare sucesso, negação e falha."
+            ],
+            [
+              "Registre evidência",
+              "Explique o comportamento observado."
+            ]
+          ]
+        },
+        {
+          "type": "quiz",
+          "id": "quiz-seguranca",
+          "title": "Quiz: benefícios, segurança e custos",
+          "required": true,
+          "track": true,
+          "questions": [
+            {
+              "prompt": "Como injeção de dependências ajuda a testar um serviço?",
+              "options": [
+                "Permite fornecer colaborador controlado ou substituto",
+                "Exige acesso à produção",
+                "Move a regra para CSS",
+                "Impede qualquer teste unitário"
+              ],
+              "answer": 0,
+              "feedback": "A dependência explícita pode ser substituída por dublê durante o teste."
+            },
+            {
+              "prompt": "Qual é uma medida concreta de produtividade do framework?",
+              "options": [
+                "Quantidade de dependências adicionadas",
+                "Tempo de implementar e testar uma rota com repetição reduzida",
+                "Número de telas sem critérios",
+                "Tamanho do repositório"
+              ],
+              "answer": 1,
+              "feedback": "O ganho precisa ser medido contra uma regra equivalente e com manutenção incluída."
+            },
+            {
+              "prompt": "JWT garante que o conteúdo do token seja secreto?",
+              "options": [
+                "Sim, todo JWT usa criptografia de ponta a ponta",
+                "Somente quando guardado no HTML",
+                "Não; a assinatura não torna o conteúdo confidencial",
+                "Sim, se o token for longo"
+              ],
+              "answer": 2,
+              "feedback": "A assinatura ajuda a detectar alteração; o conteúdo pode ser legível."
+            }
+          ]
+        },
+        {
+          "type": "reading",
+          "id": "leitura-aplicacao",
+          "title": "Aplicação, limites e verificação",
+          "start": 1,
+          "end": 2,
+          "required": true
+        },
+        {
+          "type": "diagram",
+          "id": "mapa-web",
+          "title": "Mapa do fluxo Web",
+          "required": false,
+          "labels": [
+            "Navegador",
+            "HTTP",
+            "Aplicação",
+            "Dados"
+          ],
+          "descriptions": [
+            "Apresenta interface e inicia solicitação",
+            "Transporta método, rota, cabeçalhos e conteúdo",
+            "Valida acesso e aplica regras",
+            "Armazena ou consulta informação autorizada"
+          ]
+        },
+        {
+          "type": "slides",
+          "id": "slides-sintese",
+          "title": "Carrossel: síntese da unidade",
+          "required": false,
+          "frames": [
+            [
+              "Nomeie responsabilidades",
+              "Identifique a camada adequada."
+            ],
+            [
+              "Acompanhe o fluxo",
+              "Siga uma chamada até a resposta."
+            ],
+            [
+              "Revise o limite",
+              "Evite expor dado ou regra privada."
+            ],
+            [
+              "Compare alternativas",
+              "Escolha com base nos requisitos."
+            ]
+          ]
+        },
+        {
+          "type": "order",
+          "id": "ordene-token",
+          "title": "Ordene a verificação de um token",
+          "required": true,
+          "track": true,
+          "steps": [
+            "Receber token sem registrá-lo",
+            "Verificar assinatura",
+            "Conferir validade e emissor",
+            "Avaliar permissão para o recurso",
+            "Responder sem revelar segredo"
+          ]
+        },
+        {
+          "type": "study_check",
+          "id": "checagem-estudo",
+          "title": "Checklist de aprendizagem",
+          "required": true,
+          "prompts": [
+            "Consigo explicar o conceito central.",
+            "Consigo apontar uma fronteira e um risco.",
+            "Consigo propor um teste observável."
+          ]
+        },
+        {
+          "type": "reflection",
+          "id": "reflexao-projeto",
+          "title": "Caderno de aplicação",
+          "required": false,
+          "prompt": "Registre uma decisão de arquitetura, uma alternativa e uma evidência para verificar o comportamento."
+        },
+        {
+          "type": "book",
+          "id": "apostila-completa",
+          "title": "Apostila técnica da disciplina",
+          "required": false
+        },
+        {
+          "type": "audio",
+          "id": "sintese-audio",
+          "title": "Síntese em áudio e transcrição",
+          "required": false
+        },
+        {
+          "type": "references",
+          "id": "referencias",
+          "title": "Referências da disciplina",
+          "required": false
+        }
+      ]
+    },
+    {
+      "title": "AULA 6 - ACTION-BASED",
+      "subtitle": "Action-Based",
+      "accent": "#256879",
+      "video": "https://pub-1371be77f091443ba1bcf8b5247fbc21.r2.dev/ProgramacaoWeb/ProgramacaoWebAula6.mp4",
+      "audio_summary": "Síntese da aula 6: Ações, controladores, contratos HTTP, validação e testes de fluxo.",
+      "blocks": [
+        {
+          "type": "reading",
+          "id": "leitura-fundamentos",
+          "title": "Conceitos e explicação principal",
+          "start": 0,
+          "end": 1,
+          "required": true
+        },
+        {
+          "type": "video",
+          "id": "video-principal",
+          "title": "Videoaula 06 · ACTION-BASED",
+          "required": true
+        },
+        {
+          "type": "slides",
+          "id": "slides-perguntas",
+          "title": "Carrossel: perguntas para análise",
+          "required": false,
+          "frames": [
+            [
+              "Observe o contrato",
+              "Anote entrada, estado e resposta."
+            ],
+            [
+              "Localize a fronteira",
+              "Separe cliente, servidor e dados."
+            ],
+            [
+              "Teste uma exceção",
+              "Compare sucesso, negação e falha."
+            ],
+            [
+              "Registre evidência",
+              "Explique o comportamento observado."
+            ]
+          ]
+        },
+        {
+          "type": "scenario",
+          "id": "caso-acao",
+          "title": "Cenário: ação repetida",
+          "required": true,
+          "track": true,
+          "cases": [
+            {
+              "prompt": "Uma requisição de criação foi repetida após demora. Qual risco precisa ser controlado?",
+              "options": [
+                "Duplicar o efeito da operação",
+                "Mudar o título da página",
+                "Perder a cor de foco"
+              ],
+              "answer": 0,
+              "feedback": "Repetições podem duplicar gravações; idempotência ou deduplicação limita o efeito."
+            },
+            {
+              "prompt": "O controlador contém regra, SQL e resposta HTML. O que revisar?",
+              "options": [
+                "Separação de responsabilidades",
+                "A resolução da imagem",
+                "A cor do rodapé"
+              ],
+              "answer": 0,
+              "feedback": "Controlador, regra e persistência podem ter limites mais claros."
+            }
+          ]
+        },
+        {
+          "type": "reading",
+          "id": "leitura-aplicacao",
+          "title": "Aplicação, limites e verificação",
+          "start": 1,
+          "end": 2,
+          "required": true
+        },
+        {
+          "type": "diagram",
+          "id": "mapa-web",
+          "title": "Mapa do fluxo Web",
+          "required": false,
+          "labels": [
+            "Navegador",
+            "HTTP",
+            "Aplicação",
+            "Dados"
+          ],
+          "descriptions": [
+            "Apresenta interface e inicia solicitação",
+            "Transporta método, rota, cabeçalhos e conteúdo",
+            "Valida acesso e aplica regras",
+            "Armazena ou consulta informação autorizada"
+          ]
+        },
+        {
+          "type": "slides",
+          "id": "slides-sintese",
+          "title": "Carrossel: síntese da unidade",
+          "required": false,
+          "frames": [
+            [
+              "Nomeie responsabilidades",
+              "Identifique a camada adequada."
+            ],
+            [
+              "Acompanhe o fluxo",
+              "Siga uma chamada até a resposta."
+            ],
+            [
+              "Revise o limite",
+              "Evite expor dado ou regra privada."
+            ],
+            [
+              "Compare alternativas",
+              "Escolha com base nos requisitos."
+            ]
+          ]
+        },
+        {
+          "type": "matrix",
+          "id": "matriz-status",
+          "title": "Atlas de respostas HTTP",
+          "required": true,
+          "track": true,
+          "groups": [
+            [
+              "Sucesso",
+              [
+                "200: representação retornada",
+                "201: recurso criado"
+              ]
+            ],
+            [
+              "Entrada",
+              [
+                "400: solicitação inválida",
+                "422: regra de entrada não atendida"
+              ]
+            ],
+            [
+              "Acesso",
+              [
+                "401: autenticação ausente ou inválida",
+                "403: autorização negada"
+              ]
+            ],
+            [
+              "Localização",
+              [
+                "404: recurso não localizado",
+                "500: falha interna não esperada"
+              ]
+            ]
+          ]
+        },
+        {
+          "type": "study_check",
+          "id": "checagem-estudo",
+          "title": "Checklist de aprendizagem",
+          "required": true,
+          "prompts": [
+            "Consigo explicar o conceito central.",
+            "Consigo apontar uma fronteira e um risco.",
+            "Consigo propor um teste observável."
+          ]
+        },
+        {
+          "type": "reflection",
+          "id": "reflexao-projeto",
+          "title": "Caderno de aplicação",
+          "required": false,
+          "prompt": "Registre uma decisão de arquitetura, uma alternativa e uma evidência para verificar o comportamento."
+        },
+        {
+          "type": "book",
+          "id": "apostila-completa",
+          "title": "Apostila técnica da disciplina",
+          "required": false
+        },
+        {
+          "type": "audio",
+          "id": "sintese-audio",
+          "title": "Síntese em áudio e transcrição",
+          "required": false
+        },
+        {
+          "type": "references",
+          "id": "referencias",
+          "title": "Referências da disciplina",
+          "required": false
+        }
+      ]
+    },
+    {
+      "title": "AULA 7 - COMPONENT-BASED",
+      "subtitle": "Component-Based",
+      "accent": "#256879",
+      "video": "https://pub-1371be77f091443ba1bcf8b5247fbc21.r2.dev/ProgramacaoWeb/ProgramacaoWebAula7.mp4",
+      "audio_summary": "Síntese da aula 7: Componentes, estado, ciclo JSF, acessibilidade e integração.",
+      "blocks": [
+        {
+          "type": "reading",
+          "id": "leitura-fundamentos",
+          "title": "Conceitos e explicação principal",
+          "start": 0,
+          "end": 1,
+          "required": true
+        },
+        {
+          "type": "video",
+          "id": "video-principal",
+          "title": "Videoaula 07 · COMPONENT-BASED",
+          "required": true
+        },
+        {
+          "type": "slides",
+          "id": "slides-perguntas",
+          "title": "Carrossel: perguntas para análise",
+          "required": false,
+          "frames": [
+            [
+              "Observe o contrato",
+              "Anote entrada, estado e resposta."
+            ],
+            [
+              "Localize a fronteira",
+              "Separe cliente, servidor e dados."
+            ],
+            [
+              "Teste uma exceção",
+              "Compare sucesso, negação e falha."
+            ],
+            [
+              "Registre evidência",
+              "Explique o comportamento observado."
+            ]
+          ]
+        },
+        {
+          "type": "graph",
+          "id": "associe-conceitos",
+          "title": "Associe conceitos e responsabilidades",
+          "required": true,
+          "track": true,
+          "pairs": [
+            [
+              "Componente",
+              "Contrato, estado e comportamento"
+            ],
+            [
+              "Evento",
+              "Interação encaminhada à aplicação"
+            ],
+            [
+              "JSF",
+              "Ciclo server-side de componentes"
+            ],
+            [
+              "Acessibilidade",
+              "Rótulos, foco e mensagens compreensíveis"
+            ]
+          ]
+        },
+        {
+          "type": "reading",
+          "id": "leitura-aplicacao",
+          "title": "Aplicação, limites e verificação",
+          "start": 1,
+          "end": 2,
+          "required": true
+        },
+        {
+          "type": "diagram",
+          "id": "mapa-web",
+          "title": "Mapa do fluxo Web",
+          "required": false,
+          "labels": [
+            "Navegador",
+            "HTTP",
+            "Aplicação",
+            "Dados"
+          ],
+          "descriptions": [
+            "Apresenta interface e inicia solicitação",
+            "Transporta método, rota, cabeçalhos e conteúdo",
+            "Valida acesso e aplica regras",
+            "Armazena ou consulta informação autorizada"
+          ]
+        },
+        {
+          "type": "slides",
+          "id": "slides-sintese",
+          "title": "Carrossel: síntese da unidade",
+          "required": false,
+          "frames": [
+            [
+              "Nomeie responsabilidades",
+              "Identifique a camada adequada."
+            ],
+            [
+              "Acompanhe o fluxo",
+              "Siga uma chamada até a resposta."
+            ],
+            [
+              "Revise o limite",
+              "Evite expor dado ou regra privada."
+            ],
+            [
+              "Compare alternativas",
+              "Escolha com base nos requisitos."
+            ]
+          ]
+        },
+        {
+          "type": "scenario",
+          "id": "cenario-arquitetura",
+          "title": "Cenário: escolha e diagnóstico",
+          "required": true,
+          "track": true,
+          "cases": [
+            {
+              "prompt": "Um sistema precisa autorizar e gravar uma solicitação. Onde deve ficar a verificação decisiva?",
+              "options": [
+                "Somente no CSS",
+                "No servidor, antes da persistência",
+                "Em um campo oculto no HTML"
+              ],
+              "answer": 1,
+              "feedback": "O servidor controla autorização e gravação, pois a entrada do cliente pode ser alterada."
+            },
+            {
+              "prompt": "A interface reutiliza uma resposta antiga após uma publicação. O que investigar primeiro?",
+              "options": [
+                "Política de cache e versão do recurso",
+                "Cor do botão",
+                "Nome do monitor"
+              ],
+              "answer": 0,
+              "feedback": "Cache e versionamento podem explicar uma cópia anterior do arquivo."
+            }
+          ]
+        },
+        {
+          "type": "study_check",
+          "id": "checagem-estudo",
+          "title": "Checklist de aprendizagem",
+          "required": true,
+          "prompts": [
+            "Consigo explicar o conceito central.",
+            "Consigo apontar uma fronteira e um risco.",
+            "Consigo propor um teste observável."
+          ]
+        },
+        {
+          "type": "reflection",
+          "id": "reflexao-projeto",
+          "title": "Caderno de aplicação",
+          "required": false,
+          "prompt": "Registre uma decisão de arquitetura, uma alternativa e uma evidência para verificar o comportamento."
+        },
+        {
+          "type": "book",
+          "id": "apostila-completa",
+          "title": "Apostila técnica da disciplina",
+          "required": false
+        },
+        {
+          "type": "audio",
+          "id": "sintese-audio",
+          "title": "Síntese em áudio e transcrição",
+          "required": false
+        },
+        {
+          "type": "references",
+          "id": "referencias",
+          "title": "Referências da disciplina",
+          "required": false
+        }
+      ]
+    },
+    {
+      "title": "AULA 8 - AFUNILANDO O JSF",
+      "subtitle": "JSF e projeto integrador",
+      "accent": "#256879",
+      "video": "https://pub-1371be77f091443ba1bcf8b5247fbc21.r2.dev/ProgramacaoWeb/ProgramacaoWebAula8.mp4",
+      "audio_summary": "Síntese da aula 8: Ciclo de vida, limites tecnológicos, integração, segurança e qualidade.",
+      "blocks": [
+        {
+          "type": "reading",
+          "id": "leitura-fundamentos",
+          "title": "Conceitos e explicação principal",
+          "start": 0,
+          "end": 1,
+          "required": true
+        },
+        {
+          "type": "video",
+          "id": "video-principal",
+          "title": "Videoaula 08 · AFUNILANDO O JSF",
+          "required": true
+        },
+        {
+          "type": "slides",
+          "id": "slides-perguntas",
+          "title": "Carrossel: perguntas para análise",
+          "required": false,
+          "frames": [
+            [
+              "Observe o contrato",
+              "Anote entrada, estado e resposta."
+            ],
+            [
+              "Localize a fronteira",
+              "Separe cliente, servidor e dados."
+            ],
+            [
+              "Teste uma exceção",
+              "Compare sucesso, negação e falha."
+            ],
+            [
+              "Registre evidência",
+              "Explique o comportamento observado."
+            ]
+          ]
+        },
+        {
+          "type": "quiz",
+          "id": "quiz-jsf",
+          "title": "Quiz: JSF e integração",
+          "required": true,
+          "track": true,
+          "questions": [
+            {
+              "prompt": "Qual etapa do ciclo JSF ocorre antes da ação de negócio?",
+              "options": [
+                "Persistência automática em todo caso",
+                "Publicação da página no Git",
+                "Conversão e validação dos valores submetidos",
+                "Criação do banco pelo navegador"
+              ],
+              "answer": 2,
+              "feedback": "Valores passam por conversão e validação antes da operação prosseguir."
+            },
+            {
+              "prompt": "O que deve ocorrer se a validação falhar?",
+              "options": [
+                "A aplicação deve salvar mesmo assim",
+                "O servidor deve ignorar o campo",
+                "O navegador deve receber segredo",
+                "A ação de negócio não deve prosseguir com valores inválidos"
+              ],
+              "answer": 3,
+              "feedback": "Falha de validação bloqueia o processamento da ação e informa correção."
+            },
+            {
+              "prompt": "Qual responsabilidade cabe ao bean de apresentação?",
+              "options": [
+                "Organizar estado e interação da tela",
+                "Substituir todas as regras de autorização",
+                "Guardar chave privada no componente",
+                "Controlar o banco diretamente no navegador"
+              ],
+              "answer": 0,
+              "feedback": "A apresentação pode organizar estado; regra e persistência ficam em camadas próprias."
+            }
+          ]
+        },
+        {
+          "type": "reading",
+          "id": "leitura-aplicacao",
+          "title": "Aplicação, limites e verificação",
+          "start": 1,
+          "end": 2,
+          "required": true
+        },
+        {
+          "type": "diagram",
+          "id": "mapa-web",
+          "title": "Mapa do fluxo Web",
+          "required": false,
+          "labels": [
+            "Navegador",
+            "HTTP",
+            "Aplicação",
+            "Dados"
+          ],
+          "descriptions": [
+            "Apresenta interface e inicia solicitação",
+            "Transporta método, rota, cabeçalhos e conteúdo",
+            "Valida acesso e aplica regras",
+            "Armazena ou consulta informação autorizada"
+          ]
+        },
+        {
+          "type": "slides",
+          "id": "slides-sintese",
+          "title": "Carrossel: síntese da unidade",
+          "required": false,
+          "frames": [
+            [
+              "Nomeie responsabilidades",
+              "Identifique a camada adequada."
+            ],
+            [
+              "Acompanhe o fluxo",
+              "Siga uma chamada até a resposta."
+            ],
+            [
+              "Revise o limite",
+              "Evite expor dado ou regra privada."
+            ],
+            [
+              "Compare alternativas",
+              "Escolha com base nos requisitos."
+            ]
+          ]
+        },
+        {
+          "type": "order",
+          "id": "projeto-integrador",
+          "title": "Ordene a verificação do projeto",
+          "required": true,
+          "track": true,
+          "steps": [
+            "Definir requisito e dados",
+            "Modelar rota e responsabilidades",
+            "Implementar validação e regra",
+            "Testar acesso e integração",
+            "Documentar evidências e limites"
+          ]
+        },
+        {
+          "type": "study_check",
+          "id": "checagem-estudo",
+          "title": "Checklist de aprendizagem",
+          "required": true,
+          "prompts": [
+            "Consigo explicar o conceito central.",
+            "Consigo apontar uma fronteira e um risco.",
+            "Consigo propor um teste observável."
+          ]
+        },
+        {
+          "type": "reflection",
+          "id": "reflexao-projeto",
+          "title": "Caderno de aplicação",
+          "required": false,
+          "prompt": "Registre uma decisão de arquitetura, uma alternativa e uma evidência para verificar o comportamento."
+        },
+        {
+          "type": "book",
+          "id": "apostila-completa",
+          "title": "Apostila técnica da disciplina",
+          "required": false
+        },
+        {
+          "type": "audio",
+          "id": "sintese-audio",
+          "title": "Síntese em áudio e transcrição",
+          "required": false
+        },
+        {
+          "type": "references",
+          "id": "referencias",
+          "title": "Referências da disciplina",
+          "required": false
+        }
+      ]
+    }
+  ]
+}

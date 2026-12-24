@@ -98,8 +98,8 @@
             {% elif block.type == 'book' %}
                 <div class="se-library">
                     <i class="fas fa-file-pdf" aria-hidden="true"></i>
-                    <div><b>{{ editorial.name }}</b><p>Livro integral · quatro unidades · referências bibliográficas</p></div>
-                    <a class="se-button" href="{{ url_for('editorial_book', disciplina_id=disciplina['id']) }}" target="_blank" rel="noopener noreferrer">Abrir PDF</a>
+                    <div><b>{{ editorial.name }}</b><p>Apostila integral · {{ editorial.units|length }} aulas · referências bibliográficas</p></div>
+                    <a class="se-button" href="{{ block.url or url_for('editorial_book', disciplina_id=disciplina['id']) }}" target="_blank" rel="noopener noreferrer">Abrir PDF</a>
                 </div>
             {% elif block.type == 'audio' %}
                 <div class="se-audio" data-text="{{ unit.audio_summary }}">

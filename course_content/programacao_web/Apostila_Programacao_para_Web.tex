@@ -1,0 +1,1057 @@
+\documentclass[11pt,oneside]{book}
+\usepackage[utf8]{inputenc}
+\pdfmapfile{+cm.map}
+\usepackage[a4paper,margin=2.3cm]{geometry}
+\usepackage{setspace}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue}
+\setstretch{1.3}
+\setlist{itemsep=2pt,topsep=4pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{POO | SIGEU}
+\fancyhead[R]{\leftmark}
+\fancyfoot[C]{\thepage}
+\setlength{\headheight}{15pt}
+\begin{document}
+\frontmatter
+\begin{titlepage}
+\centering
+\vspace*{2.5cm}
+{\Huge\bfseries Paradigmas de Programação I:\\[0.3cm] Programação Orientada a Objetos (POO)\par}
+\vspace{1.2cm}
+{\Large Apostila técnica e caderno de atividades\par}
+\vfill
+Instituto SIGEU\\
+Carga horária de referência: 80 horas\\
+Edição didática: dezembro de 2026
+\vspace*{1cm}
+\end{titlepage}
+\tableofcontents
+\mainmatter
+\chapter{AULA 1 - PROGRAMAÇÃO WEB - O ANTES E DEPOIS}
+\section{Arquitetura e evolução da Web}
+\noindent\textbf{Videoaula:} Aula 1.\par\medskip
+\subsection{Da página isolada ao sistema conectado}
+A programação para Web mudou quando documentos distribuídos passaram a ser usados como pontos de entrada para serviços e processos completos. No modelo inicial, o navegador solicitava um recurso identificado por uma URL e recebia uma representação que podia ser exibida sem manter uma conversa longa com o servidor. A evolução das redes, dos navegadores e dos servidores trouxe formulários, sessões, dados personalizados e aplicações que respondem ao estado de cada pessoa. Essa transição não apagou a Web de documentos: uma página de notícia, um catálogo e um painel financeiro continuam atendendo necessidades diferentes. O projeto começa ao reconhecer o que precisa ser publicado, quem inicia a interação, quais dados atravessam a rede e que resposta deve aparecer. O navegador interpreta HTML para estrutura, CSS para apresentação e JavaScript para comportamento; o servidor pode autenticar, aplicar regras e acessar dados. Uma requisição HTTP liga esses lados por meio de um método, um endereço, cabeçalhos e, quando necessário, um corpo. A resposta traz um código de estado, cabeçalhos e um conteúdo. Entender essa sequência ajuda a localizar falhas: uma tela vazia pode decorrer de marcação inválida, estilo, código no navegador, conexão, regra no servidor ou dado ausente. O desenvolvimento Web é, assim, a coordenação explícita de partes que evoluem em ritmos distintos. Na prática, desenhe a sequência em três caixas: navegador, servidor e armazenamento. Marque a fronteira em que cada dado entra e sai, depois indique quem pode mudar esse dado. Essa representação facilita conversar com pessoas de produto e localizar o primeiro ponto de falha sem confundir apresentação com regra.\par
+\subsection{Evolução, arquitetura e escolhas de solução}
+Uma aplicação Web atual pode reunir páginas estáticas, recursos em cache, serviços Java, APIs de terceiros e bancos de dados. A palavra "dinâmica" descreve respostas que dependem de dados ou contexto; não identifica uma tecnologia única nem exige que todo conteúdo seja produzido no servidor. Uma interface pode ser montada no navegador e consumir uma API, enquanto outras páginas podem ser renderizadas no servidor. Em ambos os casos, o contrato de comunicação continua importante. O endereço identifica o recurso, o método expressa a operação pretendida, o código de estado descreve o resultado e o formato de resposta estabelece como os dados serão interpretados. Ao desenhar uma solução, diferencie apresentação, regra de negócio, persistência e integração. Essa separação reduz o custo de mudanças: trocar a aparência não deveria alterar a política de acesso, e substituir um provedor de dados não deveria exigir reescrever todos os formulários. A evolução histórica também mostra limites. Mais JavaScript ou mais camadas não significam automaticamente uma solução melhor; cada dependência aumenta instalação, configuração, manutenção e superfície de falha. Um site informativo pode funcionar melhor com arquivos estáticos bem organizados; um sistema de matrícula, com autenticação, regras e persistência, tende a precisar de um servidor. Compare requisitos de atualização, disponibilidade, segurança, volume de dados e experiência de uso antes de escolher arquitetura. A decisão técnica deve responder ao problema observável e ser verificável por testes. Use como exercício a diferença entre abrir uma página de informação e solicitar uma alteração de matrícula. Registre quais recursos são públicos, quais exigem identidade e como a resposta deve informar sucesso ou recusa. A comparação transforma a história da Web em critério concreto para selecionar componentes.\par
+\section{Dinâmicas de aprendizagem}
+Percurso da aula: leitura orientada, carrossel de síntese, atividade interativa, checagem de estudo e reflexão aplicada. Use os materiais da unidade para registrar evidências e revisar suas decisões.\par
+\begin{enumerate}
+\item \textbf{Associe conceitos e responsabilidades}. Associe conceitos e responsabilidades
+\item \textbf{Cenário: escolha e diagnóstico}. Cenário: escolha e diagnóstico
+\end{enumerate}
+\section{Banco de questões da aula}
+\begin{enumerate}
+\item \textbf{Na arquitetura cliente-servidor, qual função cabe ao navegador?}
+\begin{enumerate}[label=\Alph*)]
+\item Solicitar recursos e apresentar a resposta
+\item Autorizar sozinho o acesso ao banco
+\item Substituir todos os serviços do servidor
+\item Guardar as chaves privadas da aplicação
+\end{enumerate}
+\textbf{Gabarito: }A. \emph{O navegador inicia solicitações e apresenta conteúdo; regras protegidas continuam no servidor.}
+\item \textbf{O que uma URL identifica no fluxo Web?}
+\begin{enumerate}[label=\Alph*)]
+\item O resultado de uma consulta SQL
+\item Um recurso e sua localização lógica
+\item A senha de quem navega
+\item A implementação interna do controlador
+\end{enumerate}
+\textbf{Gabarito: }B. \emph{A URL localiza um recurso; ela não concede autorização.}
+\item \textbf{Qual sequência descreve uma interação HTTP básica?}
+\begin{enumerate}[label=\Alph*)]
+\item Resposta do banco seguida de senha no navegador
+\item Compilação do CSS seguida de criação de conta
+\item Requisição do cliente seguida de resposta do servidor
+\item Execução do servidor sem comunicação
+\end{enumerate}
+\textbf{Gabarito: }C. \emph{O cliente envia uma requisição e o servidor devolve estado, cabeçalhos e conteúdo.}
+\item \textbf{O que significa dizer que uma aplicação produz resposta dinâmica?}
+\begin{enumerate}[label=\Alph*)]
+\item Ela não usa HTTP
+\item Toda página precisa ser escrita em Java
+\item O navegador passa a controlar a autorização
+\item A resposta pode depender de dados ou contexto
+\end{enumerate}
+\textbf{Gabarito: }D. \emph{Dinâmica descreve dependência de dados ou contexto, não uma tecnologia única.}
+\item \textbf{Qual responsabilidade pertence principalmente ao HTML?}
+\begin{enumerate}[label=\Alph*)]
+\item Estruturar o conteúdo e seus elementos
+\item Definir a regra de acesso ao banco
+\item Assinar tokens de autenticação
+\item Configurar a hospedagem do servidor
+\end{enumerate}
+\textbf{Gabarito: }A. \emph{HTML fornece estrutura semântica para o conteúdo.}
+\item \textbf{Qual combinação separa papéis do front-end?}
+\begin{enumerate}[label=\Alph*)]
+\item HTML autentica, CSS persiste e JavaScript hospeda
+\item HTML estrutura, CSS apresenta e JavaScript trata comportamento
+\item CSS envia SQL e JavaScript assina certificados
+\item JavaScript substitui protocolo e servidor
+\end{enumerate}
+\textbf{Gabarito: }B. \emph{Cada tecnologia tem um papel principal na interface; dados protegidos exigem serviço confiável.}
+\item \textbf{Por que separar apresentação, regra e persistência?}
+\begin{enumerate}[label=\Alph*)]
+\item Para obrigar toda tela a acessar diretamente o banco
+\item Para eliminar os testes da aplicação
+\item Para que mudanças em uma responsabilidade afetem menos as demais
+\item Para tornar todas as requisições idênticas
+\end{enumerate}
+\textbf{Gabarito: }C. \emph{Separação reduz acoplamento e torna mudanças e testes mais localizados.}
+\item \textbf{Qual é uma causa possível de uma tela vazia?}
+\begin{enumerate}[label=\Alph*)]
+\item Somente erro de cor no CSS
+\item Apenas o tamanho do monitor
+\item Sempre uma senha incorreta
+\item Falha de marcação, script, rede, servidor ou dado
+\end{enumerate}
+\textbf{Gabarito: }D. \emph{O diagnóstico precisa percorrer o fluxo completo, do navegador ao servidor e aos dados.}
+\item \textbf{Como avaliar se mais camadas melhoram uma aplicação?}
+\begin{enumerate}[label=\Alph*)]
+\item Comparando responsabilidades e custo de manutenção
+\item Assumindo que toda camada extra aumenta segurança
+\item Contando diretórios sem examinar o fluxo
+\item Removendo testes para acelerar o código
+\end{enumerate}
+\textbf{Gabarito: }A. \emph{Camadas só ajudam quando refletem responsabilidades e compensam seu custo.}
+\item \textbf{Qual princípio orienta a escolha entre página estática e sistema dinâmico?}
+\begin{enumerate}[label=\Alph*)]
+\item Usar sempre a tecnologia mais recente
+\item Escolher segundo dados, atualização, segurança e operação requeridos
+\item Colocar toda regra no navegador
+\item Evitar registrar requisitos
+\end{enumerate}
+\textbf{Gabarito: }B. \emph{A arquitetura deve atender às necessidades observáveis e verificáveis.}
+\end{enumerate}
+\chapter{AULA 2 - SITES ESTÁTICOS}
+\section{Sites estáticos}
+\noindent\textbf{Videoaula:} Aula 2.\par\medskip
+\subsection{Arquivos, recursos e entrega ao navegador}
+Um site estático é composto por recursos que podem ser enviados ao navegador sem executar uma regra de negócio individual no servidor para cada visitante. HTML descreve títulos, navegação, formulários e regiões de conteúdo; CSS controla layout, tipografia, contraste e adaptação a telas; imagens, fontes e arquivos JavaScript completam a experiência. "Estático" não significa sem interação: JavaScript pode validar um campo, abrir um menu ou filtrar itens já carregados. A distinção está no modo de produzir a resposta e no acesso a dados. Se um formulário precisa gravar pedidos, consultar informações privadas ou autorizar uma ação, o navegador não deve receber credenciais de banco nem ser tratado como autoridade. Um servidor ou serviço seguro precisa verificar a solicitação. Um arquivo HTML pode ser armazenado e entregue por uma CDN, e o navegador pode reutilizar cópias por cache. Essa entrega reduz o trabalho do servidor e pode acelerar páginas, desde que os cabeçalhos de cache e a versão dos arquivos estejam coerentes. A estrutura do projeto precisa deixar claros os pontos de entrada, as páginas, os estilos, os scripts e os recursos. Nomes previsíveis e caminhos relativos reduzem erros ao mover a aplicação entre ambientes. Formulários devem associar rótulos aos campos, informar erros sem depender apenas da cor e permitir navegação por teclado. O modelo estático é adequado para conteúdo institucional, documentação, portfólios e interfaces que consomem serviços externos controlados. Para revisar essa escolha, monte uma pequena página e inspecione a requisição no navegador. Identifique URL, método, estado e conteúdo, depois anote se o resultado depende de dados persistidos. Esse percurso aproxima os conceitos de arquitetura de um diagnóstico reproduzível.\par
+\subsection{Vantagens, limites e qualidade de sites estáticos}
+A simplicidade de publicação é uma vantagem concreta: arquivos podem ser revisados, versionados e distribuídos sem iniciar uma aplicação de servidor complexa. Como não há uma consulta a banco de dados em cada visualização, o site pode suportar muitas leituras com infraestrutura enxuta. O cache melhora a resposta, mas precisa respeitar atualizações. Se app.js muda e o navegador reaproveita uma cópia antiga, o comportamento pode divergir do HTML atual; nomes versionados ou políticas de cache com prazo adequado resolvem parte desse problema. A segurança também exige fronteiras claras. Código enviado ao navegador é público, mesmo quando está minificado, e chaves secretas não podem ser guardadas em JavaScript. A validação feita na interface ajuda a pessoa a corrigir dados, mas o servidor deve repetir as verificações antes de gravar ou autorizar. Para dados que mudam com frequência, o site estático pode consultar uma API e exibir carregamento, sucesso, lista vazia e falha de conexão. Esses estados precisam ser projetados, porque "não apareceu nada" não esclarece se o resultado está vazio ou se a solicitação falhou. SEO e acessibilidade também fazem parte da qualidade: título descritivo, hierarquia de cabeçalhos, texto alternativo, contraste e links compreensíveis servem tanto às pessoas quanto a mecanismos de busca. A escolha entre estático e dinâmico pode ser híbrida. Uma documentação pode ficar em arquivos estáticos e buscar uma busca indexada; uma área autenticada pode usar serviços separados. O critério é manter cada responsabilidade na fronteira apropriada. Considere também o ciclo de manutenção: publicação, cache, atualização, falha e retorno ao serviço. Uma arquitetura pode ser simples no primeiro dia e cara na primeira mudança. Documentar as razões da escolha ajuda a equipe futura a distinguir uma limitação deliberada de uma dependência esquecida.\par
+\section{Dinâmicas de aprendizagem}
+Percurso da aula: leitura orientada, carrossel de síntese, atividade interativa, checagem de estudo e reflexão aplicada. Use os materiais da unidade para registrar evidências e revisar suas decisões.\par
+\begin{enumerate}
+\item \textbf{Classifique a responsabilidade do recurso}. Classifique a responsabilidade do recurso
+\item \textbf{Laboratório: política de cache}. Laboratório: política de cache
+\end{enumerate}
+\section{Banco de questões da aula}
+\begin{enumerate}
+\item \textbf{O que caracteriza principalmente um site estático?}
+\begin{enumerate}[label=\Alph*)]
+\item Ele não pode conter JavaScript
+\item Ele não pode usar CSS
+\item Recursos são entregues sem regra de negócio individual por visita
+\item Toda página exige banco relacional
+\end{enumerate}
+\textbf{Gabarito: }C. \emph{Estático descreve a produção e entrega da resposta, não a ausência de interação.}
+\item \textbf{Uma página estática pode responder a um clique?}
+\begin{enumerate}[label=\Alph*)]
+\item Não, toda interação exige banco
+\item Só se o HTML for recompilado
+\item Somente com autenticação JWT
+\item Sim, JavaScript pode alterar a interface no navegador
+\end{enumerate}
+\textbf{Gabarito: }D. \emph{Interação local pode ocorrer sem uma operação de servidor.}
+\item \textbf{Onde devem ficar credenciais privadas usadas para gravar dados?}
+\begin{enumerate}[label=\Alph*)]
+\item Em configuração protegida do servidor
+\item No arquivo JavaScript enviado ao navegador
+\item Em um atributo HTML oculto
+\item Em um comentário minificado
+\end{enumerate}
+\textbf{Gabarito: }A. \emph{O código enviado ao navegador pode ser inspecionado; segredos precisam ficar no servidor.}
+\item \textbf{Que risco surge quando um arquivo atualizado continua em cache antigo?}
+\begin{enumerate}[label=\Alph*)]
+\item O servidor passa a autenticar cada imagem
+\item O navegador combina versões incompatíveis
+\item O HTML deixa de ser texto
+\item O método HTTP muda sozinho
+\end{enumerate}
+\textbf{Gabarito: }B. \emph{Versionar recursos ou ajustar cache reduz a divergência entre versões.}
+\item \textbf{Qual prática melhora acessibilidade de um campo?}
+\begin{enumerate}[label=\Alph*)]
+\item Indicar erro somente por cor
+\item Remover foco de teclado
+\item Associar um rótulo legível ao controle
+\item Usar texto alternativo vazio para toda imagem
+\end{enumerate}
+\textbf{Gabarito: }C. \emph{Rótulos e sinais acessíveis ajudam pessoas a identificar e operar controles.}
+\item \textbf{Qual benefício uma CDN pode oferecer a arquivos estáticos?}
+\begin{enumerate}[label=\Alph*)]
+\item Executar autorização de negócio no navegador
+\item Substituir testes de formulário
+\item Converter senha em assinatura
+\item Distribuir recursos e reduzir distância de entrega
+\end{enumerate}
+\textbf{Gabarito: }D. \emph{Uma rede de distribuição pode servir cópias próximas ao público.}
+\item \textbf{Por que validar um formulário também no servidor?}
+\begin{enumerate}[label=\Alph*)]
+\item Porque dados enviados pelo navegador podem ser alterados
+\item Porque CSS não aceita campos
+\item Porque HTML não possui formulários
+\item Porque GET não pode transportar endereço
+\end{enumerate}
+\textbf{Gabarito: }A. \emph{A interface melhora a experiência; a validação no servidor protege a regra.}
+\item \textbf{Quando o cache de um arquivo deve mudar?}
+\begin{enumerate}[label=\Alph*)]
+\item A cada clique sem critério
+\item Quando a política e a versão do conteúdo justificarem
+\item Somente quando a senha expirar
+\item Nunca, mesmo após uma publicação
+\end{enumerate}
+\textbf{Gabarito: }B. \emph{Cache precisa equilibrar reutilização e atualização correta.}
+\item \textbf{Qual desenho híbrido é possível?}
+\begin{enumerate}[label=\Alph*)]
+\item Página estática gravando direto no banco
+\item CSS enviando requisição autenticada por conta própria
+\item Arquivos estáticos consumindo uma API controlada
+\item Servidor sem contratos de resposta
+\end{enumerate}
+\textbf{Gabarito: }C. \emph{Uma interface estática pode buscar dados de um serviço com regras apropriadas.}
+\item \textbf{Quando uma operação de persistência precisa de serviço seguro?}
+\begin{enumerate}[label=\Alph*)]
+\item Quando o título usa HTML
+\item Quando o CSS tem uma media query
+\item Quando a imagem é comprimida
+\item Quando dados precisam ser gravados ou autorizados
+\end{enumerate}
+\textbf{Gabarito: }D. \emph{O servidor controla gravação e autorização; o cliente não é autoridade.}
+\end{enumerate}
+\chapter{AULA 3 - APLICAÇÕES WEB DINÂMICAS}
+\section{Aplicações dinâmicas}
+\noindent\textbf{Videoaula:} Aula 3.\par\medskip
+\subsection{Requisições, dados e comportamento variável}
+Uma aplicação dinâmica produz ou organiza respostas com base em informações, operações e contexto. A pessoa envia uma requisição pelo navegador; um controlador recebe a operação, verifica dados, chama uma regra de aplicação e obtém um resultado. O sistema pode consultar banco de dados, integrar uma API ou calcular um valor antes de devolver HTML ou JSON. Uma resposta não precisa ser uma página inteira: em uma arquitetura de interface e API, o servidor retorna dados estruturados, e o navegador atualiza uma região. O fluxo precisa tratar ao menos quatro condições: a solicitação ainda está carregando, foi concluída com dados, terminou sem resultados ou falhou. Usar apenas o resultado feliz torna o sistema frágil diante de rede lenta, sessão expirada e entrada inválida. JavaScript pode usar fetch para chamar uma API, mas a interface deve verificar o código HTTP e interpretar o corpo de acordo com o contrato. No servidor, o método da rota deve corresponder à operação. Uma leitura costuma usar GET; criação, POST; atualização, PUT ou PATCH; remoção, DELETE. A escolha não substitui a autorização: conhecer uma URL não concede acesso. As regras devem verificar quem solicita, que recurso está sendo alterado e se os dados respeitam invariantes. Dados de entrada são texto não confiável, ainda que tenham sido digitados em uma tela desenvolvida pela mesma equipe. A validação de tipo, tamanho, formato e relação entre campos acontece no servidor antes da persistência. A arquitetura dinâmica transforma o HTTP em uma fronteira de contrato entre navegador e aplicação. Uma atividade útil é publicar uma página com navegação e formulário acessível, sem incluir segredos no pacote. Depois, verifique os arquivos que chegam ao navegador e procure qualquer dado que deveria permanecer privado. Essa revisão concretiza a fronteira entre apresentação pública e operação autorizada.\par
+\subsection{Ambiente, organização e integração}
+O projeto dinâmico precisa de ambientes previsíveis. O ambiente local reúne linguagem, dependências, configurações, banco de desenvolvimento e comandos para executar e testar. O ambiente de produção deve usar configuração própria e credenciais protegidas. Separar valores por ambiente evita que uma aplicação publicada aponte para dados de teste ou que um segredo seja incluído no repositório. A organização do código pode separar rotas, controladores, serviços, entidades, repositórios e configuração. Essa divisão deve refletir responsabilidades reais; criar muitas camadas vazias apenas desloca complexidade. Em Java, uma rota pode receber uma requisição, um serviço aplica a regra e um repositório consulta dados. O resultado passa por um formato de resposta consistente, com estado HTTP adequado e mensagens que não revelem detalhes internos. APIs externas adicionam problemas de disponibilidade, limite de requisições e formatos que podem mudar. Um adaptador isola o formato do fornecedor e facilita testes quando a rede está indisponível. O navegador também não deve ser presumido como confiável: dados da interface podem ser alterados antes de chegar ao servidor. O servidor controla autenticação, autorização e persistência. A integração fica mais clara quando se registra o contrato: método, rota, campos, formatos, códigos de resposta e regras de erro. Ferramentas do navegador ajudam a inspecionar a aba de rede, verificar cabeçalhos e identificar respostas; logs do servidor ajudam a observar o processamento sem guardar senhas ou dados sensíveis. Um diagnóstico percorre a chamada inteira, do evento de interface ao resultado guardado ou devolvido. Teste também telas pequenas, foco por teclado e mensagens de erro com um leitor de tela quando disponível. O conteúdo pode ser servido rapidamente e ainda falhar para parte do público. Qualidade combina entrega, compreensão, operação e possibilidade de corrigir a interface sem alterar regras do servidor.\par
+\section{Dinâmicas de aprendizagem}
+Percurso da aula: leitura orientada, carrossel de síntese, atividade interativa, checagem de estudo e reflexão aplicada. Use os materiais da unidade para registrar evidências e revisar suas decisões.\par
+\begin{enumerate}
+\item \textbf{Ordene o diagnóstico de uma chamada}. Ordene o diagnóstico de uma chamada
+\item \textbf{Cenário: API indisponível}. Cenário: API indisponível
+\end{enumerate}
+\section{Banco de questões da aula}
+\begin{enumerate}
+\item \textbf{Qual é um papel comum do servidor em aplicação dinâmica?}
+\begin{enumerate}[label=\Alph*)]
+\item Aplicar regras e consultar dados protegidos
+\item Escolher a resolução do monitor
+\item Executar somente animações CSS
+\item Definir o teclado do usuário
+\end{enumerate}
+\textbf{Gabarito: }A. \emph{O servidor aplica políticas e pode acessar persistência com credenciais protegidas.}
+\item \textbf{Qual resposta costuma indicar dado de entrada inválido?}
+\begin{enumerate}[label=\Alph*)]
+\item 201 Created
+\item 400 Bad Request
+\item 204 No Content
+\item 304 Not Modified
+\end{enumerate}
+\textbf{Gabarito: }B. \emph{400 comunica que a solicitação não atende ao formato ou às regras esperadas.}
+\item \textbf{Qual método costuma representar uma leitura sem alterar estado?}
+\begin{enumerate}[label=\Alph*)]
+\item POST
+\item PATCH
+\item GET
+\item DELETE
+\end{enumerate}
+\textbf{Gabarito: }C. \emph{GET é empregado para obter representações sem solicitar alteração do recurso.}
+\item \textbf{Qual diferença separa 401 e 403?}
+\begin{enumerate}[label=\Alph*)]
+\item 401 significa recurso criado; 403, cache válido
+\item Ambos significam banco indisponível
+\item 403 sempre significa dado malformado
+\item 401 trata autenticação ausente ou inválida; 403, permissão negada
+\end{enumerate}
+\textbf{Gabarito: }D. \emph{A aplicação distingue identidade não reconhecida de agente sem autorização.}
+\item \textbf{Por que repetir validações no servidor?}
+\begin{enumerate}[label=\Alph*)]
+\item Para impedir entrada adulterada de chegar à regra ou persistência
+\item Para esconder os campos do HTML
+\item Para evitar respostas HTTP
+\item Para tornar a interface lenta
+\end{enumerate}
+\textbf{Gabarito: }A. \emph{O servidor não confia na forma como os dados foram produzidos no cliente.}
+\item \textbf{O que uma resposta JSON oferece?}
+\begin{enumerate}[label=\Alph*)]
+\item Um formato que substitui autenticação
+\item Dados estruturados que o cliente interpreta segundo contrato
+\item Uma conexão direta com o banco
+\item Um arquivo CSS executável
+\end{enumerate}
+\textbf{Gabarito: }B. \emph{JSON representa dados; códigos, cabeçalhos e regras continuam necessários.}
+\item \textbf{Que estado da interface deve ser previsto além de sucesso?}
+\begin{enumerate}[label=\Alph*)]
+\item Somente animação de abertura
+\item Apenas a cor do botão
+\item Carregamento, vazio e falha
+\item Somente o estado de produção
+\end{enumerate}
+\textbf{Gabarito: }C. \emph{Uma interface deve diferenciar espera, ausência de dados e erro.}
+\item \textbf{Como tratar falha de uma API externa?}
+\begin{enumerate}[label=\Alph*)]
+\item Exibir toda a resposta secreta ao usuário
+\item Gravar qualquer resposta como válida
+\item Ignorar o código HTTP
+\item Isolar integração e comunicar indisponibilidade de forma controlada
+\end{enumerate}
+\textbf{Gabarito: }D. \emph{Um adaptador e tratamento explícito limitam propagação da falha.}
+\item \textbf{Que informação ajuda a depurar uma chamada?}
+\begin{enumerate}[label=\Alph*)]
+\item Método, rota, cabeçalhos e status da resposta
+\item Somente o nome do botão
+\item A cor de fundo da página
+\item O tamanho do monitor
+\end{enumerate}
+\textbf{Gabarito: }A. \emph{A inspeção HTTP liga comportamento da interface à resposta do serviço.}
+\item \textbf{Por que separar configuração local e de produção?}
+\begin{enumerate}[label=\Alph*)]
+\item Para mudar o protocolo sem avisar
+\item Para evitar publicar credenciais ou apontar ao ambiente errado
+\item Para remover o controle de versão
+\item Para tornar métodos HTTP privados
+\end{enumerate}
+\textbf{Gabarito: }B. \emph{Configuração por ambiente reduz risco de segredos e conexões incorretas.}
+\end{enumerate}
+\chapter{AULA 4 - FRAMEWORKS I: APRESENTAÇÃO}
+\section{Frameworks e arquitetura MVC}
+\noindent\textbf{Videoaula:} Aula 4.\par\medskip
+\subsection{O que um framework organiza}
+Um framework oferece uma estrutura que orienta a criação de aplicações e chama componentes do projeto em pontos previstos. Uma biblioteca costuma ser chamada pelo código que a utiliza; em um framework, o fluxo pode ser invertido: o framework recebe uma requisição, seleciona uma rota, instancia componentes e coordena a resposta. Essa inversão de controle torna convenções e configuração especialmente importantes. O desenvolvedor precisa saber onde ficam controladores, serviços, recursos estáticos, modelos, arquivos de configuração e dependências. Em Java, ferramentas de build resolvem bibliotecas e compilam o projeto; versões incompatíveis podem causar erros antes mesmo de a primeira rota funcionar. Spring Boot simplifica a inicialização de aplicações do ecossistema Spring e oferece convenções para servidores, configuração e componentes. Isso não elimina HTTP, Java ou arquitetura: a aplicação continua precisando de rotas, regras, validação, segurança e persistência bem definidas. O padrão MVC organiza a colaboração entre entrada/controle, modelo e apresentação, mas os nomes concretos variam entre tecnologias. Uma tela não deve carregar a responsabilidade de decidir políticas de negócio, e uma entidade de dados não precisa conhecer detalhes de uma página. Frameworks também trazem custos: atualizar dependências, compreender o ciclo de vida, revisar configuração e depurar decisões automáticas. Por isso, a primeira aula sobre frameworks deve ensinar a localizar convenções e seguir o caminho de uma requisição, não decorar uma lista de anotações. Um projeto pequeno e observável ajuda a distinguir o que é fornecido pela plataforma e o que a equipe implementa. Em uma entrega real, registre o nome do recurso, a política de cache e o procedimento de invalidação. Compare o comportamento antes e depois de alterar um script. Essa evidência mostra se o navegador recebeu a versão esperada e evita atribuir a um erro de código aquilo que veio de uma cópia antiga.\par
+\subsection{Spring Boot, MVC e tecnologias com propósitos distintos}
+Spring Boot e JavaServer Faces (JSF) podem aparecer em uma trilha de programação Web, mas não são o mesmo framework nem resolvem o problema da mesma maneira. Spring Boot é uma forma de estruturar e iniciar aplicações baseadas no ecossistema Spring, com forte uso de componentes e configuração; Spring MVC organiza o tratamento de requisições e respostas no servidor. JSF é um framework orientado a componentes para interfaces Web Java, com ciclo de vida de componentes, eventos, expressões e validação de campos. A disciplina usa os vídeos sobre frameworks, Action-Based, Component-Based e JSF para comparar modelos de interação, enquanto mantém o percurso de implementação do plano de ensino em Java e Spring Boot. Essa distinção evita misturar uma arquitetura de apresentação com uma plataforma de serviços. Action-based descreve uma organização em torno de ações/requisições: uma chamada chega a uma operação, a aplicação processa o pedido e retorna uma resposta. Component-based organiza a interface como componentes com estado e comportamento, frequentemente com eventos e ciclo de vida próprios. Essas categorias ajudam a comparar como o desenvolvedor expressa interações; não significam que um aplicativo baseado em componentes deixe de usar HTTP. Ao estudar qualquer framework, procure o limite entre entrada, validação, regra e saída; observe o ciclo de requisição e confira que parte do estado fica no navegador ou no servidor. O vocabulário é útil quando descreve um comportamento concreto e não substitui a leitura da documentação da tecnologia usada no projeto. Um site informativo pode continuar estático mesmo quando há busca ou navegação interativa. A equipe precisa registrar quais ações ficam no cliente e quais dependem de serviço. Esse mapa protege a arquitetura contra a exposição de credenciais e orienta o momento em que uma operação deve sair do navegador.\par
+\section{Dinâmicas de aprendizagem}
+Percurso da aula: leitura orientada, carrossel de síntese, atividade interativa, checagem de estudo e reflexão aplicada. Use os materiais da unidade para registrar evidências e revisar suas decisões.\par
+\begin{enumerate}
+\item \textbf{Compare os papéis das tecnologias}. Compare os papéis das tecnologias
+\item \textbf{Classifique responsabilidades da arquitetura}. Classifique responsabilidades da arquitetura
+\end{enumerate}
+\section{Banco de questões da aula}
+\begin{enumerate}
+\item \textbf{Qual é uma diferença entre biblioteca e framework?}
+\begin{enumerate}[label=\Alph*)]
+\item Biblioteca sempre precisa de banco
+\item Framework não tem dependências
+\item O framework pode controlar o fluxo e chamar componentes do projeto
+\item Biblioteca substitui HTTP
+\end{enumerate}
+\textbf{Gabarito: }C. \emph{Framework costuma coordenar o fluxo e invocar código em pontos previstos.}
+\item \textbf{O que Spring Boot ajuda a simplificar?}
+\begin{enumerate}[label=\Alph*)]
+\item A criação de URLs no navegador
+\item O desenho de todos os requisitos automaticamente
+\item A eliminação de Java
+\item Inicialização e configuração de aplicações do ecossistema Spring
+\end{enumerate}
+\textbf{Gabarito: }D. \emph{Spring Boot fornece convenções e suporte à inicialização, mas não substitui projeto.}
+\item \textbf{Qual responsabilidade pertence ao controlador em MVC?}
+\begin{enumerate}[label=\Alph*)]
+\item Receber e traduzir a requisição para a aplicação
+\item Guardar todas as senhas em HTML
+\item Executar toda consulta e regra em uma tela
+\item Substituir o modelo e a persistência
+\end{enumerate}
+\textbf{Gabarito: }A. \emph{O controlador faz a ponte com a entrada; regras podem viver em serviços.}
+\item \textbf{O que ferramentas de build ajudam a fazer?}
+\begin{enumerate}[label=\Alph*)]
+\item Autorizar usuários finais
+\item Resolver dependências e compilar o projeto
+\item Criar conteúdo de banco sem regras
+\item Definir os códigos de estado automaticamente em todo caso
+\end{enumerate}
+\textbf{Gabarito: }B. \emph{Build gerencia dependências e etapas de compilação.}
+\item \textbf{Por que uma dependência incompatível causa falha?}
+\begin{enumerate}[label=\Alph*)]
+\item HTML deixa de estruturar campos
+\item O navegador ignora toda URL
+\item Componentes podem exigir versões ou contratos diferentes
+\item HTTP transforma GET em POST
+\end{enumerate}
+\textbf{Gabarito: }C. \emph{Versões precisam ser compatíveis com a plataforma e entre si.}
+\item \textbf{Qual descrição diferencia JSF de Spring Boot?}
+\begin{enumerate}[label=\Alph*)]
+\item São nomes do mesmo produto
+\item JSF é um banco de dados
+\item Spring Boot é um protocolo HTTP
+\item JSF foca interfaces Java por componentes; Spring Boot estrutura aplicações Spring
+\end{enumerate}
+\textbf{Gabarito: }D. \emph{As tecnologias ocupam papéis diferentes e não devem ser tratadas como sinônimos.}
+\item \textbf{O que significa action-based em uma comparação de interface?}
+\begin{enumerate}[label=\Alph*)]
+\item Organizar interações em torno de ações ou requisições
+\item Eliminar eventos e requisições
+\item Armazenar toda interface no banco
+\item Usar somente componentes visuais
+\end{enumerate}
+\textbf{Gabarito: }A. \emph{A abordagem destaca operações explícitas iniciadas por solicitações.}
+\item \textbf{O que observar primeiro ao estudar um framework?}
+\begin{enumerate}[label=\Alph*)]
+\item Quantidade de anotações decoradas
+\item Caminho da requisição e fronteira entre responsabilidades
+\item Número de pastas vazias
+\item Cor dos arquivos na IDE
+\end{enumerate}
+\textbf{Gabarito: }B. \emph{Seguir o fluxo explica convenções e responsabilidades melhor que memorizar nomes.}
+\item \textbf{Qual responsabilidade não deve ser delegada automaticamente ao framework?}
+\begin{enumerate}[label=\Alph*)]
+\item Roteamento configurado
+\item Serialização prevista
+\item Decidir toda política de negócio sem requisitos
+\item Inicialização do servidor
+\end{enumerate}
+\textbf{Gabarito: }C. \emph{A equipe ainda precisa definir regras e permissões segundo o domínio.}
+\item \textbf{Por que revisar a configuração padrão?}
+\begin{enumerate}[label=\Alph*)]
+\item Todo default é malicioso
+\item Configuração só afeta CSS
+\item Frameworks não têm estado
+\item Defaults podem não atender aos requisitos de segurança ou operação
+\end{enumerate}
+\textbf{Gabarito: }D. \emph{Entender defaults é necessário para ajustar comportamento com segurança.}
+\end{enumerate}
+\chapter{AULA 5 - FRAMEWORKS II: DOS BENEFÍCIOS}
+\section{Benefícios e custos de frameworks}
+\noindent\textbf{Videoaula:} Aula 5.\par\medskip
+\subsection{Reutilização, convenções e produtividade verificável}
+Frameworks podem reduzir trabalho repetido ao fornecer roteamento, injeção de dependências, serialização, validação, integração de testes e configuração. Uma convenção bem escolhida ajuda diferentes profissionais a encontrar componentes e revisar código. Um starter do Spring Boot, por exemplo, reúne dependências compatíveis para um propósito e permite que uma aplicação comece com menos configuração manual. O ganho aparece quando a equipe consegue explicar o fluxo, atualizar versões e testar o comportamento. Copiar uma estrutura sem entender suas dependências não é produtividade duradoura. A aplicação deve possuir responsabilidades claras: controlador adapta HTTP, serviço organiza a regra e repositório trata a persistência, quando esses limites forem úteis. Injeção de dependências torna colaboradores explícitos e facilita substituir um serviço real por um dublê em teste. Validação centralizada pode padronizar mensagens e impedir que objetos inválidos avancem. Uma configuração externa permite mudar endereço de serviço ou perfil sem editar o código, mas segredos exigem armazenamento apropriado. Frameworks também oferecem filtros e mecanismos de autenticação; habilitá-los não garante autorização correta em cada operação. Para registrar os benefícios, observe tempo para criar uma rota, repetição removida, qualidade dos testes, clareza das mensagens de erro e custo de atualização. Compare um caso simples sem framework e outro com framework, mantendo a mesma regra. A comparação evita atribuir ao framework um ganho que veio apenas de uma implementação mais organizada. Uma tabela de contrato pode listar rota, método, campos obrigatórios, status esperado e mensagem de erro. Inclua casos de rede lenta e sessão expirada. Assim, o comportamento variável não fica implícito em um único caminho feliz, e cada componente pode tratar a resposta sem adivinhar o que ocorreu.\par
+\subsection{Custos, segurança e decisão de adoção}
+A produtividade precisa incluir manutenção, testes, configuração e risco operacional. Uma dependência desatualizada pode exigir migração; uma abstração excessiva pode dificultar o diagnóstico; uma configuração insegura pode publicar dados ou aceitar uma operação que deveria estar bloqueada. Autenticação identifica uma pessoa ou serviço; autorização decide se esse agente pode agir sobre um recurso. JWT é um formato de token assinado, não um mecanismo mágico de confidencialidade: o conteúdo pode ser lido por quem possui o token, a assinatura ajuda a detectar alterações e a aplicação ainda precisa verificar validade, emissor, público e permissões. Tokens devem ter duração e proteção compatíveis com o risco, não ficar em logs ou em código-fonte. Em uma aplicação Spring Boot, filtros e componentes de segurança podem validar a requisição, mas as regras de acesso devem refletir o domínio. Os benefícios do framework são mais fortes quando a equipe compreende os defaults e consegue substituí-los de modo documentado. Antes de adotar um recurso, pergunte se reduz trabalho repetido ou se apenas adiciona uma dependência. Depois, teste o comportamento esperado e um caso de negação. Um sistema com várias camadas não é automaticamente mais seguro; segurança vem de validações consistentes, permissões mínimas, tratamento de erro e segredos fora dos arquivos versionados. A escolha adequada também considera equipe, prazo, suporte, licença, requisitos de hospedagem e facilidade de observabilidade. Um framework é uma decisão de arquitetura que precisa continuar justificável quando o primeiro protótipo deixa de ser suficiente. Para cada ambiente, documente de onde vêm as configurações e quem pode alterá-las. Execute o projeto local com dados de teste, depois confira que o ambiente publicado usa credenciais próprias. Essa verificação reduz erros de implantação e impede que diagnósticos sejam feitos diretamente sobre dados que não pertencem ao ambiente de desenvolvimento.\par
+\section{Dinâmicas de aprendizagem}
+Percurso da aula: leitura orientada, carrossel de síntese, atividade interativa, checagem de estudo e reflexão aplicada. Use os materiais da unidade para registrar evidências e revisar suas decisões.\par
+\begin{enumerate}
+\item \textbf{Quiz: benefícios, segurança e custos}. Quiz: benefícios, segurança e custos
+\item \textbf{Ordene a verificação de um token}. Ordene a verificação de um token
+\end{enumerate}
+\section{Banco de questões da aula}
+\begin{enumerate}
+\item \textbf{Como injeção de dependências ajuda a testar um serviço?}
+\begin{enumerate}[label=\Alph*)]
+\item Permite fornecer colaborador controlado ou substituto
+\item Exige acesso à produção
+\item Move a regra para CSS
+\item Impede qualquer teste unitário
+\end{enumerate}
+\textbf{Gabarito: }A. \emph{A dependência explícita pode ser substituída por dublê durante o teste.}
+\item \textbf{Qual é uma medida concreta de produtividade do framework?}
+\begin{enumerate}[label=\Alph*)]
+\item Quantidade de dependências adicionadas
+\item Tempo de implementar e testar uma rota com repetição reduzida
+\item Número de telas sem critérios
+\item Tamanho do repositório
+\end{enumerate}
+\textbf{Gabarito: }B. \emph{O ganho precisa ser medido contra uma regra equivalente e com manutenção incluída.}
+\item \textbf{JWT garante que o conteúdo do token seja secreto?}
+\begin{enumerate}[label=\Alph*)]
+\item Sim, todo JWT usa criptografia de ponta a ponta
+\item Somente quando guardado no HTML
+\item Não; a assinatura não torna o conteúdo confidencial
+\item Sim, se o token for longo
+\end{enumerate}
+\textbf{Gabarito: }C. \emph{A assinatura ajuda a detectar alteração; o conteúdo pode ser legível.}
+\item \textbf{O que diferencia autenticação de autorização?}
+\begin{enumerate}[label=\Alph*)]
+\item Autorização cria senha; autenticação cria banco
+\item Ambas significam cache
+\item Autenticação valida CSS
+\item Autenticação verifica identidade; autorização verifica permissão
+\end{enumerate}
+\textbf{Gabarito: }D. \emph{Identidade e permissão são verificações relacionadas, porém distintas.}
+\item \textbf{Onde guardar o segredo de assinatura de tokens?}
+\begin{enumerate}[label=\Alph*)]
+\item Em configuração protegida fora do código versionado
+\item Em um script público
+\item Em um comentário da interface
+\item Em uma resposta JSON visível
+\end{enumerate}
+\textbf{Gabarito: }A. \emph{Segredos devem ficar fora dos artefatos distribuídos ao navegador e do Git.}
+\item \textbf{Qual conjunto avalia melhor um framework?}
+\begin{enumerate}[label=\Alph*)]
+\item Somente velocidade do primeiro protótipo
+\item Benefício, dependências, testes, atualização e observabilidade
+\item Apenas aparência da documentação
+\item Número de anotações
+\end{enumerate}
+\textbf{Gabarito: }B. \emph{Adoção é decisão de ciclo de vida, não só de início.}
+\item \textbf{O que um starter pode fornecer?}
+\begin{enumerate}[label=\Alph*)]
+\item A regra de negócio completa da empresa
+\item Permissão irrestrita para todos
+\item Conjunto de dependências compatíveis para uma finalidade
+\item Dados reais de produção
+\end{enumerate}
+\textbf{Gabarito: }C. \emph{Starters simplificam conjunto inicial, mas o projeto define regras.}
+\item \textbf{Qual risco uma abstração excessiva pode trazer?}
+\begin{enumerate}[label=\Alph*)]
+\item Eliminar necessidade de configuração
+\item Aumentar contraste da página
+\item Corrigir automaticamente a autorização
+\item Dificultar localizar causa de falha e entender o fluxo
+\end{enumerate}
+\textbf{Gabarito: }D. \emph{Mais abstrações podem esconder comportamento e custo operacional.}
+\item \textbf{Como validar uma integração de segurança?}
+\begin{enumerate}[label=\Alph*)]
+\item Testar uma operação permitida e outra negada
+\item Testar apenas a tela inicial
+\item Esconder o endpoint
+\item Remover a identidade do usuário
+\end{enumerate}
+\textbf{Gabarito: }A. \emph{O caso de negação comprova que permissão é aplicada no servidor.}
+\item \textbf{Por que avaliar custo de atualização?}
+\begin{enumerate}[label=\Alph*)]
+\item Frameworks nunca recebem correções
+\item Dependências e versões mudam durante a vida da aplicação
+\item Atualização altera a URL do site
+\item Testes impedem mudanças
+\end{enumerate}
+\textbf{Gabarito: }B. \emph{Manutenção e migração fazem parte do custo total de adoção.}
+\end{enumerate}
+\chapter{AULA 6 - ACTION-BASED}
+\section{Action-Based}
+\noindent\textbf{Videoaula:} Aula 6.\par\medskip
+\subsection{Ações, requisições e fronteiras de responsabilidade}
+Em uma organização action-based, a aplicação apresenta operações identificáveis que respondem a uma solicitação: consultar um pedido, cadastrar um usuário, confirmar uma reserva ou atualizar um perfil. No servidor, o HTTP entrega método, rota, cabeçalhos e, às vezes, um corpo; o roteador direciona a chamada para um controlador ou ação; a camada de aplicação verifica dados e permissões; a resposta comunica resultado. Um controlador deve traduzir protocolo e não concentrar todas as regras do domínio. Se ele cria um objeto, valida dez condições, monta SQL e formata HTML na mesma função, torna difícil testar e reutilizar cada parte. Em Spring MVC, mapeamentos de rota associam métodos Java a operações HTTP. Os nomes e anotações são detalhes de implementação; a pergunta de projeto continua: qual recurso a rota representa, que método descreve a operação e quais respostas são possíveis? Uma requisição de criação pode retornar 201 quando o recurso foi criado; um dado inválido pode gerar 400; a ausência de sessão, 401; uma pessoa autenticada sem permissão, 403; e um recurso inexistente, 404. Não use 200 para toda situação, porque clientes e ferramentas dependem dos códigos para tomar decisões. Uma ação também precisa de idempotência quando repetição é possível. Se o navegador reenviar uma chamada por demora, o servidor deve evitar cobrar duas vezes ou duplicar um registro sem intenção. A arquitetura orientada a ações favorece APIs explícitas, testes por rota e depuração do caminho de entrada até a resposta. No exercício, registre três classes de decisão: o que o framework fornece, o que a aplicação implementa e o que permanece responsabilidade da equipe. Em seguida, acompanhe uma chamada pelo código até a resposta. Esse mapa ajuda iniciantes a usar convenções sem confundir automação com compreensão do comportamento.\par
+\subsection{Formulários, estado e testes do fluxo}
+Formulários conectam a intenção da pessoa a uma operação. Cada campo precisa de nome, tipo e validação legíveis; a interface pode apontar erro cedo, mas o servidor repete as regras e constrói mensagens adequadas. A sessão do navegador pode expirar enquanto a pessoa preenche a tela, então a aplicação precisa responder com clareza e evitar perda de trabalho quando possível. Em APIs REST, o cliente pode enviar JSON a uma rota e receber uma representação atualizada. A resposta precisa indicar quando um dado foi salvo, quando há conflito e quando uma dependência externa não respondeu. Um controlador recebe a requisição; um serviço cuida da política, como calcular total e verificar limite; o repositório acessa banco; um DTO limita o formato público da comunicação. Essa separação evita expor campos internos como flags administrativas. O fluxo pode ser testado por camadas: teste unitário para regra, teste de controlador para códigos e validação, teste de integração para banco e chamada completa para a experiência do navegador. Um bom caso inclui sucesso, entrada inválida, ausência de autorização e repetição da chamada. A observabilidade auxilia a encontrar a etapa com falha, mas logs devem registrar identificadores técnicos sem armazenar senha, token completo ou dados pessoais desnecessários. O paradigma action-based é útil para operações explícitas, mas precisa de contratos e fronteiras bem definidos. Os vídeos de Action-Based são lidos junto à arquitetura MVC e ao tratamento de requisições; isso não transforma JSF ou Spring em sinônimos, pois cada tecnologia pode implementar escolhas diferentes. Uma equipe pode comparar dois protótipos com o mesmo formulário e regra. Observe tempo de configuração, legibilidade, mensagens, testes e facilidade de alterar uma dependência. A comparação não procura um vencedor universal; produz evidência sobre o encaixe entre ferramenta, requisitos e experiência da equipe.\par
+\section{Dinâmicas de aprendizagem}
+Percurso da aula: leitura orientada, carrossel de síntese, atividade interativa, checagem de estudo e reflexão aplicada. Use os materiais da unidade para registrar evidências e revisar suas decisões.\par
+\begin{enumerate}
+\item \textbf{Cenário: ação repetida}. Cenário: ação repetida
+\item \textbf{Atlas de respostas HTTP}. Atlas de respostas HTTP
+\end{enumerate}
+\section{Banco de questões da aula}
+\begin{enumerate}
+\item \textbf{O que uma rota action-based costuma representar?}
+\begin{enumerate}[label=\Alph*)]
+\item Uma imagem sem caminho
+\item Um estilo aplicado a todos os botões
+\item Uma operação explícita solicitada pelo cliente
+\item Uma tabela do banco
+\end{enumerate}
+\textbf{Gabarito: }C. \emph{A rota associa uma solicitação a uma ação ou operação da aplicação.}
+\item \textbf{Qual é o papel principal de um controlador?}
+\begin{enumerate}[label=\Alph*)]
+\item Guardar todas as regras e SQL na mesma função
+\item Decidir a cor da marca
+\item Expor segredos ao cliente
+\item Interpretar a entrada HTTP e encaminhar o processamento
+\end{enumerate}
+\textbf{Gabarito: }D. \emph{Controlador organiza a fronteira de requisição e resposta.}
+\item \textbf{Qual código pode indicar recurso criado?}
+\begin{enumerate}[label=\Alph*)]
+\item 201 Created
+\item 401 Unauthorized
+\item 404 Not Found
+\item 500 Internal Server Error
+\end{enumerate}
+\textbf{Gabarito: }A. \emph{201 informa criação bem-sucedida de recurso.}
+\item \textbf{Qual operação costuma usar POST?}
+\begin{enumerate}[label=\Alph*)]
+\item Ler sem alteração
+\item Criar ou submeter uma operação
+\item Remover necessariamente cache
+\item Buscar a página inicial sempre
+\end{enumerate}
+\textbf{Gabarito: }B. \emph{POST é usado para submissões que podem criar ou processar estado.}
+\item \textbf{O que significa idempotência em uma operação?}
+\begin{enumerate}[label=\Alph*)]
+\item Executá-la exige nova senha a cada milissegundo
+\item Ela sempre retorna HTML
+\item Repeti-la mantém o efeito final equivalente a uma execução
+\item Ela não pode falhar
+\end{enumerate}
+\textbf{Gabarito: }C. \emph{Idempotência limita efeitos duplicados em chamadas repetidas.}
+\item \textbf{Para que um DTO é útil?}
+\begin{enumerate}[label=\Alph*)]
+\item Executar consultas diretamente na tela
+\item Substituir o protocolo HTTP
+\item Assinar certificado digital
+\item Definir o formato de dados exposto pela API
+\end{enumerate}
+\textbf{Gabarito: }D. \emph{DTO limita e organiza os campos da comunicação.}
+\item \textbf{Qual separação melhora uma operação de cadastro?}
+\begin{enumerate}[label=\Alph*)]
+\item Controlador, serviço de regra e repositório de dados
+\item Um único método de tela com todas as responsabilidades
+\item CSS, imagem e senha
+\item Navegador, teclado e monitor
+\end{enumerate}
+\textbf{Gabarito: }A. \emph{Responsabilidades distintas podem ser verificadas e alteradas de modo mais local.}
+\item \textbf{Por que validar também no servidor ao receber formulário?}
+\begin{enumerate}[label=\Alph*)]
+\item Porque rótulo HTML não aceita texto
+\item O corpo da solicitação pode ser modificado pelo cliente
+\item Porque POST não pode conter corpo
+\item Para substituir mensagens de erro
+\end{enumerate}
+\textbf{Gabarito: }B. \emph{Validação no servidor protege regra contra entrada adulterada.}
+\item \textbf{O que um log útil deve evitar?}
+\begin{enumerate}[label=\Alph*)]
+\item Identificadores técnicos de correlação
+\item Horário e resultado da chamada
+\item Senhas, tokens completos e dados pessoais desnecessários
+\item Tipo de erro controlado
+\end{enumerate}
+\textbf{Gabarito: }C. \emph{Logs devem apoiar diagnóstico sem expor credenciais ou informação excessiva.}
+\item \textbf{Que testes cobrem uma rota com mais segurança?}
+\begin{enumerate}[label=\Alph*)]
+\item Apenas abrir a IDE
+\item Somente verificar a cor do botão
+\item Retirar qualquer teste de integração
+\item Sucesso, entrada inválida, sem permissão e repetição
+\end{enumerate}
+\textbf{Gabarito: }D. \emph{Casos positivos e negativos conferem contrato e fronteira de acesso.}
+\end{enumerate}
+\chapter{AULA 7 - COMPONENT-BASED}
+\section{Component-Based}
+\noindent\textbf{Videoaula:} Aula 7.\par\medskip
+\subsection{Interface composta por componentes}
+Uma interface component-based divide a apresentação em unidades reutilizáveis que combinam marcação, propriedades, estado e comportamento. Um campo de busca, uma tabela, um aviso ou um seletor podem ser componentes com contratos claros. O componente recebe entradas, apresenta estado e emite eventos sem precisar conhecer a aplicação inteira. Em JSF, componentes de interface participam de um ciclo de vida no servidor: a requisição pode restaurar a árvore, aplicar valores, validar, atualizar o modelo e renderizar a resposta. Essa abordagem facilita formulários e componentes ricos, mas exige entender quando o estado é guardado, como eventos são encaminhados e como uma atualização parcial afeta a tela. Component-based não é "sem ações": cliques e submissões geram eventos que a aplicação processa. Também não elimina HTTP; o navegador e o servidor continuam trocando requisições e respostas. No front-end moderno, componentes podem viver no navegador e consumir API REST; no JSF, o processamento de interface costuma envolver mais controle server-side. Ao comparar as abordagens, observe onde estão estado e validação, qual unidade pode ser testada isoladamente, como erros são anunciados e o que ocorre quando um componente se repete em muitas páginas. A reutilização deve preservar um contrato consistente. Um componente que conhece o banco de dados, decide autorização e controla navegação de toda a aplicação concentra responsabilidades demais. Separar componente de apresentação, ação de aplicação e persistência ajuda a manter mudanças locais e facilita a revisão. Trate a validação de um token como uma sequência verificável: ler cabeçalho, verificar assinatura, conferir prazo e emissor, e então avaliar a permissão sobre o recurso. Não registre o token completo. Cada etapa produz uma condição que pode ser testada e monitorada sem expor credenciais.\par
+\subsection{Componentes, acessibilidade e integração}
+Componentes reutilizáveis só ajudam quando funcionam para pessoas e contextos diversos. Um botão precisa ter nome acessível, estado de foco visível e comportamento previsível por teclado; um campo deve relacionar rótulo, instrução e erro; uma região atualizada por JavaScript deve anunciar mudanças importantes sem deslocar o foco de forma inesperada. Em uma tela de cadastro, os componentes visuais não substituem a validação de servidor nem as regras da aplicação. O cliente pode mostrar um formulário inválido, mas o serviço deve negar dados inconsistentes. A integração entre componentes e API precisa definir formato, carregamento, estado vazio, sucesso e falha. Uma lista deve diferenciar "nenhum registro existe" de "a solicitação não foi concluída". Os componentes também precisam limitar o volume de estado que expõem: se um componente de tabela recebe todos os dados secretos, o problema está no contrato da API. Em JSF, expressões e componentes podem facilitar o vínculo entre campos e modelos; convém examinar os ciclos de conversão e validação para entender por que uma ação ocorreu ou foi interrompida. Em aplicações Spring MVC, uma página pode ser renderizada por templates ou consumir endpoints; isso não obriga o uso de JSF. O vídeo de Component-Based serve para estudar a composição e contrastá-la com a abordagem de ações; o conteúdo prático mantém a integração do plano curricular com Java, Spring Boot e APIs. Testes de componente verificam estados locais, enquanto testes de integração percorrem a chamada real. Um catálogo de componentes é valioso quando reduz divergência e mantém acessibilidade, documentação e comportamento estáveis. Antes de adotar uma abstração, escreva um caso de uso e um teste que mostre o resultado desejado. Depois avalie se o framework reduz duplicação e se a equipe consegue observar falhas. Essa disciplina evita acumular dependências porque parecem modernas, sem relação demonstrável com o problema que precisa ser resolvido.\par
+\section{Dinâmicas de aprendizagem}
+Percurso da aula: leitura orientada, carrossel de síntese, atividade interativa, checagem de estudo e reflexão aplicada. Use os materiais da unidade para registrar evidências e revisar suas decisões.\par
+\begin{enumerate}
+\item \textbf{Associe conceitos e responsabilidades}. Associe conceitos e responsabilidades
+\item \textbf{Cenário: escolha e diagnóstico}. Cenário: escolha e diagnóstico
+\end{enumerate}
+\section{Banco de questões da aula}
+\begin{enumerate}
+\item \textbf{O que compõe um componente de interface?}
+\begin{enumerate}[label=\Alph*)]
+\item Contrato, propriedades, estado e comportamento
+\item Senha, banco e política global obrigatoriamente
+\item Somente uma cor
+\item Apenas uma rota HTTP
+\end{enumerate}
+\textbf{Gabarito: }A. \emph{Componente organiza uma unidade reutilizável com entradas e comportamento.}
+\item \textbf{O que o ciclo de vida JSF pode incluir?}
+\begin{enumerate}[label=\Alph*)]
+\item Compilar JavaScript no CSS
+\item Aplicar valores, validar, atualizar modelo e renderizar
+\item Criar tabelas sem requisição
+\item Ignorar toda resposta HTTP
+\end{enumerate}
+\textbf{Gabarito: }B. \emph{O ciclo organiza etapas de processamento de componentes no servidor.}
+\item \textbf{Component-based elimina HTTP?}
+\begin{enumerate}[label=\Alph*)]
+\item Sim, componentes são executados só no banco
+\item Sim, se houver CSS
+\item Não, navegador e servidor ainda trocam requisições e respostas
+\item Somente em JSF
+\end{enumerate}
+\textbf{Gabarito: }C. \emph{A composição não elimina o protocolo de comunicação da Web.}
+\item \textbf{Como avaliar fronteira de um componente reutilizável?}
+\begin{enumerate}[label=\Alph*)]
+\item Entregar todos os dados secretos à tabela
+\item Permitir que qualquer tela altere o banco
+\item Remover seu contrato
+\item Verificar se expõe somente estado e operações necessárias
+\end{enumerate}
+\textbf{Gabarito: }D. \emph{Contratos limitados reduzem acoplamento e exposição de dados.}
+\item \textbf{Qual sinal melhora acesso por teclado?}
+\begin{enumerate}[label=\Alph*)]
+\item Foco visível e ordem previsível
+\item Campo sem rótulo
+\item Erro comunicado apenas por cor
+\item Controle inacessível ao tab
+\end{enumerate}
+\textbf{Gabarito: }A. \emph{Foco e navegação previsíveis ajudam uso sem mouse.}
+\item \textbf{O que um evento de componente representa?}
+\begin{enumerate}[label=\Alph*)]
+\item Uma regra que ignora o servidor
+\item Uma interação que a aplicação pode processar
+\item Uma credencial armazenada em CSS
+\item Uma consulta obrigatória ao banco
+\end{enumerate}
+\textbf{Gabarito: }B. \emph{Eventos comunicam ação sem exigir que componente controle toda aplicação.}
+\item \textbf{Que teste é adequado para componente isolado?}
+\begin{enumerate}[label=\Alph*)]
+\item Testar apenas o deploy de produção
+\item Revisar o contrato bancário
+\item Verificar estados e resposta às entradas do componente
+\item Executar consulta sem entrada
+\end{enumerate}
+\textbf{Gabarito: }C. \emph{Teste de componente confere comportamento local e previsível.}
+\item \textbf{Como distinguir JSF de componente client-side moderno?}
+\begin{enumerate}[label=\Alph*)]
+\item Assumindo que todos usam o mesmo ciclo
+\item Observando apenas os nomes dos botões
+\item Concluindo que nenhum usa HTTP
+\item Comparando onde estado e processamento de interface acontecem
+\end{enumerate}
+\textbf{Gabarito: }D. \emph{Modelos podem diferir no estado e processamento, embora ambos usem a Web.}
+\item \textbf{Como tratar erro em componente de formulário?}
+\begin{enumerate}[label=\Alph*)]
+\item Associar mensagem ao campo e anunciar o estado
+\item Remover o valor sem explicação
+\item Esconder o erro em uma cor
+\item Expor stack trace ao usuário
+\end{enumerate}
+\textbf{Gabarito: }A. \emph{Mensagens associadas e acessíveis orientam correção sem revelar detalhes internos.}
+\item \textbf{Quando a reutilização de componente é útil?}
+\begin{enumerate}[label=\Alph*)]
+\item Sempre, mesmo com responsabilidades divergentes
+\item Quando mantém comportamento e contrato consistentes em vários lugares
+\item Quando faz todas as consultas do sistema
+\item Quando não pode ser testado
+\end{enumerate}
+\textbf{Gabarito: }B. \emph{Reutilização vale quando a unidade mantém propósito coerente e previsível.}
+\end{enumerate}
+\chapter{AULA 8 - AFUNILANDO O JSF}
+\section{JSF e projeto integrador}
+\noindent\textbf{Videoaula:} Aula 8.\par\medskip
+\subsection{Ciclo de vida, eventos e delimitação do JSF}
+Ao afunilar o estudo de JSF, acompanhe um formulário desde o pedido inicial até a resposta renderizada. A árvore de componentes descreve a interface; valores submetidos precisam passar por conversão e validação; eventos podem atualizar o modelo; uma ação pode então executar a operação e gerar uma nova representação. Se a validação falha, a ação de negócio não deveria prosseguir. Expressões conectam componentes a propriedades e operações, mas o vínculo precisa preservar limites: um bean de apresentação organiza estado da tela; uma camada de aplicação implementa regra; persistência fica em um componente apropriado. O ciclo de vida ajuda a explicar por que uma mensagem de erro surge antes da ação, por que um valor antigo aparece ou por que uma atualização parcial não refletiu a mudança esperada. Para depurar, inspecione nome e estado dos campos, mensagens de conversão, requisição HTTP, saída do servidor e estado do modelo. O foco não é memorizar fases sem contexto, mas prever que tipo de processamento acontece em cada etapa. Navegação e validação devem ser previsíveis, e o componente não deve permitir que um campo escondido substitua uma regra de autorização. A autenticação identifica a sessão; a autorização é conferida no servidor em toda operação protegida. O JSF oferece um modelo de interface server-side; Spring Boot com Spring MVC oferece outro caminho para rotas e serviços. A comparação é didática: não se deve concluir que a aplicação prevista no plano precisa adotar JSF porque os vídeos discutem essa tecnologia. Escolha uma operação de exemplo e escreva sua rota, entrada, validações e possíveis respostas antes de implementar. Inclua o caso em que o cliente repete o pedido. Essa especificação ajuda a controlar efeitos duplicados e reduz divergência entre formulário, controlador e serviço.\par
+\subsection{Projeto integrador e escolha de arquitetura}
+O encerramento reúne requisitos, interface, serviços, dados e verificação em uma aplicação pequena. Comece por um objetivo concreto, como registrar uma solicitação e consultar seu estado. Desenhe a jornada da pessoa, identifique os dados necessários e defina operações HTTP. Em Java, modele objetos com responsabilidades; na aplicação Spring Boot, separe controladores, serviços, modelos de transporte e acesso a dados quando o projeto pedir esses limites. Uma interface pode ser gerada no servidor ou ficar em arquivos HTML/CSS/JavaScript consumindo a API. Se o grupo escolher JSF, documente que usa uma abordagem de componentes server-side e registre o efeito do ciclo de vida em validações e ações. Se escolher Spring MVC e API, documente rotas, métodos, estados, formatos e autenticação. JWT não deve ser armazenado em código ou log; a aplicação precisa conferir assinatura, validade e autorização. Teste a regra sem depender de rede, teste os contratos da API e verifique o fluxo completo em pelo menos um cenário. Inspecione a resposta HTTP, confirme que entradas inválidas não chegam à persistência e valide que usuários sem permissão não acessam dados. Registre decisões, limitações e passos de execução para que outra pessoa reproduza o resultado. A qualidade também inclui desempenho: evite consultas desnecessárias, limite respostas grandes e use cache com intenção. O projeto é concluído quando seus requisitos e evidências se correspondem, não apenas quando a tela abre. A comparação entre action-based, component-based, JSF e Spring Boot deve apontar compromissos observáveis, mantendo cada tecnologia em seu contexto. Na revisão, acompanhe uma chamada sem autorização e confirme que nenhuma gravação ocorreu. Inspecione também os logs para verificar se ajudam a correlacionar a falha sem expor dados sensíveis. O desenho action-based fica mais confiável quando a operação tem contrato claro e evidências para seus caminhos permitidos e negados.\par
+\section{Dinâmicas de aprendizagem}
+Percurso da aula: leitura orientada, carrossel de síntese, atividade interativa, checagem de estudo e reflexão aplicada. Use os materiais da unidade para registrar evidências e revisar suas decisões.\par
+\begin{enumerate}
+\item \textbf{Quiz: JSF e integração}. Quiz: JSF e integração
+\item \textbf{Ordene a verificação do projeto}. Ordene a verificação do projeto
+\end{enumerate}
+\section{Banco de questões da aula}
+\begin{enumerate}
+\item \textbf{Qual etapa do ciclo JSF ocorre antes da ação de negócio?}
+\begin{enumerate}[label=\Alph*)]
+\item Persistência automática em todo caso
+\item Publicação da página no Git
+\item Conversão e validação dos valores submetidos
+\item Criação do banco pelo navegador
+\end{enumerate}
+\textbf{Gabarito: }C. \emph{Valores passam por conversão e validação antes da operação prosseguir.}
+\item \textbf{O que deve ocorrer se a validação falhar?}
+\begin{enumerate}[label=\Alph*)]
+\item A aplicação deve salvar mesmo assim
+\item O servidor deve ignorar o campo
+\item O navegador deve receber segredo
+\item A ação de negócio não deve prosseguir com valores inválidos
+\end{enumerate}
+\textbf{Gabarito: }D. \emph{Falha de validação bloqueia o processamento da ação e informa correção.}
+\item \textbf{Qual responsabilidade cabe ao bean de apresentação?}
+\begin{enumerate}[label=\Alph*)]
+\item Organizar estado e interação da tela
+\item Substituir todas as regras de autorização
+\item Guardar chave privada no componente
+\item Controlar o banco diretamente no navegador
+\end{enumerate}
+\textbf{Gabarito: }A. \emph{A apresentação pode organizar estado; regra e persistência ficam em camadas próprias.}
+\item \textbf{Como diferenciar JSF e Spring MVC no plano da disciplina?}
+\begin{enumerate}[label=\Alph*)]
+\item São frameworks idênticos com nomes diferentes
+\item JSF é interface Java por componentes; Spring MVC organiza requisições
+\item JSF é linguagem Java
+\item Spring MVC é banco relacional
+\end{enumerate}
+\textbf{Gabarito: }B. \emph{Cada tecnologia tem papel e ciclo de processamento próprios.}
+\item \textbf{O que deve ser verificado em um JWT?}
+\begin{enumerate}[label=\Alph*)]
+\item Somente o texto do token
+\item A cor do cabeçalho
+\item Assinatura, validade, emissor, público e permissões
+\item A existência de uma tela de login
+\end{enumerate}
+\textbf{Gabarito: }C. \emph{Token assinado requer validação de contexto e autorização.}
+\item \textbf{Que evidência confirma integração de ponta a ponta?}
+\begin{enumerate}[label=\Alph*)]
+\item Apenas que a janela abriu
+\item O nome da biblioteca instalada
+\item Um print sem chamada de rede
+\item Resposta HTTP, regra aplicada e resultado coerente nos dados
+\end{enumerate}
+\textbf{Gabarito: }D. \emph{O fluxo precisa corresponder entre requisição, regra, persistência e resposta.}
+\item \textbf{Como investigar valor antigo após submissão JSF?}
+\begin{enumerate}[label=\Alph*)]
+\item Inspecionar validação, estado do componente, modelo e renderização
+\item Alterar CSS aleatoriamente
+\item Apagar todos os testes
+\item Mudar o método HTTP sem observar requisição
+\end{enumerate}
+\textbf{Gabarito: }A. \emph{Cada etapa do ciclo pode explicar por que a representação não mudou.}
+\item \textbf{Onde ficam consultas de persistência na arquitetura proposta?}
+\begin{enumerate}[label=\Alph*)]
+\item No rótulo HTML
+\item Em componente de acesso a dados ou repositório
+\item No código de cor CSS
+\item No token JWT
+\end{enumerate}
+\textbf{Gabarito: }B. \emph{O repositório isola acesso a dados da apresentação.}
+\item \textbf{O que deve entrar na documentação do projeto integrador?}
+\begin{enumerate}[label=\Alph*)]
+\item Somente imagens decorativas
+\item Senhas reais dos participantes
+\item Requisitos, rotas, decisões, testes e limitações
+\item Apenas nomes de arquivos
+\end{enumerate}
+\textbf{Gabarito: }C. \emph{Documentação reproduzível registra contrato e evidências sem segredos.}
+\item \textbf{Qual prática contribui para desempenho web?}
+\begin{enumerate}[label=\Alph*)]
+\item Carregar todos os dados em toda chamada
+\item Desativar toda cache sempre
+\item Duplicar integrações sem motivo
+\item Evitar consultas desnecessárias e limitar respostas grandes
+\end{enumerate}
+\textbf{Gabarito: }D. \emph{Otimizar o fluxo observável reduz custo sem esconder necessidades funcionais.}
+\end{enumerate}
+\chapter{Prova final}
+Banco avaliativo integrado com 30 questões, quatro alternativas e gabarito comentado.\par\medskip
+\begin{enumerate}
+\item \textbf{O que separa uma resposta estática de uma dinâmica?}
+\begin{enumerate}[label=\Alph*)]
+\item A dependência de dados ou contexto para produzir a resposta
+\item A presença de CSS
+\item O uso de URL
+\item A existência de um título
+\end{enumerate}
+\textbf{Gabarito: }A. \emph{A classificação depende de como a resposta é produzida, não só da aparência.}
+\item \textbf{Que componente deve impor autorização para gravação?}
+\begin{enumerate}[label=\Alph*)]
+\item O seletor CSS
+\item O servidor ou serviço protegido
+\item O nome do arquivo HTML
+\item A extensão do navegador
+\end{enumerate}
+\textbf{Gabarito: }B. \emph{O cliente pode ser manipulado; a autorização precisa ser confirmada no servidor.}
+\item \textbf{Qual é a função principal de uma URL?}
+\begin{enumerate}[label=\Alph*)]
+\item Provar identidade de usuário
+\item Assinar um JWT
+\item Identificar e localizar um recurso
+\item Definir regra de negócio
+\end{enumerate}
+\textbf{Gabarito: }C. \emph{Endereço não substitui autenticação nem permissão.}
+\item \textbf{Que método HTTP é normalmente empregado para leitura?}
+\begin{enumerate}[label=\Alph*)]
+\item POST
+\item PATCH
+\item DELETE
+\item GET
+\end{enumerate}
+\textbf{Gabarito: }D. \emph{GET representa uma consulta de recurso sem solicitar alteração.}
+\item \textbf{Que código costuma representar falta de permissão?}
+\begin{enumerate}[label=\Alph*)]
+\item 403 Forbidden
+\item 201 Created
+\item 304 Not Modified
+\item 204 No Content
+\end{enumerate}
+\textbf{Gabarito: }A. \emph{403 comunica que a identidade não tem autorização para a operação.}
+\item \textbf{Qual prática protege segredo de produção?}
+\begin{enumerate}[label=\Alph*)]
+\item Incluir em JavaScript minificado
+\item Manter em configuração protegida fora do código público
+\item Guardar em campo oculto
+\item Registrar no console
+\end{enumerate}
+\textbf{Gabarito: }B. \emph{Segredos não devem ser distribuídos ao navegador ou ao repositório.}
+\item \textbf{O que um DTO deve expor?}
+\begin{enumerate}[label=\Alph*)]
+\item Todos os campos internos
+\item Chaves privadas
+\item Somente os dados necessários ao contrato da API
+\item Toda tabela do banco
+\end{enumerate}
+\textbf{Gabarito: }C. \emph{Contrato limitado reduz exposição e acoplamento.}
+\item \textbf{Qual vantagem pode advir de cache bem configurado?}
+\begin{enumerate}[label=\Alph*)]
+\item Eliminar validação de servidor
+\item Garantir autenticação
+\item Trocar status HTTP
+\item Reutilizar recursos e reduzir transferência repetida
+\end{enumerate}
+\textbf{Gabarito: }D. \emph{Cache melhora entrega, mas precisa acompanhar versões e regras.}
+\item \textbf{Que significa inversão de controle em framework?}
+\begin{enumerate}[label=\Alph*)]
+\item O framework coordena fluxo e chama componentes da aplicação
+\item O navegador controla o banco
+\item CSS invoca servidor
+\item A API é substituída por HTML
+\end{enumerate}
+\textbf{Gabarito: }A. \emph{Framework pode gerir pontos de extensão e ciclo de requisição.}
+\item \textbf{Qual papel Spring Boot desempenha?}
+\begin{enumerate}[label=\Alph*)]
+\item Substituir toda linguagem Java
+\item Facilitar inicialização e configuração de aplicações Spring
+\item Definir conteúdo do banco sem regra
+\item Criar páginas sem HTTP
+\end{enumerate}
+\textbf{Gabarito: }B. \emph{Boot simplifica configuração e execução; projeto ainda define responsabilidades.}
+\item \textbf{Qual afirmação sobre JSF e Spring MVC é correta?}
+\begin{enumerate}[label=\Alph*)]
+\item São dois nomes da mesma plataforma
+\item Ambos são protocolos de rede
+\item São abordagens distintas para interface e processamento de requisições
+\item Nenhum pode usar Java
+\end{enumerate}
+\textbf{Gabarito: }C. \emph{JSF é orientado a componentes de interface; Spring MVC trata requisições no ecossistema Spring.}
+\item \textbf{Para que serve injeção de dependências?}
+\begin{enumerate}[label=\Alph*)]
+\item Guardar credenciais no HTML
+\item Criar permissões automaticamente
+\item Minificar as rotas
+\item Fornecer colaboradores e facilitar substituição ou teste
+\end{enumerate}
+\textbf{Gabarito: }D. \emph{Dependências explícitas apoiam isolamento e teste.}
+\item \textbf{O que um teste de negação verifica?}
+\begin{enumerate}[label=\Alph*)]
+\item Que operação sem permissão é bloqueada
+\item Que todo usuário pode acessar tudo
+\item Que a página tem imagem
+\item Que o servidor ignora status
+\end{enumerate}
+\textbf{Gabarito: }A. \emph{Um caso proibido ajuda a conferir autorização real.}
+\item \textbf{O que JWT oferece principalmente?}
+\begin{enumerate}[label=\Alph*)]
+\item Confidencialidade automática de todos os campos
+\item Token assinado com informação verificável
+\item Conexão direta ao banco
+\item Uma página HTML segura
+\end{enumerate}
+\textbf{Gabarito: }B. \emph{Assinatura não equivale a criptografia do conteúdo.}
+\item \textbf{Como lidar com erro de API externa?}
+\begin{enumerate}[label=\Alph*)]
+\item Exibir stack trace ao público
+\item Gravar retorno como sucesso
+\item Tratar falha e devolver estado controlado
+\item Ignorar prazo de rede
+\end{enumerate}
+\textbf{Gabarito: }C. \emph{Dependência externa pode falhar e precisa de limite e mensagem apropriados.}
+\item \textbf{Como componentes de interface comunicam interação?}
+\begin{enumerate}[label=\Alph*)]
+\item Por acesso obrigatório ao banco
+\item Por segredo no CSS
+\item Por alteração de DNS
+\item Por entradas, estado e eventos com contrato
+\end{enumerate}
+\textbf{Gabarito: }D. \emph{Componentes coordenam comportamento visual e comunicação de forma limitada.}
+\item \textbf{Qual cuidado de acessibilidade deve acompanhar componente?}
+\begin{enumerate}[label=\Alph*)]
+\item Rótulo e foco perceptível
+\item Erro apenas por cor
+\item Remoção de navegação por teclado
+\item Texto alternativo ausente sempre
+\end{enumerate}
+\textbf{Gabarito: }A. \emph{Rótulo e foco ajudam a identificar e operar controles.}
+\item \textbf{Por que separar controlador e serviço?}
+\begin{enumerate}[label=\Alph*)]
+\item Para duplicar a mesma regra em telas
+\item Para separar adaptação HTTP de regra de aplicação
+\item Para remover contratos
+\item Para esconder método
+\end{enumerate}
+\textbf{Gabarito: }B. \emph{Responsabilidades distintas são mais fáceis de manter e testar.}
+\item \textbf{O que uma resposta 404 indica em geral?}
+\begin{enumerate}[label=\Alph*)]
+\item Autenticação válida
+\item Criação concluída
+\item Recurso ou rota não encontrado
+\item Cache expirado com certeza
+\end{enumerate}
+\textbf{Gabarito: }C. \emph{404 representa ausência do recurso ou caminho solicitado.}
+\item \textbf{Qual ação reduz efeitos duplicados em repetição de chamada?}
+\begin{enumerate}[label=\Alph*)]
+\item Reenviar infinitamente sem controle
+\item Apagar logs
+\item Trocar CSS
+\item Projetar operação com idempotência ou chave de deduplicação
+\end{enumerate}
+\textbf{Gabarito: }D. \emph{Repetições podem ocorrer por demora; o desenho deve limitar duplicidade.}
+\item \textbf{Para que serve uma validação no cliente?}
+\begin{enumerate}[label=\Alph*)]
+\item Ajudar correção antes de enviar a solicitação
+\item Substituir autorização de servidor
+\item Garantir integridade do banco
+\item Proteger segredo no navegador
+\end{enumerate}
+\textbf{Gabarito: }A. \emph{Validação client-side melhora interação, mas pode ser contornada.}
+\item \textbf{O que representa estado vazio em uma interface?}
+\begin{enumerate}[label=\Alph*)]
+\item Erro de conexão necessariamente
+\item Consulta concluída sem registros
+\item Autenticação sempre inválida
+\item Servidor necessariamente desligado
+\end{enumerate}
+\textbf{Gabarito: }B. \emph{Vazio e falha são estados distintos e devem ser comunicados separadamente.}
+\item \textbf{Qual objetivo do MVC?}
+\begin{enumerate}[label=\Alph*)]
+\item Eliminar camada de servidor
+\item Transformar JSF em protocolo
+\item Organizar colaboração entre entrada, modelo e apresentação
+\item Impedir que existam testes
+\end{enumerate}
+\textbf{Gabarito: }C. \emph{MVC oferece separação conceitual, com detalhes variando por tecnologia.}
+\item \textbf{O que uma CDN pode distribuir com eficiência?}
+\begin{enumerate}[label=\Alph*)]
+\item Permissões internas de banco
+\item Senhas de usuários
+\item Regras privadas de negócio
+\item Cópias de recursos estáticos
+\end{enumerate}
+\textbf{Gabarito: }D. \emph{CDNs servem conteúdo replicável; autorização e dados protegidos exigem outra camada.}
+\item \textbf{O que o ciclo de JSF pode explicar?}
+\begin{enumerate}[label=\Alph*)]
+\item Quando valores são convertidos, validados e renderizados
+\item Como CSS escolhe domínio
+\item Por que uma API deixou de ser HTTP
+\item Como banco gera cor
+\end{enumerate}
+\textbf{Gabarito: }A. \emph{O ciclo organiza processamento de componentes server-side.}
+\item \textbf{Qual papel de um adaptador de integração?}
+\begin{enumerate}[label=\Alph*)]
+\item Guardar token em HTML
+\item Traduzir contrato externo para formato interno esperado
+\item Desenhar todo o site
+\item Substituir testes
+\end{enumerate}
+\textbf{Gabarito: }B. \emph{Adaptador isola mudanças de formato e dependência externa.}
+\item \textbf{Que evidência compõe um teste de ponta a ponta?}
+\begin{enumerate}[label=\Alph*)]
+\item Somente o nome da classe
+\item Só o título do site
+\item Solicitação, regra aplicada e resultado apresentado
+\item Uma dependência instalada
+\end{enumerate}
+\textbf{Gabarito: }C. \emph{O fluxo completo liga interface, servidor, dados e resposta.}
+\item \textbf{Qual política de cache é adequada?}
+\begin{enumerate}[label=\Alph*)]
+\item A mesma para todo dado sensível
+\item Sem prazo para qualquer conteúdo
+\item Sempre guardar resposta privada em público
+\item Compatível com atualização, privacidade e versão do recurso
+\end{enumerate}
+\textbf{Gabarito: }D. \emph{Cache considera atualização e confidencialidade.}
+\item \textbf{Como comparar frameworks com rigor?}
+\begin{enumerate}[label=\Alph*)]
+\item Manter regra equivalente e observar benefício e custo
+\item Contar anotações
+\item Escolher só pelo nome
+\item Ignorar testes e atualizações
+\end{enumerate}
+\textbf{Gabarito: }A. \emph{Comparação justa observa requisitos, desempenho, manutenção e testes.}
+\item \textbf{Qual é a finalidade de uma documentação de API?}
+\begin{enumerate}[label=\Alph*)]
+\item Publicar senha de produção
+\item Registrar rotas, métodos, dados e respostas
+\item Substituir implementação
+\item Ocultar erros
+\end{enumerate}
+\textbf{Gabarito: }B. \emph{Contrato documentado facilita integração e verificação por equipes.}
+\end{enumerate}
+\backmatter
+\chapter{Referências}
+\begin{enumerate}
+\item CORRÊA, Débora Alvernaz. Programação para Web. 1. ed. Florianópolis: Arqué, 2025.
+\item DEITEL, Paul; DEITEL, Harvey M. Java: How to Program, Early Objects. 11th ed. Boston: Pearson, 2018.
+\item WALLS, Craig. Spring in Action. 6th ed. Shelter Island: Manning, 2022.
+\item TERUEL, Evandro Carlos. HTML 5: guia prático. 2. ed. São Paulo: Érica, 2013.
+\item CONCI, Aura; ASSIS, João Sérgio. JavaScript para construção de páginas de Web. 1. ed. Niterói: EDUFF, 2012.
+\item HECKLER, Mark. Spring Boot: Up and Running. 2nd ed. Sebastopol: O’Reilly Media, 2025.
+\item Documentação oficial de Java, Spring Boot, Spring MVC e Jakarta Faces; consultar as versões adotadas no ambiente do projeto.
+\end{enumerate}
+\end{document}

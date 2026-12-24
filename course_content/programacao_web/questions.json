@@ -1,0 +1,1232 @@
+{
+  "modules": [
+    [
+      {
+        "p": "Na arquitetura cliente-servidor, qual função cabe ao navegador?",
+        "o": [
+          "Solicitar recursos e apresentar a resposta",
+          "Autorizar sozinho o acesso ao banco",
+          "Substituir todos os serviços do servidor",
+          "Guardar as chaves privadas da aplicação"
+        ],
+        "a": 0,
+        "e": "O navegador inicia solicitações e apresenta conteúdo; regras protegidas continuam no servidor."
+      },
+      {
+        "p": "O que uma URL identifica no fluxo Web?",
+        "o": [
+          "O resultado de uma consulta SQL",
+          "Um recurso e sua localização lógica",
+          "A senha de quem navega",
+          "A implementação interna do controlador"
+        ],
+        "a": 1,
+        "e": "A URL localiza um recurso; ela não concede autorização."
+      },
+      {
+        "p": "Qual sequência descreve uma interação HTTP básica?",
+        "o": [
+          "Resposta do banco seguida de senha no navegador",
+          "Compilação do CSS seguida de criação de conta",
+          "Requisição do cliente seguida de resposta do servidor",
+          "Execução do servidor sem comunicação"
+        ],
+        "a": 2,
+        "e": "O cliente envia uma requisição e o servidor devolve estado, cabeçalhos e conteúdo."
+      },
+      {
+        "p": "O que significa dizer que uma aplicação produz resposta dinâmica?",
+        "o": [
+          "Ela não usa HTTP",
+          "Toda página precisa ser escrita em Java",
+          "O navegador passa a controlar a autorização",
+          "A resposta pode depender de dados ou contexto"
+        ],
+        "a": 3,
+        "e": "Dinâmica descreve dependência de dados ou contexto, não uma tecnologia única."
+      },
+      {
+        "p": "Qual responsabilidade pertence principalmente ao HTML?",
+        "o": [
+          "Estruturar o conteúdo e seus elementos",
+          "Definir a regra de acesso ao banco",
+          "Assinar tokens de autenticação",
+          "Configurar a hospedagem do servidor"
+        ],
+        "a": 0,
+        "e": "HTML fornece estrutura semântica para o conteúdo."
+      },
+      {
+        "p": "Qual combinação separa papéis do front-end?",
+        "o": [
+          "HTML autentica, CSS persiste e JavaScript hospeda",
+          "HTML estrutura, CSS apresenta e JavaScript trata comportamento",
+          "CSS envia SQL e JavaScript assina certificados",
+          "JavaScript substitui protocolo e servidor"
+        ],
+        "a": 1,
+        "e": "Cada tecnologia tem um papel principal na interface; dados protegidos exigem serviço confiável."
+      },
+      {
+        "p": "Por que separar apresentação, regra e persistência?",
+        "o": [
+          "Para obrigar toda tela a acessar diretamente o banco",
+          "Para eliminar os testes da aplicação",
+          "Para que mudanças em uma responsabilidade afetem menos as demais",
+          "Para tornar todas as requisições idênticas"
+        ],
+        "a": 2,
+        "e": "Separação reduz acoplamento e torna mudanças e testes mais localizados."
+      },
+      {
+        "p": "Qual é uma causa possível de uma tela vazia?",
+        "o": [
+          "Somente erro de cor no CSS",
+          "Apenas o tamanho do monitor",
+          "Sempre uma senha incorreta",
+          "Falha de marcação, script, rede, servidor ou dado"
+        ],
+        "a": 3,
+        "e": "O diagnóstico precisa percorrer o fluxo completo, do navegador ao servidor e aos dados."
+      },
+      {
+        "p": "Como avaliar se mais camadas melhoram uma aplicação?",
+        "o": [
+          "Comparando responsabilidades e custo de manutenção",
+          "Assumindo que toda camada extra aumenta segurança",
+          "Contando diretórios sem examinar o fluxo",
+          "Removendo testes para acelerar o código"
+        ],
+        "a": 0,
+        "e": "Camadas só ajudam quando refletem responsabilidades e compensam seu custo."
+      },
+      {
+        "p": "Qual princípio orienta a escolha entre página estática e sistema dinâmico?",
+        "o": [
+          "Usar sempre a tecnologia mais recente",
+          "Escolher segundo dados, atualização, segurança e operação requeridos",
+          "Colocar toda regra no navegador",
+          "Evitar registrar requisitos"
+        ],
+        "a": 1,
+        "e": "A arquitetura deve atender às necessidades observáveis e verificáveis."
+      }
+    ],
+    [
+      {
+        "p": "O que caracteriza principalmente um site estático?",
+        "o": [
+          "Ele não pode conter JavaScript",
+          "Ele não pode usar CSS",
+          "Recursos são entregues sem regra de negócio individual por visita",
+          "Toda página exige banco relacional"
+        ],
+        "a": 2,
+        "e": "Estático descreve a produção e entrega da resposta, não a ausência de interação."
+      },
+      {
+        "p": "Uma página estática pode responder a um clique?",
+        "o": [
+          "Não, toda interação exige banco",
+          "Só se o HTML for recompilado",
+          "Somente com autenticação JWT",
+          "Sim, JavaScript pode alterar a interface no navegador"
+        ],
+        "a": 3,
+        "e": "Interação local pode ocorrer sem uma operação de servidor."
+      },
+      {
+        "p": "Onde devem ficar credenciais privadas usadas para gravar dados?",
+        "o": [
+          "Em configuração protegida do servidor",
+          "No arquivo JavaScript enviado ao navegador",
+          "Em um atributo HTML oculto",
+          "Em um comentário minificado"
+        ],
+        "a": 0,
+        "e": "O código enviado ao navegador pode ser inspecionado; segredos precisam ficar no servidor."
+      },
+      {
+        "p": "Que risco surge quando um arquivo atualizado continua em cache antigo?",
+        "o": [
+          "O servidor passa a autenticar cada imagem",
+          "O navegador combina versões incompatíveis",
+          "O HTML deixa de ser texto",
+          "O método HTTP muda sozinho"
+        ],
+        "a": 1,
+        "e": "Versionar recursos ou ajustar cache reduz a divergência entre versões."
+      },
+      {
+        "p": "Qual prática melhora acessibilidade de um campo?",
+        "o": [
+          "Indicar erro somente por cor",
+          "Remover foco de teclado",
+          "Associar um rótulo legível ao controle",
+          "Usar texto alternativo vazio para toda imagem"
+        ],
+        "a": 2,
+        "e": "Rótulos e sinais acessíveis ajudam pessoas a identificar e operar controles."
+      },
+      {
+        "p": "Qual benefício uma CDN pode oferecer a arquivos estáticos?",
+        "o": [
+          "Executar autorização de negócio no navegador",
+          "Substituir testes de formulário",
+          "Converter senha em assinatura",
+          "Distribuir recursos e reduzir distância de entrega"
+        ],
+        "a": 3,
+        "e": "Uma rede de distribuição pode servir cópias próximas ao público."
+      },
+      {
+        "p": "Por que validar um formulário também no servidor?",
+        "o": [
+          "Porque dados enviados pelo navegador podem ser alterados",
+          "Porque CSS não aceita campos",
+          "Porque HTML não possui formulários",
+          "Porque GET não pode transportar endereço"
+        ],
+        "a": 0,
+        "e": "A interface melhora a experiência; a validação no servidor protege a regra."
+      },
+      {
+        "p": "Quando o cache de um arquivo deve mudar?",
+        "o": [
+          "A cada clique sem critério",
+          "Quando a política e a versão do conteúdo justificarem",
+          "Somente quando a senha expirar",
+          "Nunca, mesmo após uma publicação"
+        ],
+        "a": 1,
+        "e": "Cache precisa equilibrar reutilização e atualização correta."
+      },
+      {
+        "p": "Qual desenho híbrido é possível?",
+        "o": [
+          "Página estática gravando direto no banco",
+          "CSS enviando requisição autenticada por conta própria",
+          "Arquivos estáticos consumindo uma API controlada",
+          "Servidor sem contratos de resposta"
+        ],
+        "a": 2,
+        "e": "Uma interface estática pode buscar dados de um serviço com regras apropriadas."
+      },
+      {
+        "p": "Quando uma operação de persistência precisa de serviço seguro?",
+        "o": [
+          "Quando o título usa HTML",
+          "Quando o CSS tem uma media query",
+          "Quando a imagem é comprimida",
+          "Quando dados precisam ser gravados ou autorizados"
+        ],
+        "a": 3,
+        "e": "O servidor controla gravação e autorização; o cliente não é autoridade."
+      }
+    ],
+    [
+      {
+        "p": "Qual é um papel comum do servidor em aplicação dinâmica?",
+        "o": [
+          "Aplicar regras e consultar dados protegidos",
+          "Escolher a resolução do monitor",
+          "Executar somente animações CSS",
+          "Definir o teclado do usuário"
+        ],
+        "a": 0,
+        "e": "O servidor aplica políticas e pode acessar persistência com credenciais protegidas."
+      },
+      {
+        "p": "Qual resposta costuma indicar dado de entrada inválido?",
+        "o": [
+          "201 Created",
+          "400 Bad Request",
+          "204 No Content",
+          "304 Not Modified"
+        ],
+        "a": 1,
+        "e": "400 comunica que a solicitação não atende ao formato ou às regras esperadas."
+      },
+      {
+        "p": "Qual método costuma representar uma leitura sem alterar estado?",
+        "o": [
+          "POST",
+          "PATCH",
+          "GET",
+          "DELETE"
+        ],
+        "a": 2,
+        "e": "GET é empregado para obter representações sem solicitar alteração do recurso."
+      },
+      {
+        "p": "Qual diferença separa 401 e 403?",
+        "o": [
+          "401 significa recurso criado; 403, cache válido",
+          "Ambos significam banco indisponível",
+          "403 sempre significa dado malformado",
+          "401 trata autenticação ausente ou inválida; 403, permissão negada"
+        ],
+        "a": 3,
+        "e": "A aplicação distingue identidade não reconhecida de agente sem autorização."
+      },
+      {
+        "p": "Por que repetir validações no servidor?",
+        "o": [
+          "Para impedir entrada adulterada de chegar à regra ou persistência",
+          "Para esconder os campos do HTML",
+          "Para evitar respostas HTTP",
+          "Para tornar a interface lenta"
+        ],
+        "a": 0,
+        "e": "O servidor não confia na forma como os dados foram produzidos no cliente."
+      },
+      {
+        "p": "O que uma resposta JSON oferece?",
+        "o": [
+          "Um formato que substitui autenticação",
+          "Dados estruturados que o cliente interpreta segundo contrato",
+          "Uma conexão direta com o banco",
+          "Um arquivo CSS executável"
+        ],
+        "a": 1,
+        "e": "JSON representa dados; códigos, cabeçalhos e regras continuam necessários."
+      },
+      {
+        "p": "Que estado da interface deve ser previsto além de sucesso?",
+        "o": [
+          "Somente animação de abertura",
+          "Apenas a cor do botão",
+          "Carregamento, vazio e falha",
+          "Somente o estado de produção"
+        ],
+        "a": 2,
+        "e": "Uma interface deve diferenciar espera, ausência de dados e erro."
+      },
+      {
+        "p": "Como tratar falha de uma API externa?",
+        "o": [
+          "Exibir toda a resposta secreta ao usuário",
+          "Gravar qualquer resposta como válida",
+          "Ignorar o código HTTP",
+          "Isolar integração e comunicar indisponibilidade de forma controlada"
+        ],
+        "a": 3,
+        "e": "Um adaptador e tratamento explícito limitam propagação da falha."
+      },
+      {
+        "p": "Que informação ajuda a depurar uma chamada?",
+        "o": [
+          "Método, rota, cabeçalhos e status da resposta",
+          "Somente o nome do botão",
+          "A cor de fundo da página",
+          "O tamanho do monitor"
+        ],
+        "a": 0,
+        "e": "A inspeção HTTP liga comportamento da interface à resposta do serviço."
+      },
+      {
+        "p": "Por que separar configuração local e de produção?",
+        "o": [
+          "Para mudar o protocolo sem avisar",
+          "Para evitar publicar credenciais ou apontar ao ambiente errado",
+          "Para remover o controle de versão",
+          "Para tornar métodos HTTP privados"
+        ],
+        "a": 1,
+        "e": "Configuração por ambiente reduz risco de segredos e conexões incorretas."
+      }
+    ],
+    [
+      {
+        "p": "Qual é uma diferença entre biblioteca e framework?",
+        "o": [
+          "Biblioteca sempre precisa de banco",
+          "Framework não tem dependências",
+          "O framework pode controlar o fluxo e chamar componentes do projeto",
+          "Biblioteca substitui HTTP"
+        ],
+        "a": 2,
+        "e": "Framework costuma coordenar o fluxo e invocar código em pontos previstos."
+      },
+      {
+        "p": "O que Spring Boot ajuda a simplificar?",
+        "o": [
+          "A criação de URLs no navegador",
+          "O desenho de todos os requisitos automaticamente",
+          "A eliminação de Java",
+          "Inicialização e configuração de aplicações do ecossistema Spring"
+        ],
+        "a": 3,
+        "e": "Spring Boot fornece convenções e suporte à inicialização, mas não substitui projeto."
+      },
+      {
+        "p": "Qual responsabilidade pertence ao controlador em MVC?",
+        "o": [
+          "Receber e traduzir a requisição para a aplicação",
+          "Guardar todas as senhas em HTML",
+          "Executar toda consulta e regra em uma tela",
+          "Substituir o modelo e a persistência"
+        ],
+        "a": 0,
+        "e": "O controlador faz a ponte com a entrada; regras podem viver em serviços."
+      },
+      {
+        "p": "O que ferramentas de build ajudam a fazer?",
+        "o": [
+          "Autorizar usuários finais",
+          "Resolver dependências e compilar o projeto",
+          "Criar conteúdo de banco sem regras",
+          "Definir os códigos de estado automaticamente em todo caso"
+        ],
+        "a": 1,
+        "e": "Build gerencia dependências e etapas de compilação."
+      },
+      {
+        "p": "Por que uma dependência incompatível causa falha?",
+        "o": [
+          "HTML deixa de estruturar campos",
+          "O navegador ignora toda URL",
+          "Componentes podem exigir versões ou contratos diferentes",
+          "HTTP transforma GET em POST"
+        ],
+        "a": 2,
+        "e": "Versões precisam ser compatíveis com a plataforma e entre si."
+      },
+      {
+        "p": "Qual descrição diferencia JSF de Spring Boot?",
+        "o": [
+          "São nomes do mesmo produto",
+          "JSF é um banco de dados",
+          "Spring Boot é um protocolo HTTP",
+          "JSF foca interfaces Java por componentes; Spring Boot estrutura aplicações Spring"
+        ],
+        "a": 3,
+        "e": "As tecnologias ocupam papéis diferentes e não devem ser tratadas como sinônimos."
+      },
+      {
+        "p": "O que significa action-based em uma comparação de interface?",
+        "o": [
+          "Organizar interações em torno de ações ou requisições",
+          "Eliminar eventos e requisições",
+          "Armazenar toda interface no banco",
+          "Usar somente componentes visuais"
+        ],
+        "a": 0,
+        "e": "A abordagem destaca operações explícitas iniciadas por solicitações."
+      },
+      {
+        "p": "O que observar primeiro ao estudar um framework?",
+        "o": [
+          "Quantidade de anotações decoradas",
+          "Caminho da requisição e fronteira entre responsabilidades",
+          "Número de pastas vazias",
+          "Cor dos arquivos na IDE"
+        ],
+        "a": 1,
+        "e": "Seguir o fluxo explica convenções e responsabilidades melhor que memorizar nomes."
+      },
+      {
+        "p": "Qual responsabilidade não deve ser delegada automaticamente ao framework?",
+        "o": [
+          "Roteamento configurado",
+          "Serialização prevista",
+          "Decidir toda política de negócio sem requisitos",
+          "Inicialização do servidor"
+        ],
+        "a": 2,
+        "e": "A equipe ainda precisa definir regras e permissões segundo o domínio."
+      },
+      {
+        "p": "Por que revisar a configuração padrão?",
+        "o": [
+          "Todo default é malicioso",
+          "Configuração só afeta CSS",
+          "Frameworks não têm estado",
+          "Defaults podem não atender aos requisitos de segurança ou operação"
+        ],
+        "a": 3,
+        "e": "Entender defaults é necessário para ajustar comportamento com segurança."
+      }
+    ],
+    [
+      {
+        "p": "Como injeção de dependências ajuda a testar um serviço?",
+        "o": [
+          "Permite fornecer colaborador controlado ou substituto",
+          "Exige acesso à produção",
+          "Move a regra para CSS",
+          "Impede qualquer teste unitário"
+        ],
+        "a": 0,
+        "e": "A dependência explícita pode ser substituída por dublê durante o teste."
+      },
+      {
+        "p": "Qual é uma medida concreta de produtividade do framework?",
+        "o": [
+          "Quantidade de dependências adicionadas",
+          "Tempo de implementar e testar uma rota com repetição reduzida",
+          "Número de telas sem critérios",
+          "Tamanho do repositório"
+        ],
+        "a": 1,
+        "e": "O ganho precisa ser medido contra uma regra equivalente e com manutenção incluída."
+      },
+      {
+        "p": "JWT garante que o conteúdo do token seja secreto?",
+        "o": [
+          "Sim, todo JWT usa criptografia de ponta a ponta",
+          "Somente quando guardado no HTML",
+          "Não; a assinatura não torna o conteúdo confidencial",
+          "Sim, se o token for longo"
+        ],
+        "a": 2,
+        "e": "A assinatura ajuda a detectar alteração; o conteúdo pode ser legível."
+      },
+      {
+        "p": "O que diferencia autenticação de autorização?",
+        "o": [
+          "Autorização cria senha; autenticação cria banco",
+          "Ambas significam cache",
+          "Autenticação valida CSS",
+          "Autenticação verifica identidade; autorização verifica permissão"
+        ],
+        "a": 3,
+        "e": "Identidade e permissão são verificações relacionadas, porém distintas."
+      },
+      {
+        "p": "Onde guardar o segredo de assinatura de tokens?",
+        "o": [
+          "Em configuração protegida fora do código versionado",
+          "Em um script público",
+          "Em um comentário da interface",
+          "Em uma resposta JSON visível"
+        ],
+        "a": 0,
+        "e": "Segredos devem ficar fora dos artefatos distribuídos ao navegador e do Git."
+      },
+      {
+        "p": "Qual conjunto avalia melhor um framework?",
+        "o": [
+          "Somente velocidade do primeiro protótipo",
+          "Benefício, dependências, testes, atualização e observabilidade",
+          "Apenas aparência da documentação",
+          "Número de anotações"
+        ],
+        "a": 1,
+        "e": "Adoção é decisão de ciclo de vida, não só de início."
+      },
+      {
+        "p": "O que um starter pode fornecer?",
+        "o": [
+          "A regra de negócio completa da empresa",
+          "Permissão irrestrita para todos",
+          "Conjunto de dependências compatíveis para uma finalidade",
+          "Dados reais de produção"
+        ],
+        "a": 2,
+        "e": "Starters simplificam conjunto inicial, mas o projeto define regras."
+      },
+      {
+        "p": "Qual risco uma abstração excessiva pode trazer?",
+        "o": [
+          "Eliminar necessidade de configuração",
+          "Aumentar contraste da página",
+          "Corrigir automaticamente a autorização",
+          "Dificultar localizar causa de falha e entender o fluxo"
+        ],
+        "a": 3,
+        "e": "Mais abstrações podem esconder comportamento e custo operacional."
+      },
+      {
+        "p": "Como validar uma integração de segurança?",
+        "o": [
+          "Testar uma operação permitida e outra negada",
+          "Testar apenas a tela inicial",
+          "Esconder o endpoint",
+          "Remover a identidade do usuário"
+        ],
+        "a": 0,
+        "e": "O caso de negação comprova que permissão é aplicada no servidor."
+      },
+      {
+        "p": "Por que avaliar custo de atualização?",
+        "o": [
+          "Frameworks nunca recebem correções",
+          "Dependências e versões mudam durante a vida da aplicação",
+          "Atualização altera a URL do site",
+          "Testes impedem mudanças"
+        ],
+        "a": 1,
+        "e": "Manutenção e migração fazem parte do custo total de adoção."
+      }
+    ],
+    [
+      {
+        "p": "O que uma rota action-based costuma representar?",
+        "o": [
+          "Uma imagem sem caminho",
+          "Um estilo aplicado a todos os botões",
+          "Uma operação explícita solicitada pelo cliente",
+          "Uma tabela do banco"
+        ],
+        "a": 2,
+        "e": "A rota associa uma solicitação a uma ação ou operação da aplicação."
+      },
+      {
+        "p": "Qual é o papel principal de um controlador?",
+        "o": [
+          "Guardar todas as regras e SQL na mesma função",
+          "Decidir a cor da marca",
+          "Expor segredos ao cliente",
+          "Interpretar a entrada HTTP e encaminhar o processamento"
+        ],
+        "a": 3,
+        "e": "Controlador organiza a fronteira de requisição e resposta."
+      },
+      {
+        "p": "Qual código pode indicar recurso criado?",
+        "o": [
+          "201 Created",
+          "401 Unauthorized",
+          "404 Not Found",
+          "500 Internal Server Error"
+        ],
+        "a": 0,
+        "e": "201 informa criação bem-sucedida de recurso."
+      },
+      {
+        "p": "Qual operação costuma usar POST?",
+        "o": [
+          "Ler sem alteração",
+          "Criar ou submeter uma operação",
+          "Remover necessariamente cache",
+          "Buscar a página inicial sempre"
+        ],
+        "a": 1,
+        "e": "POST é usado para submissões que podem criar ou processar estado."
+      },
+      {
+        "p": "O que significa idempotência em uma operação?",
+        "o": [
+          "Executá-la exige nova senha a cada milissegundo",
+          "Ela sempre retorna HTML",
+          "Repeti-la mantém o efeito final equivalente a uma execução",
+          "Ela não pode falhar"
+        ],
+        "a": 2,
+        "e": "Idempotência limita efeitos duplicados em chamadas repetidas."
+      },
+      {
+        "p": "Para que um DTO é útil?",
+        "o": [
+          "Executar consultas diretamente na tela",
+          "Substituir o protocolo HTTP",
+          "Assinar certificado digital",
+          "Definir o formato de dados exposto pela API"
+        ],
+        "a": 3,
+        "e": "DTO limita e organiza os campos da comunicação."
+      },
+      {
+        "p": "Qual separação melhora uma operação de cadastro?",
+        "o": [
+          "Controlador, serviço de regra e repositório de dados",
+          "Um único método de tela com todas as responsabilidades",
+          "CSS, imagem e senha",
+          "Navegador, teclado e monitor"
+        ],
+        "a": 0,
+        "e": "Responsabilidades distintas podem ser verificadas e alteradas de modo mais local."
+      },
+      {
+        "p": "Por que validar também no servidor ao receber formulário?",
+        "o": [
+          "Porque rótulo HTML não aceita texto",
+          "O corpo da solicitação pode ser modificado pelo cliente",
+          "Porque POST não pode conter corpo",
+          "Para substituir mensagens de erro"
+        ],
+        "a": 1,
+        "e": "Validação no servidor protege regra contra entrada adulterada."
+      },
+      {
+        "p": "O que um log útil deve evitar?",
+        "o": [
+          "Identificadores técnicos de correlação",
+          "Horário e resultado da chamada",
+          "Senhas, tokens completos e dados pessoais desnecessários",
+          "Tipo de erro controlado"
+        ],
+        "a": 2,
+        "e": "Logs devem apoiar diagnóstico sem expor credenciais ou informação excessiva."
+      },
+      {
+        "p": "Que testes cobrem uma rota com mais segurança?",
+        "o": [
+          "Apenas abrir a IDE",
+          "Somente verificar a cor do botão",
+          "Retirar qualquer teste de integração",
+          "Sucesso, entrada inválida, sem permissão e repetição"
+        ],
+        "a": 3,
+        "e": "Casos positivos e negativos conferem contrato e fronteira de acesso."
+      }
+    ],
+    [
+      {
+        "p": "O que compõe um componente de interface?",
+        "o": [
+          "Contrato, propriedades, estado e comportamento",
+          "Senha, banco e política global obrigatoriamente",
+          "Somente uma cor",
+          "Apenas uma rota HTTP"
+        ],
+        "a": 0,
+        "e": "Componente organiza uma unidade reutilizável com entradas e comportamento."
+      },
+      {
+        "p": "O que o ciclo de vida JSF pode incluir?",
+        "o": [
+          "Compilar JavaScript no CSS",
+          "Aplicar valores, validar, atualizar modelo e renderizar",
+          "Criar tabelas sem requisição",
+          "Ignorar toda resposta HTTP"
+        ],
+        "a": 1,
+        "e": "O ciclo organiza etapas de processamento de componentes no servidor."
+      },
+      {
+        "p": "Component-based elimina HTTP?",
+        "o": [
+          "Sim, componentes são executados só no banco",
+          "Sim, se houver CSS",
+          "Não, navegador e servidor ainda trocam requisições e respostas",
+          "Somente em JSF"
+        ],
+        "a": 2,
+        "e": "A composição não elimina o protocolo de comunicação da Web."
+      },
+      {
+        "p": "Como avaliar fronteira de um componente reutilizável?",
+        "o": [
+          "Entregar todos os dados secretos à tabela",
+          "Permitir que qualquer tela altere o banco",
+          "Remover seu contrato",
+          "Verificar se expõe somente estado e operações necessárias"
+        ],
+        "a": 3,
+        "e": "Contratos limitados reduzem acoplamento e exposição de dados."
+      },
+      {
+        "p": "Qual sinal melhora acesso por teclado?",
+        "o": [
+          "Foco visível e ordem previsível",
+          "Campo sem rótulo",
+          "Erro comunicado apenas por cor",
+          "Controle inacessível ao tab"
+        ],
+        "a": 0,
+        "e": "Foco e navegação previsíveis ajudam uso sem mouse."
+      },
+      {
+        "p": "O que um evento de componente representa?",
+        "o": [
+          "Uma regra que ignora o servidor",
+          "Uma interação que a aplicação pode processar",
+          "Uma credencial armazenada em CSS",
+          "Uma consulta obrigatória ao banco"
+        ],
+        "a": 1,
+        "e": "Eventos comunicam ação sem exigir que componente controle toda aplicação."
+      },
+      {
+        "p": "Que teste é adequado para componente isolado?",
+        "o": [
+          "Testar apenas o deploy de produção",
+          "Revisar o contrato bancário",
+          "Verificar estados e resposta às entradas do componente",
+          "Executar consulta sem entrada"
+        ],
+        "a": 2,
+        "e": "Teste de componente confere comportamento local e previsível."
+      },
+      {
+        "p": "Como distinguir JSF de componente client-side moderno?",
+        "o": [
+          "Assumindo que todos usam o mesmo ciclo",
+          "Observando apenas os nomes dos botões",
+          "Concluindo que nenhum usa HTTP",
+          "Comparando onde estado e processamento de interface acontecem"
+        ],
+        "a": 3,
+        "e": "Modelos podem diferir no estado e processamento, embora ambos usem a Web."
+      },
+      {
+        "p": "Como tratar erro em componente de formulário?",
+        "o": [
+          "Associar mensagem ao campo e anunciar o estado",
+          "Remover o valor sem explicação",
+          "Esconder o erro em uma cor",
+          "Expor stack trace ao usuário"
+        ],
+        "a": 0,
+        "e": "Mensagens associadas e acessíveis orientam correção sem revelar detalhes internos."
+      },
+      {
+        "p": "Quando a reutilização de componente é útil?",
+        "o": [
+          "Sempre, mesmo com responsabilidades divergentes",
+          "Quando mantém comportamento e contrato consistentes em vários lugares",
+          "Quando faz todas as consultas do sistema",
+          "Quando não pode ser testado"
+        ],
+        "a": 1,
+        "e": "Reutilização vale quando a unidade mantém propósito coerente e previsível."
+      }
+    ],
+    [
+      {
+        "p": "Qual etapa do ciclo JSF ocorre antes da ação de negócio?",
+        "o": [
+          "Persistência automática em todo caso",
+          "Publicação da página no Git",
+          "Conversão e validação dos valores submetidos",
+          "Criação do banco pelo navegador"
+        ],
+        "a": 2,
+        "e": "Valores passam por conversão e validação antes da operação prosseguir."
+      },
+      {
+        "p": "O que deve ocorrer se a validação falhar?",
+        "o": [
+          "A aplicação deve salvar mesmo assim",
+          "O servidor deve ignorar o campo",
+          "O navegador deve receber segredo",
+          "A ação de negócio não deve prosseguir com valores inválidos"
+        ],
+        "a": 3,
+        "e": "Falha de validação bloqueia o processamento da ação e informa correção."
+      },
+      {
+        "p": "Qual responsabilidade cabe ao bean de apresentação?",
+        "o": [
+          "Organizar estado e interação da tela",
+          "Substituir todas as regras de autorização",
+          "Guardar chave privada no componente",
+          "Controlar o banco diretamente no navegador"
+        ],
+        "a": 0,
+        "e": "A apresentação pode organizar estado; regra e persistência ficam em camadas próprias."
+      },
+      {
+        "p": "Como diferenciar JSF e Spring MVC no plano da disciplina?",
+        "o": [
+          "São frameworks idênticos com nomes diferentes",
+          "JSF é interface Java por componentes; Spring MVC organiza requisições",
+          "JSF é linguagem Java",
+          "Spring MVC é banco relacional"
+        ],
+        "a": 1,
+        "e": "Cada tecnologia tem papel e ciclo de processamento próprios."
+      },
+      {
+        "p": "O que deve ser verificado em um JWT?",
+        "o": [
+          "Somente o texto do token",
+          "A cor do cabeçalho",
+          "Assinatura, validade, emissor, público e permissões",
+          "A existência de uma tela de login"
+        ],
+        "a": 2,
+        "e": "Token assinado requer validação de contexto e autorização."
+      },
+      {
+        "p": "Que evidência confirma integração de ponta a ponta?",
+        "o": [
+          "Apenas que a janela abriu",
+          "O nome da biblioteca instalada",
+          "Um print sem chamada de rede",
+          "Resposta HTTP, regra aplicada e resultado coerente nos dados"
+        ],
+        "a": 3,
+        "e": "O fluxo precisa corresponder entre requisição, regra, persistência e resposta."
+      },
+      {
+        "p": "Como investigar valor antigo após submissão JSF?",
+        "o": [
+          "Inspecionar validação, estado do componente, modelo e renderização",
+          "Alterar CSS aleatoriamente",
+          "Apagar todos os testes",
+          "Mudar o método HTTP sem observar requisição"
+        ],
+        "a": 0,
+        "e": "Cada etapa do ciclo pode explicar por que a representação não mudou."
+      },
+      {
+        "p": "Onde ficam consultas de persistência na arquitetura proposta?",
+        "o": [
+          "No rótulo HTML",
+          "Em componente de acesso a dados ou repositório",
+          "No código de cor CSS",
+          "No token JWT"
+        ],
+        "a": 1,
+        "e": "O repositório isola acesso a dados da apresentação."
+      },
+      {
+        "p": "O que deve entrar na documentação do projeto integrador?",
+        "o": [
+          "Somente imagens decorativas",
+          "Senhas reais dos participantes",
+          "Requisitos, rotas, decisões, testes e limitações",
+          "Apenas nomes de arquivos"
+        ],
+        "a": 2,
+        "e": "Documentação reproduzível registra contrato e evidências sem segredos."
+      },
+      {
+        "p": "Qual prática contribui para desempenho web?",
+        "o": [
+          "Carregar todos os dados em toda chamada",
+          "Desativar toda cache sempre",
+          "Duplicar integrações sem motivo",
+          "Evitar consultas desnecessárias e limitar respostas grandes"
+        ],
+        "a": 3,
+        "e": "Otimizar o fluxo observável reduz custo sem esconder necessidades funcionais."
+      }
+    ]
+  ],
+  "final": [
+    {
+      "p": "O que separa uma resposta estática de uma dinâmica?",
+      "o": [
+        "A dependência de dados ou contexto para produzir a resposta",
+        "A presença de CSS",
+        "O uso de URL",
+        "A existência de um título"
+      ],
+      "a": 0,
+      "e": "A classificação depende de como a resposta é produzida, não só da aparência."
+    },
+    {
+      "p": "Que componente deve impor autorização para gravação?",
+      "o": [
+        "O seletor CSS",
+        "O servidor ou serviço protegido",
+        "O nome do arquivo HTML",
+        "A extensão do navegador"
+      ],
+      "a": 1,
+      "e": "O cliente pode ser manipulado; a autorização precisa ser confirmada no servidor."
+    },
+    {
+      "p": "Qual é a função principal de uma URL?",
+      "o": [
+        "Provar identidade de usuário",
+        "Assinar um JWT",
+        "Identificar e localizar um recurso",
+        "Definir regra de negócio"
+      ],
+      "a": 2,
+      "e": "Endereço não substitui autenticação nem permissão."
+    },
+    {
+      "p": "Que método HTTP é normalmente empregado para leitura?",
+      "o": [
+        "POST",
+        "PATCH",
+        "DELETE",
+        "GET"
+      ],
+      "a": 3,
+      "e": "GET representa uma consulta de recurso sem solicitar alteração."
+    },
+    {
+      "p": "Que código costuma representar falta de permissão?",
+      "o": [
+        "403 Forbidden",
+        "201 Created",
+        "304 Not Modified",
+        "204 No Content"
+      ],
+      "a": 0,
+      "e": "403 comunica que a identidade não tem autorização para a operação."
+    },
+    {
+      "p": "Qual prática protege segredo de produção?",
+      "o": [
+        "Incluir em JavaScript minificado",
+        "Manter em configuração protegida fora do código público",
+        "Guardar em campo oculto",
+        "Registrar no console"
+      ],
+      "a": 1,
+      "e": "Segredos não devem ser distribuídos ao navegador ou ao repositório."
+    },
+    {
+      "p": "O que um DTO deve expor?",
+      "o": [
+        "Todos os campos internos",
+        "Chaves privadas",
+        "Somente os dados necessários ao contrato da API",
+        "Toda tabela do banco"
+      ],
+      "a": 2,
+      "e": "Contrato limitado reduz exposição e acoplamento."
+    },
+    {
+      "p": "Qual vantagem pode advir de cache bem configurado?",
+      "o": [
+        "Eliminar validação de servidor",
+        "Garantir autenticação",
+        "Trocar status HTTP",
+        "Reutilizar recursos e reduzir transferência repetida"
+      ],
+      "a": 3,
+      "e": "Cache melhora entrega, mas precisa acompanhar versões e regras."
+    },
+    {
+      "p": "Que significa inversão de controle em framework?",
+      "o": [
+        "O framework coordena fluxo e chama componentes da aplicação",
+        "O navegador controla o banco",
+        "CSS invoca servidor",
+        "A API é substituída por HTML"
+      ],
+      "a": 0,
+      "e": "Framework pode gerir pontos de extensão e ciclo de requisição."
+    },
+    {
+      "p": "Qual papel Spring Boot desempenha?",
+      "o": [
+        "Substituir toda linguagem Java",
+        "Facilitar inicialização e configuração de aplicações Spring",
+        "Definir conteúdo do banco sem regra",
+        "Criar páginas sem HTTP"
+      ],
+      "a": 1,
+      "e": "Boot simplifica configuração e execução; projeto ainda define responsabilidades."
+    },
+    {
+      "p": "Qual afirmação sobre JSF e Spring MVC é correta?",
+      "o": [
+        "São dois nomes da mesma plataforma",
+        "Ambos são protocolos de rede",
+        "São abordagens distintas para interface e processamento de requisições",
+        "Nenhum pode usar Java"
+      ],
+      "a": 2,
+      "e": "JSF é orientado a componentes de interface; Spring MVC trata requisições no ecossistema Spring."
+    },
+    {
+      "p": "Para que serve injeção de dependências?",
+      "o": [
+        "Guardar credenciais no HTML",
+        "Criar permissões automaticamente",
+        "Minificar as rotas",
+        "Fornecer colaboradores e facilitar substituição ou teste"
+      ],
+      "a": 3,
+      "e": "Dependências explícitas apoiam isolamento e teste."
+    },
+    {
+      "p": "O que um teste de negação verifica?",
+      "o": [
+        "Que operação sem permissão é bloqueada",
+        "Que todo usuário pode acessar tudo",
+        "Que a página tem imagem",
+        "Que o servidor ignora status"
+      ],
+      "a": 0,
+      "e": "Um caso proibido ajuda a conferir autorização real."
+    },
+    {
+      "p": "O que JWT oferece principalmente?",
+      "o": [
+        "Confidencialidade automática de todos os campos",
+        "Token assinado com informação verificável",
+        "Conexão direta ao banco",
+        "Uma página HTML segura"
+      ],
+      "a": 1,
+      "e": "Assinatura não equivale a criptografia do conteúdo."
+    },
+    {
+      "p": "Como lidar com erro de API externa?",
+      "o": [
+        "Exibir stack trace ao público",
+        "Gravar retorno como sucesso",
+        "Tratar falha e devolver estado controlado",
+        "Ignorar prazo de rede"
+      ],
+      "a": 2,
+      "e": "Dependência externa pode falhar e precisa de limite e mensagem apropriados."
+    },
+    {
+      "p": "Como componentes de interface comunicam interação?",
+      "o": [
+        "Por acesso obrigatório ao banco",
+        "Por segredo no CSS",
+        "Por alteração de DNS",
+        "Por entradas, estado e eventos com contrato"
+      ],
+      "a": 3,
+      "e": "Componentes coordenam comportamento visual e comunicação de forma limitada."
+    },
+    {
+      "p": "Qual cuidado de acessibilidade deve acompanhar componente?",
+      "o": [
+        "Rótulo e foco perceptível",
+        "Erro apenas por cor",
+        "Remoção de navegação por teclado",
+        "Texto alternativo ausente sempre"
+      ],
+      "a": 0,
+      "e": "Rótulo e foco ajudam a identificar e operar controles."
+    },
+    {
+      "p": "Por que separar controlador e serviço?",
+      "o": [
+        "Para duplicar a mesma regra em telas",
+        "Para separar adaptação HTTP de regra de aplicação",
+        "Para remover contratos",
+        "Para esconder método"
+      ],
+      "a": 1,
+      "e": "Responsabilidades distintas são mais fáceis de manter e testar."
+    },
+    {
+      "p": "O que uma resposta 404 indica em geral?",
+      "o": [
+        "Autenticação válida",
+        "Criação concluída",
+        "Recurso ou rota não encontrado",
+        "Cache expirado com certeza"
+      ],
+      "a": 2,
+      "e": "404 representa ausência do recurso ou caminho solicitado."
+    },
+    {
+      "p": "Qual ação reduz efeitos duplicados em repetição de chamada?",
+      "o": [
+        "Reenviar infinitamente sem controle",
+        "Apagar logs",
+        "Trocar CSS",
+        "Projetar operação com idempotência ou chave de deduplicação"
+      ],
+      "a": 3,
+      "e": "Repetições podem ocorrer por demora; o desenho deve limitar duplicidade."
+    },
+    {
+      "p": "Para que serve uma validação no cliente?",
+      "o": [
+        "Ajudar correção antes de enviar a solicitação",
+        "Substituir autorização de servidor",
+        "Garantir integridade do banco",
+        "Proteger segredo no navegador"
+      ],
+      "a": 0,
+      "e": "Validação client-side melhora interação, mas pode ser contornada."
+    },
+    {
+      "p": "O que representa estado vazio em uma interface?",
+      "o": [
+        "Erro de conexão necessariamente",
+        "Consulta concluída sem registros",
+        "Autenticação sempre inválida",
+        "Servidor necessariamente desligado"
+      ],
+      "a": 1,
+      "e": "Vazio e falha são estados distintos e devem ser comunicados separadamente."
+    },
+    {
+      "p": "Qual objetivo do MVC?",
+      "o": [
+        "Eliminar camada de servidor",
+        "Transformar JSF em protocolo",
+        "Organizar colaboração entre entrada, modelo e apresentação",
+        "Impedir que existam testes"
+      ],
+      "a": 2,
+      "e": "MVC oferece separação conceitual, com detalhes variando por tecnologia."
+    },
+    {
+      "p": "O que uma CDN pode distribuir com eficiência?",
+      "o": [
+        "Permissões internas de banco",
+        "Senhas de usuários",
+        "Regras privadas de negócio",
+        "Cópias de recursos estáticos"
+      ],
+      "a": 3,
+      "e": "CDNs servem conteúdo replicável; autorização e dados protegidos exigem outra camada."
+    },
+    {
+      "p": "O que o ciclo de JSF pode explicar?",
+      "o": [
+        "Quando valores são convertidos, validados e renderizados",
+        "Como CSS escolhe domínio",
+        "Por que uma API deixou de ser HTTP",
+        "Como banco gera cor"
+      ],
+      "a": 0,
+      "e": "O ciclo organiza processamento de componentes server-side."
+    },
+    {
+      "p": "Qual papel de um adaptador de integração?",
+      "o": [
+        "Guardar token em HTML",
+        "Traduzir contrato externo para formato interno esperado",
+        "Desenhar todo o site",
+        "Substituir testes"
+      ],
+      "a": 1,
+      "e": "Adaptador isola mudanças de formato e dependência externa."
+    },
+    {
+      "p": "Que evidência compõe um teste de ponta a ponta?",
+      "o": [
+        "Somente o nome da classe",
+        "Só o título do site",
+        "Solicitação, regra aplicada e resultado apresentado",
+        "Uma dependência instalada"
+      ],
+      "a": 2,
+      "e": "O fluxo completo liga interface, servidor, dados e resposta."
+    },
+    {
+      "p": "Qual política de cache é adequada?",
+      "o": [
+        "A mesma para todo dado sensível",
+        "Sem prazo para qualquer conteúdo",
+        "Sempre guardar resposta privada em público",
+        "Compatível com atualização, privacidade e versão do recurso"
+      ],
+      "a": 3,
+      "e": "Cache considera atualização e confidencialidade."
+    },
+    {
+      "p": "Como comparar frameworks com rigor?",
+      "o": [
+        "Manter regra equivalente e observar benefício e custo",
+        "Contar anotações",
+        "Escolher só pelo nome",
+        "Ignorar testes e atualizações"
+      ],
+      "a": 0,
+      "e": "Comparação justa observa requisitos, desempenho, manutenção e testes."
+    },
+    {
+      "p": "Qual é a finalidade de uma documentação de API?",
+      "o": [
+        "Publicar senha de produção",
+        "Registrar rotas, métodos, dados e respostas",
+        "Substituir implementação",
+        "Ocultar erros"
+      ],
+      "a": 1,
+      "e": "Contrato documentado facilita integração e verificação por equipes."
+    }
+  ]
+}

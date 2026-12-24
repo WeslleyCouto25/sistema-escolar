@@ -1,0 +1,1057 @@
+\documentclass[11pt,oneside]{book}
+\usepackage[utf8]{inputenc}
+\pdfmapfile{+cm.map}
+\usepackage[a4paper,margin=2.3cm]{geometry}
+\usepackage{setspace}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue}
+\setstretch{1.3}
+\setlist{itemsep=2pt,topsep=4pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{POO | SIGEU}
+\fancyhead[R]{\leftmark}
+\fancyfoot[C]{\thepage}
+\setlength{\headheight}{15pt}
+\begin{document}
+\frontmatter
+\begin{titlepage}
+\centering
+\vspace*{2.5cm}
+{\Huge\bfseries Paradigmas de Programação I:\\[0.3cm] Programação Orientada a Objetos (POO)\par}
+\vspace{1.2cm}
+{\Large Apostila técnica e caderno de atividades\par}
+\vfill
+Instituto SIGEU\\
+Carga horária de referência: 80 horas\\
+Edição didática: dezembro de 2026
+\vspace*{1cm}
+\end{titlepage}
+\tableofcontents
+\mainmatter
+\chapter{AULA 1 - FUNDAMENTOS DA POO}
+\section{Fundamentos, paradigmas e responsabilidades}
+\noindent\textbf{Videoaula:} Aula 1.\par\medskip
+\subsection{Paradigma, abstração e responsabilidade}
+Um paradigma de programação organiza a maneira como uma solução é descrita, dividida e verificada. No estilo procedural, o programador costuma representar o trabalho como uma sequência de procedimentos que recebem dados e produzem resultados. No estilo funcional, funções e transformações de valores ganham destaque, com atenção à composição e à redução de efeitos colaterais. Na programação orientada a objetos, a modelagem reúne estado e comportamento em unidades que representam conceitos ou responsabilidades do domínio. Essas perspectivas podem coexistir: um programa orientado a objetos também pode usar funções puras, coleções imutáveis e algoritmos procedurais quando isso deixa a solução mais clara. O objetivo não é converter cada substantivo de um enunciado em uma classe. O trabalho começa por compreender o problema, identificar mudanças relevantes e escolher abstrações que expressem regras estáveis. Em um sistema de biblioteca, por exemplo, `Livro`, `Empréstimo` e `Usuário` podem ser conceitos úteis, mas uma classe para cada palavra do texto criaria estruturas sem responsabilidade real. A abstração seleciona propriedades importantes para o objetivo atual e deixa detalhes irrelevantes fora do modelo. Essa seleção reduz o descompasso entre a linguagem do domínio e a linguagem do código, sem prometer que o código reproduzirá perfeitamente o mundo. Uma classe `Empréstimo` pode expressar prazo, devolução e situação; ela não precisa modelar cada aspecto físico de um livro. O modelo também evolui quando requisitos, regras ou evidências mudam. Ao comparar paradigmas, avalie legibilidade, modularidade, mutabilidade, testabilidade e custo de mudança, em vez de tratar uma abordagem como solução universal. Em projetos pequenos, poucas funções e estruturas simples podem ser superiores a uma hierarquia extensa. Em sistemas que concentram regras e relações, objetos bem definidos ajudam a proteger invariantes e a localizar responsabilidades.\par
+\subsection{Identidade, estado, comportamento e mensagens}
+Um objeto pode ser analisado por três dimensões relacionadas: identidade, estado e comportamento. A identidade distingue uma ocorrência de outras, mesmo quando duas ocorrências guardam valores iguais. O estado reúne dados que descrevem a condição atual, como saldo, endereço ou etapa de uma solicitação. O comportamento corresponde às operações que o objeto oferece e às regras que aplica ao estado. Em um sistema bancário, duas contas podem ter o mesmo titular e saldo, mas continuam sendo contas distintas porque possuem identidades próprias. A operação `depositar` deve validar a quantia e alterar o saldo de acordo com uma regra definida; simplesmente modificar um número em vários pontos espalharia a regra pelo programa. A comunicação entre objetos ocorre por chamadas de métodos, eventos ou mensagens, dependendo da linguagem e da arquitetura. O objeto que solicita uma operação precisa conhecer um contrato suficiente para usá-la, mas não deve depender dos detalhes internos de implementação. Essa separação ajuda a substituir uma representação sem reescrever todos os clientes. Coesão descreve o quanto os elementos de uma unidade trabalham para uma responsabilidade comum; acoplamento descreve as dependências entre unidades. Uma classe que valida documentos, envia mensagens, calcula impostos e grava registros tem baixa coesão. Um conjunto de classes que conhece diretamente detalhes internos umas das outras tem acoplamento alto. Esses sinais não são números absolutos: servem para orientar revisão e discussão. Uma regra prática é perguntar se a mudança de uma política de negócio exigiria editar muitas classes sem relação clara. Se isso acontecer, responsabilidades podem estar misturadas. Na atividade de modelagem, identifique primeiro os objetos que participam de um caso de uso, as informações de que precisam, as mensagens trocadas e os resultados observáveis. Depois, escolha quais dados devem ficar privados e quais operações serão públicas. Essa sequência liga a abstração ao comportamento verificável e evita começar por uma coleção de classes vazias.\par
+\section{Dinâmicas de aprendizagem}
+Percurso da aula: leitura orientada, carrossel de síntese, atividade interativa, checagem de estudo e reflexão aplicada. Use os materiais da unidade para registrar evidências e revisar suas decisões.\par
+\begin{enumerate}
+\item \textbf{Associe conceitos e responsabilidades}. Associe conceitos e responsabilidades
+\item \textbf{Caso: biblioteca digital}. Caso: biblioteca digital
+\end{enumerate}
+\section{Banco de questões da aula}
+\begin{enumerate}
+\item \textbf{Qual característica diferencia a modelagem orientada a objetos?}
+\begin{enumerate}[label=\Alph*)]
+\item Representar responsabilidades por objetos que combinam estado e comportamento.
+\item Executar somente comandos em sequência.
+\item Proibir o uso de funções.
+\item Armazenar todos os dados em variáveis globais.
+\end{enumerate}
+\textbf{Gabarito: }A. \emph{Objetos reúnem estado e operações ligadas a responsabilidades; outros estilos podem coexistir no mesmo programa.}
+\item \textbf{Abstração, em um modelo de software, é principalmente:}
+\begin{enumerate}[label=\Alph*)]
+\item Copiar todos os detalhes do mundo real.
+\item Selecionar características pertinentes ao objetivo e omitir detalhes irrelevantes.
+\item Transformar cada substantivo em uma classe.
+\item Ocultar qualquer regra do usuário.
+\end{enumerate}
+\textbf{Gabarito: }B. \emph{A abstração é uma seleção orientada ao problema, não uma reprodução integral do mundo.}
+\item \textbf{Duas contas com mesmo titular e saldo podem ser objetos distintos porque:}
+\begin{enumerate}[label=\Alph*)]
+\item O estado nunca pode ser igual.
+\item Todo atributo cria identidade.
+\item Identidade pode distinguir ocorrências mesmo quando os valores coincidem.
+\item A igualdade de valores é impossível em POO.
+\end{enumerate}
+\textbf{Gabarito: }C. \emph{Identidade e igualdade por valor são conceitos diferentes.}
+\item \textbf{Coesão alta numa classe significa que:}
+\begin{enumerate}[label=\Alph*)]
+\item Ela possui muitas dependências externas.
+\item Suas operações e dados colaboram para uma responsabilidade coerente.
+\item Todos os seus atributos são públicos.
+\item Ela precisa herdar de várias classes.
+\end{enumerate}
+\textbf{Gabarito: }B. \emph{Coesão mede a relação interna entre elementos e a responsabilidade da unidade.}
+\item \textbf{Acoplamento excessivo tende a:}
+\begin{enumerate}[label=\Alph*)]
+\item Aumentar a independência entre módulos.
+\item Tornar mudanças locais sem efeito.
+\item Fazer componentes dependerem de detalhes uns dos outros.
+\item Eliminar a necessidade de testes.
+\end{enumerate}
+\textbf{Gabarito: }C. \emph{Dependências concretas e cruzadas ampliam o impacto de mudanças.}
+\item \textbf{O estilo procedural e o orientado a objetos:}
+\begin{enumerate}[label=\Alph*)]
+\item Não podem aparecer no mesmo sistema.
+\item Podem coexistir quando cada abordagem atende melhor a uma parte.
+\item São sinônimos.
+\item Exigem linguagens diferentes.
+\end{enumerate}
+\textbf{Gabarito: }B. \emph{Paradigmas são escolhas de organização, e não barreiras que proíbem combinação.}
+\item \textbf{Uma mensagem enviada a um objeto normalmente solicita:}
+\begin{enumerate}[label=\Alph*)]
+\item Uma operação oferecida por seu contrato.
+\item A leitura de qualquer variável global.
+\item A alteração direta de todos os seus campos.
+\item A troca de sua identidade.
+\end{enumerate}
+\textbf{Gabarito: }A. \emph{A comunicação ocorre por operações ou eventos definidos na interface do objeto.}
+\item \textbf{Qual desenho concentra responsabilidades demais?}
+\begin{enumerate}[label=\Alph*)]
+\item Uma classe Pedido controla seus itens e estado.
+\item Uma classe que calcula impostos, envia e-mails e grava pagamentos sem coesão.
+\item Um adapter converte uma API externa.
+\item Uma estratégia calcula uma modalidade de frete.
+\end{enumerate}
+\textbf{Gabarito: }B. \emph{Misturar regras sem relação cria baixa coesão e dificulta testes e mudanças.}
+\item \textbf{Uma classe de domínio deve ser escolhida principalmente por:}
+\begin{enumerate}[label=\Alph*)]
+\item A presença de um substantivo no enunciado.
+\item Uma responsabilidade e regras identificáveis no problema.
+\item O desejo de aumentar a contagem de arquivos.
+\item Uma convenção de criar uma classe para cada tela.
+\end{enumerate}
+\textbf{Gabarito: }B. \emph{Classes devem sustentar responsabilidades reais, não apenas refletir palavras ou telas.}
+\item \textbf{Uma vantagem de manter uma regra dentro do objeto responsável é:}
+\begin{enumerate}[label=\Alph*)]
+\item Espalhar a regra por vários clientes.
+\item Proteger invariantes e localizar a mudança.
+\item Eliminar a necessidade de nomear operações.
+\item Transformar qualquer erro em sucesso.
+\end{enumerate}
+\textbf{Gabarito: }B. \emph{A regra fica próxima do estado que controla e pode ser validada de modo consistente.}
+\end{enumerate}
+\chapter{AULA 2 - DEFINIÇÃO DE OBJETO E ATRIBUTOS}
+\section{Identidade, estado, atributos e referências}
+\noindent\textbf{Videoaula:} Aula 2.\par\medskip
+\subsection{Estado, atributos e identidade observável}
+Um atributo é uma informação mantida por um objeto para apoiar sua identidade, seu estado ou suas decisões. O nome de um atributo deve indicar o significado do dado no domínio, e o tipo precisa representar os valores que a regra aceita. Um preço pode exigir uma representação decimal adequada a dinheiro; uma data de vencimento deve ser uma data, não uma frase que cada trecho do sistema interpreta de modo diferente. Atributos não são apenas campos de armazenamento: eles participam de invariantes. Uma quantidade de estoque não pode ser negativa se o domínio proíbe essa condição; uma data final não pode preceder a data inicial; um identificador não deve mudar depois que o objeto foi registrado. Em Python, uma instância pode guardar atributos próprios em `self`, mas o acesso direto a todos eles cria uma interface acidental. A classe pode oferecer métodos e propriedades que validam transições e preservam regras. Também é necessário distinguir identidade de igualdade. Dois objetos `Produto` podem ter a mesma descrição e o mesmo preço e ainda representar itens distintos no catálogo. Em outras situações, igualdade por valor é adequada, como para uma coordenada ou uma quantia monetária imutável. A decisão precisa ser explícita porque afeta pesquisa em coleções, comparação, cache e testes. Atributos de classe são compartilhados por instâncias; atributos de instância pertencem a cada objeto. Um valor mutável compartilhado como lista de histórico, definido no corpo da classe, pode fazer uma conta herdar dados de outra. Por isso, estruturas mutáveis que pertencem ao objeto são inicializadas no construtor da instância. Ao projetar atributos, registre o significado, a fonte, os limites, a mutabilidade e as operações que os alteram. Esse inventário ajuda a evitar campos redundantes, sincronizações confusas e estados impossíveis. O melhor objeto não é o que contém mais dados; é aquele que mantém exatamente o estado necessário para cumprir seu contrato.\par
+\subsection{Referências, cópias e ciclos de vida}
+Variáveis que guardam objetos normalmente mantêm referências às instâncias. Copiar uma referência não cria uma cópia independente: se `b = a`, os dois nomes podem apontar para o mesmo objeto, e uma mutação feita por `b` será observada ao consultar `a`. Uma cópia rasa pode duplicar a estrutura externa de uma lista e conservar referências compartilhadas nos elementos internos; uma cópia profunda percorre estruturas aninhadas, mas também pode ser inadequada se a identidade compartilhada tiver significado. É preciso decidir se o método recebe uma referência que pode ser alterada, se devolve o próprio objeto ou se produz um novo valor. Essa escolha aparece em contratos de API, atualização de estado, concorrência e testes. O ciclo de vida de um objeto também importa. Uma `LinhaPedido` pode pertencer ao pedido que a contém, enquanto um `Produto` do catálogo existe independentemente de um pedido específico. A criação e o descarte devem refletir essas relações. Ao modelar um pedido, guarde referências às linhas e ao cliente apenas quando as regras do sistema precisarem delas; evite manter cópias divergentes de preço, endereço e descrição sem registrar como serão atualizadas. Para identificar objetos, prefira chaves estáveis e explícitas a depender de endereços de memória ou da posição atual em uma lista. Em estruturas de dados, a identidade pode ser garantida por um identificador de banco, uma chave natural bem escolhida ou uma combinação definida no domínio. Em Python, `is` verifica se duas referências apontam para a mesma instância; `==` delega a comparação de valor definida pela classe. A diferença aparece em testes que parecem corretos por coincidência e em coleções que usam igualdade e hash. Um projeto deve declarar qual comportamento é esperado, principalmente para objetos que entram em `set` ou são usados como chaves de dicionário. A modelagem melhora quando cada vínculo tem uma razão, cada referência possui um ciclo de vida compreensível e cada operação deixa claro se altera um objeto existente ou cria outro.\par
+\section{Dinâmicas de aprendizagem}
+Percurso da aula: leitura orientada, carrossel de síntese, atividade interativa, checagem de estudo e reflexão aplicada. Use os materiais da unidade para registrar evidências e revisar suas decisões.\par
+\begin{enumerate}
+\item \textbf{Laboratório: valor e estado}. Laboratório: valor e estado
+\item \textbf{Classifique os dados do objeto}. Classifique os dados do objeto
+\end{enumerate}
+\section{Banco de questões da aula}
+\begin{enumerate}
+\item \textbf{Um atributo de instância representa, em geral:}
+\begin{enumerate}[label=\Alph*)]
+\item Um dado próprio de uma ocorrência do tipo.
+\item Um valor sempre compartilhado por todas as instâncias.
+\item Uma tabela do banco obrigatória.
+\item Uma função global.
+\end{enumerate}
+\textbf{Gabarito: }A. \emph{Atributos de instância pertencem ao estado de um objeto específico.}
+\item \textbf{Em Python, `b = a` quando `a` referencia um objeto normalmente:}
+\begin{enumerate}[label=\Alph*)]
+\item Cria uma cópia profunda.
+\item Cria uma segunda referência ao mesmo objeto.
+\item Converte o objeto em texto.
+\item Torna o objeto imutável.
+\end{enumerate}
+\textbf{Gabarito: }B. \emph{A atribuição de referência não duplica automaticamente o objeto.}
+\item \textbf{O operador `is` compara:}
+\begin{enumerate}[label=\Alph*)]
+\item Conteúdo textual.
+\item Valores definidos por `\_\_eq\_\_`.
+\item Identidade da instância referenciada.
+\item Ordenação numérica.
+\end{enumerate}
+\textbf{Gabarito: }C. \emph{`is` responde se as referências apontam para a mesma instância.}
+\item \textbf{Uma lista mutável definida como atributo de classe pode causar:}
+\begin{enumerate}[label=\Alph*)]
+\item Compartilhamento acidental entre instâncias.
+\item Cópia automática por objeto.
+\item Conversão para tupla.
+\item Erro de sintaxe sempre.
+\end{enumerate}
+\textbf{Gabarito: }A. \emph{Atributos mutáveis de classe são compartilhados; estado próprio deve ser criado por instância.}
+\item \textbf{Uma invariante de objeto é:}
+\begin{enumerate}[label=\Alph*)]
+\item Uma condição que deve permanecer verdadeira após operações públicas.
+\item Uma variável sem tipo.
+\item Uma anotação de documentação sem efeito de projeto.
+\item Uma cópia de segurança.
+\end{enumerate}
+\textbf{Gabarito: }A. \emph{Operações precisam manter as condições que definem estados válidos.}
+\item \textbf{Uma propriedade `@property` é útil quando:}
+\begin{enumerate}[label=\Alph*)]
+\item É preciso expor leitura ou validação com uma interface de atributo.
+\item Todo campo precisa de getter e setter sem regra.
+\item A classe não possui estado.
+\item A intenção é tornar todos os atributos públicos.
+\end{enumerate}
+\textbf{Gabarito: }A. \emph{Propriedades podem calcular valores ou validar atribuições sem criar setters vazios.}
+\item \textbf{Objetos de valor costumam ser bons candidatos à imutabilidade quando:}
+\begin{enumerate}[label=\Alph*)]
+\item A identidade independente não importa e o valor deve ser estável.
+\item Cada campo precisa mudar livremente.
+\item Não há regras no domínio.
+\item É necessário compartilhar mutações ocultas.
+\end{enumerate}
+\textbf{Gabarito: }A. \emph{Imutabilidade reduz efeitos colaterais em valores cujo significado depende do conteúdo.}
+\item \textbf{Se `\_\_eq\_\_` considera dois objetos iguais, `\_\_hash\_\_` deve:}
+\begin{enumerate}[label=\Alph*)]
+\item Ser diferente para cada comparação.
+\item Ser compatível com a igualdade definida.
+\item Mudar sempre que o método for chamado.
+\item Ignorar todos os atributos.
+\end{enumerate}
+\textbf{Gabarito: }B. \emph{Objetos iguais precisam ter hashes iguais para uso correto em conjuntos e dicionários.}
+\item \textbf{Uma cópia rasa de uma estrutura aninhada pode:}
+\begin{enumerate}[label=\Alph*)]
+\item Duplicar todos os objetos internos sem exceção.
+\item Manter referências compartilhadas nos elementos internos.
+\item Apagar as referências externas.
+\item Garantir imutabilidade.
+\end{enumerate}
+\textbf{Gabarito: }B. \emph{A cópia rasa duplica a estrutura externa, mas pode conservar objetos internos compartilhados.}
+\item \textbf{Para escolher atributos de uma classe, convém documentar:}
+\begin{enumerate}[label=\Alph*)]
+\item Significado, tipo, limites, mutabilidade e operações de alteração.
+\item Somente a cor da tela.
+\item A ordem alfabética dos arquivos.
+\item A quantidade de comentários no código.
+\end{enumerate}
+\textbf{Gabarito: }A. \emph{Essas informações tornam explícito o contrato e ajudam a evitar estados impossíveis.}
+\end{enumerate}
+\chapter{AULA 3 - DEFINIÇÃO DE CLASSE E PROJETO DE OBJETO}
+\section{Requisitos, casos de uso e projeto de classes}
+\noindent\textbf{Videoaula:} Aula 3.\par\medskip
+\subsection{Requisitos, casos de uso e fronteiras}
+Projetar uma classe começa antes da escrita da classe: começa na descoberta de requisitos e na delimitação do sistema. Requisito funcional descreve uma capacidade observável, como emitir uma reserva; requisito não funcional registra uma condição de qualidade, como tempo de resposta ou controle de acesso; regra de negócio determina uma decisão que precisa ser respeitada, como o limite de empréstimos ativos por usuário. Casos de uso organizam objetivos de atores e respostas do sistema. Um ator representa um papel externo, não necessariamente uma pessoa específica; um serviço de pagamento ou outro sistema também pode atuar na fronteira. O fluxo principal mostra uma realização bem-sucedida, enquanto fluxos alternativos e exceções registram situações diferentes, como ausência de estoque, autorização recusada ou falha de rede. Pré-condições e pós-condições deixam explícito o que deve ser verdadeiro antes e depois de uma operação. Relações UML `include`, `extend` e generalização têm significados próprios: inclusão reutiliza comportamento obrigatório; extensão acrescenta comportamento sob condições; generalização relaciona especializações com uma abstração mais ampla. Elas não devem ser usadas apenas para deixar o diagrama mais ornamentado. Rastreabilidade liga uma regra a um caso de uso, a responsabilidades, a testes e a código. Uma tabela simples de rastreabilidade pode registrar identificador, requisito, operação que o atende, classe responsável e teste que comprova o comportamento. A fronteira do sistema ajuda a impedir que interfaces externas sejam confundidas com classes internas. Em um sistema de pedidos, o cliente inicia uma solicitação, mas `Pedido` pode controlar itens e estado; `ServicoDePagamento` coordena a interação com um provedor; `RepositorioDePedidos` define como persistir e recuperar. Ainda não é preciso decidir cada tabela ou framework. Primeiro, organize os objetivos e os fluxos. Depois, proponha objetos que cooperem para realizá-los. Uma classe deve nascer de uma responsabilidade identificável e de comportamentos que podem ser explicados por regras ou cenários, não apenas de uma categoria gramatical encontrada no enunciado.\par
+\subsection{Modelagem de classes e objetos}
+Um diagrama de classes descreve tipos, atributos, operações e relações possíveis entre eles. Um diagrama de objetos apresenta instâncias concretas e vínculos em um momento específico; ele ajuda a conferir se o modelo estrutural pode representar uma situação real. A notação deve ser lida com cuidado: visibilidade pública, privada e protegida varia entre linguagens, e o símbolo UML não executa encapsulamento por si só. Multiplicidades registram quantas instâncias podem participar de uma associação; navegabilidade e papéis indicam como o modelo conceitual permite percorrer relações. Antes de desenhar, escreva uma descrição de cenário: "a pessoa seleciona dois itens, confirma a entrega e recebe um número de pedido". Liste os dados necessários, as mensagens e as decisões. Em seguida, distribua operações entre objetos. `Pedido.adicionar\_item` pode verificar o estado do pedido, `ItemPedido` pode calcular seu subtotal, e uma política externa pode definir desconto. O dono da operação deve ter as informações necessárias para aplicá-la, mas não precisa concentrar toda a aplicação. Diagramas de sequência registram linhas de vida e mensagens em ordem temporal; fragmentos `alt`, `opt` e `loop` representam alternativas, trechos opcionais e repetição. Diagramas de comunicação enfatizam os vínculos entre participantes. Diagramas de atividades representam fluxos, decisões, paralelismo e raias de responsabilidade. Máquinas de estado mostram como eventos levam uma instância de um estado válido a outro, incluindo condições de transição. Os modelos devem ser consistentes entre si: se um caso de uso promete cancelamento após envio, a classe e a máquina de estados precisam explicar se isso é possível e quais efeitos serão revertidos. O diagrama útil é aquele que responde a uma pergunta de projeto, como "quem conhece o provedor externo?" ou "em que estado o pedido pode receber itens?". Não é necessário desenhar todo o sistema em uma única folha. Modelos menores, revisados com cenários e testes, tornam as decisões mais legíveis e evitam que a UML vire documentação sem ligação com o código.\par
+\section{Dinâmicas de aprendizagem}
+Percurso da aula: leitura orientada, carrossel de síntese, atividade interativa, checagem de estudo e reflexão aplicada. Use os materiais da unidade para registrar evidências e revisar suas decisões.\par
+\begin{enumerate}
+\item \textbf{Ordene o percurso de modelagem}. Ordene o percurso de modelagem
+\item \textbf{Caso: reserva de equipamento}. Caso: reserva de equipamento
+\end{enumerate}
+\section{Banco de questões da aula}
+\begin{enumerate}
+\item \textbf{Um requisito não funcional descreve principalmente:}
+\begin{enumerate}[label=\Alph*)]
+\item Uma condição de qualidade, como desempenho ou segurança.
+\item Uma regra de cálculo de desconto apenas.
+\item Um nome de classe.
+\item Um comando SQL específico.
+\end{enumerate}
+\textbf{Gabarito: }A. \emph{Requisitos não funcionais registram qualidades e restrições do sistema.}
+\item \textbf{Num caso de uso, um ator é:}
+\begin{enumerate}[label=\Alph*)]
+\item Sempre uma classe interna.
+\item Um papel externo que interage com o sistema.
+\item Uma tabela de dados.
+\item Um método privado.
+\end{enumerate}
+\textbf{Gabarito: }B. \emph{Atores representam papéis externos, inclusive serviços e outros sistemas.}
+\item \textbf{A relação UML `include` indica normalmente:}
+\begin{enumerate}[label=\Alph*)]
+\item Comportamento obrigatório reutilizado por outro caso de uso.
+\item Comportamento opcional sem condição.
+\item Herança entre tabelas.
+\item Uma dependência de pacote circular.
+\end{enumerate}
+\textbf{Gabarito: }A. \emph{`include` representa uma parte incorporada obrigatoriamente ao fluxo do caso de uso base.}
+\item \textbf{Uma relação `extend` é adequada para:}
+\begin{enumerate}[label=\Alph*)]
+\item Comportamento adicional condicionado ou opcional.
+\item Todo comportamento obrigatório.
+\item A composição física de objetos.
+\item A chave primária de uma tabela.
+\end{enumerate}
+\textbf{Gabarito: }A. \emph{`extend` acrescenta comportamento em pontos de extensão sob condições.}
+\item \textbf{Um diagrama de sequência enfatiza:}
+\begin{enumerate}[label=\Alph*)]
+\item Ordem temporal das mensagens entre participantes.
+\item Somente colunas de banco.
+\item Distribuição geográfica de usuários.
+\item Cores das interfaces.
+\end{enumerate}
+\textbf{Gabarito: }A. \emph{Linhas de vida e mensagens registram a cooperação ao longo do tempo.}
+\item \textbf{Um diagrama de objetos mostra:}
+\begin{enumerate}[label=\Alph*)]
+\item Instâncias e vínculos concretos num cenário.
+\item Somente tipos abstratos possíveis.
+\item A implantação dos servidores exclusivamente.
+\item Requisitos não funcionais sem exemplo.
+\end{enumerate}
+\textbf{Gabarito: }A. \emph{Objetos são exemplos concretos de instâncias do modelo estrutural.}
+\item \textbf{Pré-condições e pós-condições ajudam a:}
+\begin{enumerate}[label=\Alph*)]
+\item Definir o que deve valer antes e depois de uma operação.
+\item Escolher a fonte do compilador.
+\item Substituir todos os testes.
+\item Esconder fluxos de exceção.
+\end{enumerate}
+\textbf{Gabarito: }A. \emph{Contratos registram condições de entrada e resultados esperados.}
+\item \textbf{Rastreabilidade liga um requisito a:}
+\begin{enumerate}[label=\Alph*)]
+\item Responsabilidades, implementação e testes que o atendem.
+\item Somente a uma cor de diagrama.
+\item Uma senha de banco de dados.
+\item Um arquivo aleatório.
+\end{enumerate}
+\textbf{Gabarito: }A. \emph{A rastreabilidade ajuda a conferir cobertura e impacto de mudanças.}
+\item \textbf{Multiplicidade em UML descreve:}
+\begin{enumerate}[label=\Alph*)]
+\item Quantas instâncias podem participar de uma relação.
+\item O tamanho do arquivo fonte.
+\item O número de métodos por classe.
+\item A prioridade do teste.
+\end{enumerate}
+\textbf{Gabarito: }A. \emph{Multiplicidades como 0..1 e 1..* expressam limites da associação.}
+\item \textbf{Um diagrama útil deve:}
+\begin{enumerate}[label=\Alph*)]
+\item Responder a uma pergunta de projeto ou comunicação.
+\item Conter todos os detalhes do sistema em uma página.
+\item Ser criado sem relação com requisitos.
+\item Substituir o comportamento executável.
+\end{enumerate}
+\textbf{Gabarito: }A. \emph{Modelos menores e ligados a decisões concretas são mais fáceis de revisar.}
+\end{enumerate}
+\chapter{AULA 4 - ESTRUTURAS DO OBJETO E PROPRIEDADES}
+\section{Encapsulamento, propriedades e relacionamentos}
+\noindent\textbf{Videoaula:} Aula 4.\par\medskip
+\subsection{Encapsulamento, invariantes e propriedades}
+Encapsulamento significa controlar as operações disponíveis sobre um estado e preservar as regras que tornam esse estado válido. Em Python, o sublinhado em `\_atributo` comunica uma convenção de uso interno; ele não cria uma barreira rígida como em algumas linguagens. A proteção real vem do desenho da interface, da validação e dos testes. Uma propriedade (`@property`) pode expor uma leitura calculada ou validar uma atribuição sem obrigar o cliente a chamar um método com nome diferente. Isso não significa que todo atributo precise de getter e setter. Se o cliente pode escrever qualquer valor e a classe apenas repassa a atribuição, os métodos não protegem regra alguma. Considere `temperatura`: o domínio pode aceitar uma faixa definida e rejeitar `NaN`; a propriedade precisa validar a entrada e deixar claro se a unidade é Celsius ou Kelvin. Para uma conta, `saldo` pode ser somente leitura externa, e operações `depositar` e `sacar` podem verificar quantias, limites e estado da conta. A invariante deve permanecer verdadeira após toda operação pública. Construtores também precisam validar os valores iniciais e não deixar o objeto pela metade. Quando uma alteração envolve várias etapas, uma operação pode calcular as novas condições primeiro e só depois aplicar a mudança, evitando estado parcial. Um método não deve devolver uma lista interna mutável se o chamador puder quebrar uma regra ao alterá-la; pode retornar uma cópia, uma visão imutável ou uma consulta específica. Objetos de valor, como `IntervaloData` e `Dinheiro`, são bons candidatos à imutabilidade quando a identidade independente não é importante. Imutabilidade reduz efeitos colaterais, simplifica compartilhamento e torna resultados mais previsíveis, embora não seja uma regra para todo objeto. A escolha entre campo, propriedade e método depende do significado: leitura simples, derivação ou comando com efeito. Um contrato de classe deve explicar quais valores aceita, quais erros produz e que mudança observável ocorre. Esse contrato orienta implementação, integração e casos de teste de fronteira.\par
+\subsection{Associações, composição e estruturas relacionadas}
+Uma associação representa um vínculo entre objetos, e suas multiplicidades expressam limites que precisam corresponder às regras do domínio. Um cliente pode ter zero ou muitos pedidos; cada pedido pode possuir uma ou mais linhas; a linha pode referenciar um produto do catálogo. Uma associação unária liga instâncias do mesmo tipo, como uma categoria que contém subcategorias. Uma classe associativa aparece quando a relação também guarda informações, como data e papel de uma pessoa em um projeto. Agregação e composição são relações todo-parte, mas seu uso precisa descrever ciclo de vida, não decoração gráfica. Na composição, a parte costuma depender do todo para existir como componente daquele objeto: linhas de pedido podem ser removidas junto com um rascunho de pedido. Na agregação, a parte pode viver separadamente e participar de vínculos com mais de um conjunto. A interpretação deve ser documentada porque ferramentas e equipes podem aplicar convenções diferentes à agregação. Navegabilidade diz quais referências o código mantém, e não obriga a guardar uma relação bidirecional em todos os objetos. Relações nos dois sentidos exigem sincronização: adicionar uma linha ao pedido e, ao mesmo tempo, definir seu pedido pai precisa acontecer como uma única operação consistente. Associações profundas demais podem criar dependências circulares e tornar testes difíceis. Em várias situações, uma consulta por repositório ou serviço é mais adequada do que manter coleções inteiras em memória. Também é preciso distinguir relação de uso: `Relatorio` pode depender de `Pedido` para produzir uma saída sem ser parte do pedido. Ao transformar UML em código, defina o lado responsável por criar, remover e validar cada vínculo; registre cardinalidade e comportamento ao excluir objetos; e teste os casos de zero, um e vários elementos. Um modelo bem estruturado evita referências órfãs, duplicação de dados e regras distribuídas em muitos pontos. A arquitetura se mantém coerente quando os vínculos contam a história do domínio e cada classe sabe apenas o suficiente para cumprir seu papel.\par
+\section{Dinâmicas de aprendizagem}
+Percurso da aula: leitura orientada, carrossel de síntese, atividade interativa, checagem de estudo e reflexão aplicada. Use os materiais da unidade para registrar evidências e revisar suas decisões.\par
+\begin{enumerate}
+\item \textbf{Atlas de relações entre objetos}. Atlas de relações entre objetos
+\item \textbf{Classifique os vínculos do domínio}. Classifique os vínculos do domínio
+\end{enumerate}
+\section{Banco de questões da aula}
+\begin{enumerate}
+\item \textbf{Encapsulamento tem como finalidade principal:}
+\begin{enumerate}[label=\Alph*)]
+\item Controlar acesso ao estado e preservar regras do objeto.
+\item Tornar todos os campos públicos.
+\item Evitar métodos de domínio.
+\item Armazenar apenas dados em arquivos.
+\end{enumerate}
+\textbf{Gabarito: }A. \emph{A interface pública deve proteger invariantes e limitar mudanças inválidas.}
+\item \textbf{O prefixo `\_atributo` em Python:}
+\begin{enumerate}[label=\Alph*)]
+\item É uma convenção de uso interno, não uma barreira rígida.
+\item Cria privacidade inviolável.
+\item Converte o campo em constante.
+\item Faz cópia profunda.
+\end{enumerate}
+\textbf{Gabarito: }A. \emph{Python usa convenções e desenho de API; o sublinhado não impede acesso tecnicamente.}
+\item \textbf{Uma composição geralmente indica que:}
+\begin{enumerate}[label=\Alph*)]
+\item A parte participa do ciclo de vida do todo.
+\item Os objetos nunca têm vínculo.
+\item A classe herda de si mesma.
+\item O relacionamento existe só no banco.
+\end{enumerate}
+\textbf{Gabarito: }A. \emph{Composição modela uma relação todo-parte com forte vínculo de ciclo de vida.}
+\item \textbf{Uma classe associativa é útil quando:}
+\begin{enumerate}[label=\Alph*)]
+\item O próprio vínculo precisa guardar dados ou regras.
+\item Uma classe não pode ter atributos.
+\item A tela exige uma cor nova.
+\item O sistema não usa relações.
+\end{enumerate}
+\textbf{Gabarito: }A. \emph{Informações como papel ou data de participação pertencem à relação.}
+\item \textbf{Uma relação bidirecional exige cuidado porque:}
+\begin{enumerate}[label=\Alph*)]
+\item As duas referências precisam permanecer sincronizadas.
+\item Ela elimina multiplicidade.
+\item Ela proíbe testes.
+\item Ela sempre cria herança múltipla.
+\end{enumerate}
+\textbf{Gabarito: }A. \emph{Alterar um lado sem atualizar o outro pode produzir vínculos inconsistentes.}
+\item \textbf{Um objeto deve devolver uma coleção interna mutável diretamente quando:}
+\begin{enumerate}[label=\Alph*)]
+\item A alteração externa é parte explícita e segura do contrato.
+\item Nunca, sob nenhuma condição.
+\item A coleção possui mais de três itens.
+\item O objeto usa UML.
+\end{enumerate}
+\textbf{Gabarito: }A. \emph{A decisão depende do contrato; cópia ou visão imutável costuma proteger invariantes.}
+\item \textbf{Uma propriedade simples sem cálculo nem validação pode:}
+\begin{enumerate}[label=\Alph*)]
+\item Ser desnecessária se apenas repetir o campo.
+\item Substituir o construtor sempre.
+\item Garantir segurança de rede.
+\item Criar composição automática.
+\end{enumerate}
+\textbf{Gabarito: }A. \emph{Métodos e propriedades devem proteger ou expressar uma regra, não apenas repetir acesso.}
+\item \textbf{Uma associação não é necessariamente composição porque:}
+\begin{enumerate}[label=\Alph*)]
+\item O objeto relacionado pode ter vida independente do outro.
+\item Toda relação implica herança.
+\item A associação não permite atributos.
+\item Composição significa importação de módulo.
+\end{enumerate}
+\textbf{Gabarito: }A. \emph{Associação descreve vínculo; composição adiciona uma semântica de todo-parte e ciclo de vida.}
+\item \textbf{Uma invariante de saldo deve ser preservada por:}
+\begin{enumerate}[label=\Alph*)]
+\item Todas as operações públicas que alteram o saldo.
+\item Apenas pela tela.
+\item Um comentário no construtor.
+\item A importação de módulos.
+\end{enumerate}
+\textbf{Gabarito: }A. \emph{Não basta validar na criação: toda transição precisa manter a regra.}
+\item \textbf{Um objeto de valor como intervalo de datas pode ser imutável para:}
+\begin{enumerate}[label=\Alph*)]
+\item Evitar mudanças acidentais e facilitar compartilhamento previsível.
+\item Permitir estados impossíveis.
+\item Aumentar acoplamento.
+\item Ocultar a regra de validade.
+\end{enumerate}
+\textbf{Gabarito: }A. \emph{A estabilidade ajuda a preservar a validade do intervalo após sua criação.}
+\end{enumerate}
+\chapter{AULA 5 - CRIANDO E TESTANDO CLASSES}
+\section{Implementação, testes e refatoração}
+\noindent\textbf{Videoaula:} Aula 5.\par\medskip
+\subsection{Implementação, contratos e qualidade de código}
+Uma classe implementável precisa de um construtor coerente, operações com nomes claros e limites definidos. Em Python, `\_\_init\_\_` inicializa atributos da instância; o método não deve assumir que entradas externas já estão corretas. Funções de validação podem normalizar um valor, rejeitá-lo com exceção específica ou transformá-lo em um objeto de valor. Use `Decimal` para quantias financeiras quando a precisão decimal fizer parte da regra e datas tipadas para operações de calendário. Coleções genéricas devem expressar os elementos que aceitam e os métodos devem declarar o resultado em termos do domínio. Tratamento de exceções precisa preservar contexto: capturar todas as exceções e retornar `None` esconde defeitos e cria estados ambíguos. Strings não podem ser modificadas in-place em Python; concatenar em um laço pode criar cópias repetidas, e `join` costuma ser melhor para muitas partes. Imutabilidade deve ser uma decisão do contrato. `\_\_eq\_\_` define igualdade por valor; `\_\_hash\_\_` precisa manter a compatibilidade com essa igualdade e não deve depender de atributos que mudam depois de o objeto entrar num conjunto. `\_\_str\_\_` oferece uma apresentação legível, enquanto `\_\_repr\_\_` deve apoiar inspeção técnica. Métodos de classe servem a operações ligadas ao tipo, métodos estáticos não recebem automaticamente instância nem classe, e nenhum deles deve ser escolhido apenas para agrupar código sem relação semântica. KISS orienta soluções simples, DRY evita duplicar regras que realmente precisam evoluir juntas, e YAGNI lembra que flexibilidade imaginada também tem custo. Esses princípios não significam eliminar toda repetição textual ou antecipar abstrações. Duas rotinas semelhantes podem divergir por razões legítimas. A revisão avalia nomes, coesão, efeitos, limites, tratamento de erro e facilidade de teste. Uma classe pequena e direta é preferível a uma hierarquia criada antes de existir uma necessidade comprovada. O código deve expressar o contrato e tornar o estado inválido difícil de construir.\par
+\subsection{Testes unitários, regressão e refatoração}
+Testes unitários verificam o comportamento de uma unidade sob entradas controladas; testes de integração observam cooperação com banco, rede ou outros componentes; testes de regressão protegem comportamentos já corrigidos. Um teste deve descrever uma regra por vez, preparar um cenário, executar uma operação e verificar resultado, estado e efeitos relevantes. Para `Conta.sacar`, casos úteis incluem valor positivo permitido, valor superior ao saldo, zero, valor negativo e conta bloqueada. Teste de limite encontra falhas que um exemplo comum não revela. Um objeto de teste, como stub, spy ou fake, substitui uma dependência real quando a finalidade é controlar uma interação; não substitua tudo por mocks, pois isso pode apenas confirmar a implementação atual. Desenvolvimento orientado a testes começa por um exemplo que falha, implementa a mudança mínima e refatora mantendo os testes verdes. O ciclo não dispensa entendimento do requisito. Refatorar altera a estrutura sem alterar o comportamento observável; extração de método, separação de classe e remoção de duplicação são mudanças estruturais que exigem proteção por testes. Um code smell é um sinal para investigação, não uma prova automática de erro. Um método longo pode indicar responsabilidades misturadas; uma abstração genérica demais pode esconder uma regra simples. Use controle de versão em mudanças pequenas, com commits que expliquem uma intenção, e registre no pull request o risco, os testes executados e decisões de compatibilidade. Para classes que dependem de relógio, rede ou aleatoriedade, injete uma interface de tempo ou uma fonte controlável quando isso melhora a previsibilidade sem criar camadas desnecessárias. Um teste confiável roda repetidamente sem depender de ordem, serviços externos ou dados residuais. Quando um defeito aparece, escreva um teste que reproduza o caso antes da correção. A revisão final compara requisitos, casos de uso, diagramas, código e testes. Essa verificação integrada revela se a solução funciona e se continua compreensível para a próxima mudança.\par
+\section{Dinâmicas de aprendizagem}
+Percurso da aula: leitura orientada, carrossel de síntese, atividade interativa, checagem de estudo e reflexão aplicada. Use os materiais da unidade para registrar evidências e revisar suas decisões.\par
+\begin{enumerate}
+\item \textbf{Quiz de implementação e testes}. Quiz de implementação e testes
+\item \textbf{Ordene o ciclo TDD}. Ordene o ciclo TDD
+\end{enumerate}
+\section{Banco de questões da aula}
+\begin{enumerate}
+\item \textbf{O construtor deve:}
+\begin{enumerate}[label=\Alph*)]
+\item Criar um objeto em estado válido a partir das entradas aceitas.
+\item Aceitar silenciosamente qualquer dado.
+\item Executar todos os casos de uso do sistema.
+\item Gravar sempre no banco.
+\end{enumerate}
+\textbf{Gabarito: }A. \emph{A inicialização deve validar e estabelecer invariantes do objeto.}
+\item \textbf{Um teste unitário de saque deve incluir:}
+\begin{enumerate}[label=\Alph*)]
+\item Casos normais e limites, como valor negativo ou superior ao saldo.
+\item Apenas uma captura de tela.
+\item Um servidor externo obrigatório.
+\item Uma comparação de nomes de arquivo.
+\end{enumerate}
+\textbf{Gabarito: }A. \emph{Limites e entradas inválidas revelam violações de contrato.}
+\item \textbf{Um teste de integração verifica principalmente:}
+\begin{enumerate}[label=\Alph*)]
+\item Cooperação real entre componentes, como aplicação e banco de teste.
+\item Uma única operação sem dependências.
+\item A cor do editor.
+\item O número de comentários.
+\end{enumerate}
+\textbf{Gabarito: }A. \emph{Integração avalia as fronteiras entre componentes reais.}
+\item \textbf{No ciclo TDD, a sequência típica é:}
+\begin{enumerate}[label=\Alph*)]
+\item Teste que falha, implementação mínima, refatoração com testes verdes.
+\item Deploy, exclusão de teste, compilação.
+\item Documentação, diagrama, remoção de código.
+\item Mock de tudo, sem execução.
+\end{enumerate}
+\textbf{Gabarito: }A. \emph{O ciclo orienta a implementação por um comportamento verificável.}
+\item \textbf{`Decimal` é preferível a `float` para dinheiro quando:}
+\begin{enumerate}[label=\Alph*)]
+\item A regra exige precisão decimal previsível.
+\item O dado é uma imagem.
+\item Não há cálculos.
+\item A classe não possui métodos.
+\end{enumerate}
+\textbf{Gabarito: }A. \emph{Representações binárias de ponto flutuante podem introduzir aproximações indesejadas em moeda.}
+\item \textbf{Capturar toda exceção e devolver `None` pode:}
+\begin{enumerate}[label=\Alph*)]
+\item Ocultar falhas e criar resultados ambíguos.
+\item Garantir tratamento correto.
+\item Aumentar a precisão de dinheiro.
+\item Preservar sempre o contexto do erro.
+\end{enumerate}
+\textbf{Gabarito: }A. \emph{Erros precisam ser tratados com tipo e contexto compatíveis com o contrato.}
+\item \textbf{Refatoração deve:}
+\begin{enumerate}[label=\Alph*)]
+\item Alterar a estrutura sem mudar o comportamento observável.
+\item Adicionar funcionalidades sem teste.
+\item Excluir todos os nomes de domínio.
+\item Mudar regras silenciosamente.
+\end{enumerate}
+\textbf{Gabarito: }A. \emph{Testes de regressão ajudam a confirmar que a mudança é estrutural.}
+\item \textbf{Um objeto em `set` que muda atributo usado no hash pode:}
+\begin{enumerate}[label=\Alph*)]
+\item Ficar inacessível por busca coerente na coleção.
+\item Ser automaticamente copiado.
+\item Virar uma lista.
+\item Deixar de existir no programa.
+\end{enumerate}
+\textbf{Gabarito: }A. \emph{Chaves e membros de conjuntos precisam manter igualdade e hash estáveis.}
+\item \textbf{Um stub ou fake é útil quando:}
+\begin{enumerate}[label=\Alph*)]
+\item Uma dependência precisa de resposta controlada no teste.
+\item A regra de domínio não existe.
+\item Todo teste deve evitar asserções.
+\item O banco real é sempre mais rápido.
+\end{enumerate}
+\textbf{Gabarito: }A. \emph{Dublês de teste permitem controlar uma fronteira sem substituir tudo indiscriminadamente.}
+\item \textbf{YAGNI recomenda evitar:}
+\begin{enumerate}[label=\Alph*)]
+\item Flexibilidade especulativa sem necessidade comprovada.
+\item Testes de limite.
+\item Nomes claros.
+\item Controle de versão.
+\end{enumerate}
+\textbf{Gabarito: }A. \emph{Estruturas futuras imaginadas também acrescentam custo de manutenção.}
+\end{enumerate}
+\chapter{AULA 6 - ARQUITETURA DE CLASSES I}
+\section{Arquitetura estrutural e princípios SOLID}
+\noindent\textbf{Videoaula:} Aula 6.\par\medskip
+\subsection{Componentes, camadas e dependências}
+Arquitetura de classes organiza limites, dependências e responsabilidades em partes que podem evoluir com alguma independência. Pacotes agrupam elementos por função ou contexto; diagramas de componentes mostram interfaces fornecidas e requeridas; diagramas de implantação conectam artefatos de software a nós de execução. Essas visões não precisam ser produzidas em todos os projetos, mas são úteis quando a distribuição, a integração ou a propriedade de componentes gera dúvidas. Uma arquitetura em camadas pode separar apresentação, aplicação, domínio e infraestrutura. A camada de apresentação traduz entradas e saídas; a camada de aplicação coordena casos de uso; o domínio mantém regras; a infraestrutura implementa persistência, mensageria e acesso a serviços externos. O objetivo não é criar quatro diretórios em qualquer sistema. O desenho precisa reduzir o impacto de mudanças: trocar a interface web não deveria exigir reescrever a regra de cálculo do domínio. Coesão alta mantém elementos relacionados juntos; acoplamento controlado reduz dependências concretas desnecessárias. O princípio da responsabilidade única trata de uma razão coerente para mudar, e não da obrigação de cada classe possuir apenas um método. Inversão de dependência orienta políticas de alto nível a depender de abstrações estáveis, com implementações concretas conectadas nas bordas. Injeção de dependência é uma forma de fornecer essas implementações; não é sinônimo de framework. Interfaces de componentes devem ser pequenas e claras. Uma interface que exige métodos não usados força clientes a conhecer operações irrelevantes. Dependências podem ser representadas num grafo; ciclos entre pacotes e componentes dificultam implantação, teste e substituição. Antes de introduzir uma camada, registre qual mudança ela isola, quem a usa e como será validada. Se não houver uma resposta concreta, a camada pode apenas aumentar a navegação pelo código. Arquitetura é um conjunto de decisões com consequências, não um diagrama isolado. Um modelo de componentes deve explicar chamadas, dados, falhas e limites de segurança; o código deve realizar essas decisões; e os testes de integração devem verificar as conexões importantes.\par
+\subsection{SOLID, coesão e inversão de controle}
+Os princípios SOLID oferecem perguntas para revisar desenho, não mandamentos para aumentar o número de interfaces. Responsabilidade única pergunta se mudanças com motivos distintos estão concentradas na mesma unidade. Aberto/fechado examina se uma variação pode ser adicionada sem alterar um conjunto crescente de condicionais; a abstração só ajuda quando há variações reais. Substituição de Liskov verifica se uma implementação derivada mantém as promessas do tipo base, incluindo pré-condições, pós-condições e invariantes. Segregação de interfaces recomenda contratos focados para os clientes que os usam. Inversão de dependência separa políticas de detalhes de infraestrutura. Considere um relatório que consulta dados e também gera um PDF. Separar consulta, composição do relatório e renderização pode permitir testes mais diretos, mas interfaces abstratas para uma implementação única e estável talvez não tragam benefício. Inversão de controle descreve quando a criação ou chamada é organizada por um mecanismo externo, como um contêiner ou framework; injeção de dependência especifica como objetos necessários chegam ao consumidor. Um serviço pode receber um repositório pelo construtor, tornando a dependência explícita e substituível em teste. A composição da aplicação decide qual implementação concreta usar. O diagrama de pacotes deve mostrar direção de dependências, e o teste deve provar que uma operação de domínio funciona sem acessar o banco real. Também é necessário considerar falhas: timeout, indisponibilidade e repetição podem exigir políticas diferentes. Não coloque regras de negócio em um framework só porque ele facilita roteamento ou persistência. O núcleo de domínio deve continuar explicável em termos do problema, enquanto adapters traduzem protocolos externos. A arquitetura em camadas pode ser combinada com módulos por domínio, desde que os limites não fiquem contraditórios. Ao revisar um desenho, localize a decisão que varia, a política que deve permanecer estável e o contrato que separa ambas. Em seguida, avalie o custo de manutenção, a testabilidade e os caminhos de integração. Uma abstração boa remove uma dependência que atrapalhava; uma abstração prematura multiplica nomes sem remover o problema.\par
+\section{Dinâmicas de aprendizagem}
+Percurso da aula: leitura orientada, carrossel de síntese, atividade interativa, checagem de estudo e reflexão aplicada. Use os materiais da unidade para registrar evidências e revisar suas decisões.\par
+\begin{enumerate}
+\item \textbf{Atlas de princípios SOLID}. Atlas de princípios SOLID
+\item \textbf{Associe fronteiras e dependências}. Associe fronteiras e dependências
+\end{enumerate}
+\section{Banco de questões da aula}
+\begin{enumerate}
+\item \textbf{A camada de domínio deve concentrar:}
+\begin{enumerate}[label=\Alph*)]
+\item Regras e conceitos centrais do problema.
+\item Somente HTML e CSS.
+\item Credenciais de produção.
+\item Detalhes específicos de cada provedor externo.
+\end{enumerate}
+\textbf{Gabarito: }A. \emph{O domínio expressa políticas de negócio sem depender de detalhes de infraestrutura.}
+\item \textbf{O princípio da responsabilidade única trata de:}
+\begin{enumerate}[label=\Alph*)]
+\item Uma razão coerente para uma unidade mudar.
+\item Uma classe com exatamente um método.
+\item Uma única variável por arquivo.
+\item Proibir composição.
+\end{enumerate}
+\textbf{Gabarito: }A. \emph{O foco é a coerência da responsabilidade, não uma contagem rígida de métodos.}
+\item \textbf{Inversão de dependência orienta:}
+\begin{enumerate}[label=\Alph*)]
+\item Políticas a depender de abstrações estáveis, não de detalhes concretos.
+\item Todas as classes a depender do banco.
+\item Interfaces a importar telas.
+\item Eliminar contratos.
+\end{enumerate}
+\textbf{Gabarito: }A. \emph{Abstrações ajudam a separar políticas de detalhes voláteis.}
+\item \textbf{Injeção de dependência é:}
+\begin{enumerate}[label=\Alph*)]
+\item Uma forma de fornecer colaboradores necessários a um objeto.
+\item Sinônimo exato de framework.
+\item Uma tabela de associação.
+\item Uma técnica de hash.
+\end{enumerate}
+\textbf{Gabarito: }A. \emph{A dependência pode chegar pelo construtor, método ou mecanismo de composição.}
+\item \textbf{Segregação de interfaces incentiva:}
+\begin{enumerate}[label=\Alph*)]
+\item Contratos focados nos clientes que os utilizam.
+\item Uma interface gigante para todos.
+\item Herança múltipla obrigatória.
+\item Campos públicos.
+\end{enumerate}
+\textbf{Gabarito: }A. \emph{Interfaces menores evitam exigir operações irrelevantes de implementações.}
+\item \textbf{Um ciclo entre pacotes pode:}
+\begin{enumerate}[label=\Alph*)]
+\item Dificultar evolução, teste e implantação independente.
+\item Garantir coesão alta.
+\item Eliminar dependências.
+\item Converter módulos em objetos de valor.
+\end{enumerate}
+\textbf{Gabarito: }A. \emph{Ciclos complicam a direção e o isolamento das dependências.}
+\item \textbf{Um diagrama de componentes deve ajudar a compreender:}
+\begin{enumerate}[label=\Alph*)]
+\item Interfaces, dependências e integração entre partes.
+\item Somente a aparência dos botões.
+\item A senha do usuário.
+\item A ordem alfabética das classes.
+\end{enumerate}
+\textbf{Gabarito: }A. \emph{A visão de componentes explicita fronteiras e contratos de integração.}
+\item \textbf{O princípio aberto/fechado sugere:}
+\begin{enumerate}[label=\Alph*)]
+\item Permitir extensão de variações sem alterar continuamente o núcleo estável.
+\item Proibir mudanças no sistema.
+\item Criar subclasses para todo tipo.
+\item Manter todas as regras em condicionais.
+\end{enumerate}
+\textbf{Gabarito: }A. \emph{Abstrações podem ajudar quando existem variações concretas e recorrentes.}
+\item \textbf{Separar apresentação, aplicação, domínio e infraestrutura:}
+\begin{enumerate}[label=\Alph*)]
+\item Pode reduzir impacto de mudanças se cada limite tiver propósito.
+\item É obrigatório em qualquer script pequeno.
+\item Elimina testes.
+\item Torna toda arquitetura correta automaticamente.
+\end{enumerate}
+\textbf{Gabarito: }A. \emph{Camadas são úteis quando isolam mudanças; sem razão, só aumentam navegação.}
+\item \textbf{A substituição de Liskov avalia se:}
+\begin{enumerate}[label=\Alph*)]
+\item Um subtipo preserva as promessas esperadas do tipo base.
+\item Uma tabela substitui outra.
+\item O banco aceita qualquer valor.
+\item Um pacote importa outro.
+\end{enumerate}
+\textbf{Gabarito: }A. \emph{Clientes do tipo base devem continuar corretos ao receber o subtipo.}
+\end{enumerate}
+\chapter{AULA 7 - ARQUITETURA DE CLASSES I}
+\section{Padrões, frameworks e persistência}
+\noindent\textbf{Videoaula:} Aula 7.\par\medskip
+\subsection{Padrões de projeto orientados ao problema}
+Padrões de projeto registram formas recorrentes de organizar responsabilidades e colaboração. Eles não são trechos obrigatórios de código e não garantem qualidade sem contexto. Factory Method separa a decisão de criação do cliente que utiliza o produto; Strategy encapsula algoritmos intercambiáveis; Adapter traduz uma interface incompatível; Observer distribui notificações para interessados. A escolha deve partir da variação ou do acoplamento observado. Se a criação de objetos depende de um tipo de arquivo e a lógica de negócio conhece uma biblioteca específica, uma fábrica pode proteger o cliente. Se uma regra de frete muda por modalidade, uma estratégia pode substituir condicionais extensos. Um adapter pode conectar um provedor legado a um contrato interno. Observer pode apoiar notificações de eventos sem exigir que o objeto central conheça cada consumidor, mas também cria questões de ordem, duplicidade e falhas de entrega. Em Python, funções e objetos simples muitas vezes resolvem o mesmo problema com menos estrutura do que hierarquias formais. O padrão não é a classe chamada `Factory`; é a decisão de separar responsabilidade e permitir variação. Frameworks oferecem estruturas e ciclos de execução que chamam código da aplicação; bibliotecas são chamadas pelo programa quando ele decide. Inversão de controle aparece quando o framework chama handlers, componentes ou callbacks cadastrados. ORM mapeia objetos e relações para armazenamento relacional, mas o modelo de persistência pode divergir do domínio. Sessões, carregamento tardio e transações precisam ser conhecidos para evitar consultas ocultas e estados inconsistentes. Uma interface de repositório pode esconder detalhes do banco, desde que a abstração seja útil aos casos de uso e não tente imitar todas as operações do ORM. Ao avaliar padrões, compare alternativas simples, custo de criação, legibilidade, testes e comportamento em falhas. Documente por que a equipe adotou determinada estrutura, que problema ela resolve e que sinais justificariam removê-la. Usar muitos padrões num projeto reduz a capacidade de ler o fluxo principal; escolher poucos padrões bem motivados ajuda a manter o código aberto a mudanças reais.\par
+\subsection{Persistência, integração e projeto aplicado}
+Persistir um objeto envolve mais do que gravar seus atributos. O sistema precisa definir identidade, consistência, transações, concorrência, exclusão e evolução do esquema. Mapeamento objeto-relacional traduz relações entre um modelo de objetos e tabelas, mas objetos complexos não correspondem automaticamente a linhas. Um `Pedido` pode ser agregado que controla suas `LinhasPedido`; salvar o agregado exige decidir quando a transação começa e termina. O mapeador não deve permitir que uma atualização parcial viole uma regra de negócio. Injeção de dependência pode entregar um repositório ao serviço de aplicação, enquanto o adapter converte entidades de domínio para registros persistentes. A integração com provedores externos também deve ocorrer por contratos e componentes de borda, com tempo limite, validação de resposta, política de repetição e observabilidade. Um teste de integração verifica o caminho real entre a aplicação e um banco de teste; um teste unitário não precisa reproduzir essa conexão. Num projeto integrador de reservas, comece pelos requisitos e fluxos, defina `Reserva`, `Recurso` e `Cliente` apenas quando eles sustentarem regras, modele estados como `rascunho`, `confirmada` e `cancelada`, e escreva cenários de conflito de horário. O diagrama de sequência deve mostrar quem consulta disponibilidade, quem persiste a reserva e o que acontece se outra requisição confirmar o mesmo horário. O modelo de implantação pode indicar o serviço web, banco e integração de notificações. Um padrão Strategy pode representar políticas diferentes de confirmação; Observer pode publicar um evento depois do commit, sem enviar mensagem antes de a operação ser durável. A documentação técnica precisa registrar decisões, limites e testes, não apenas capturas de diagramas. Ao final, uma revisão integrada confronta os casos de uso, as classes, os contratos, as estruturas de persistência e os resultados observados. Essa revisão identifica responsabilidades duplicadas, dependências circulares, erros de concorrência e estados ausentes antes de o projeto crescer. O resultado esperado é uma estrutura que atende às regras e pode ser alterada com segurança, não uma demonstração de que o sistema contém o maior número possível de padrões.\par
+\section{Dinâmicas de aprendizagem}
+Percurso da aula: leitura orientada, carrossel de síntese, atividade interativa, checagem de estudo e reflexão aplicada. Use os materiais da unidade para registrar evidências e revisar suas decisões.\par
+\begin{enumerate}
+\item \textbf{Associe padrões ao problema}. Associe padrões ao problema
+\item \textbf{Laboratório: avaliar acoplamento}. Laboratório: avaliar acoplamento
+\end{enumerate}
+\section{Banco de questões da aula}
+\begin{enumerate}
+\item \textbf{Um padrão de projeto é melhor entendido como:}
+\begin{enumerate}[label=\Alph*)]
+\item Uma solução recorrente para uma situação, com consequências e limites.
+\item Um trecho obrigatório de código.
+\item Uma certificação de qualidade.
+\item Um arquivo com nome em inglês.
+\end{enumerate}
+\textbf{Gabarito: }A. \emph{Padrões apoiam decisões, mas precisam de contexto e avaliação de custos.}
+\item \textbf{Strategy é adequada quando:}
+\begin{enumerate}[label=\Alph*)]
+\item Algoritmos alternativos devem ser escolhidos conforme o contexto.
+\item Uma API precisa de tradução.
+\item Um objeto deve notificar observadores.
+\item O sistema não possui regra variável.
+\end{enumerate}
+\textbf{Gabarito: }A. \emph{Strategy encapsula uma família de algoritmos intercambiáveis.}
+\item \textbf{Adapter serve para:}
+\begin{enumerate}[label=\Alph*)]
+\item Converter uma interface externa para um contrato esperado internamente.
+\item Criar uma hierarquia de tabelas.
+\item Guardar estado compartilhado global.
+\item Substituir testes unitários.
+\end{enumerate}
+\textbf{Gabarito: }A. \emph{O adapter traduz interfaces incompatíveis sem espalhar detalhes externos.}
+\item \textbf{Factory Method pode separar:}
+\begin{enumerate}[label=\Alph*)]
+\item A decisão de criação do cliente que usa o produto.
+\item Uma classe de sua identidade.
+\item O teste do resultado.
+\item O estado da interface visual.
+\end{enumerate}
+\textbf{Gabarito: }A. \emph{A fábrica centraliza ou delega decisões de construção quando isso protege o cliente.}
+\item \textbf{Observer introduz a necessidade de considerar:}
+\begin{enumerate}[label=\Alph*)]
+\item Duplicidade, ordem e falhas na entrega de notificações.
+\item Somente o nome do evento.
+\item A ausência de consumidores.
+\item A criação de subclasses para cada mensagem.
+\end{enumerate}
+\textbf{Gabarito: }A. \emph{Notificações desacopladas também precisam de política de confiabilidade.}
+\item \textbf{Um framework se diferencia de uma biblioteca porque frequentemente:}
+\begin{enumerate}[label=\Alph*)]
+\item Controla o ciclo e chama pontos de extensão da aplicação.
+\item Não pode ser reutilizado.
+\item É sempre um banco de dados.
+\item Só contém funções matemáticas.
+\end{enumerate}
+\textbf{Gabarito: }A. \emph{Frameworks costumam aplicar inversão de controle; a aplicação fornece callbacks ou componentes.}
+\item \textbf{Um ORM:}
+\begin{enumerate}[label=\Alph*)]
+\item Mapeia conceitos de objetos para estruturas relacionais, com decisões de persistência.
+\item Garante que o domínio e as tabelas sejam idênticos.
+\item É sempre uma interface gráfica.
+\item Substitui transações.
+\end{enumerate}
+\textbf{Gabarito: }A. \emph{O mapeamento facilita persistência, mas relações e transações ainda precisam ser projetadas.}
+\item \textbf{Uma abstração de repositório é útil quando:}
+\begin{enumerate}[label=\Alph*)]
+\item Protege casos de uso de detalhes de armazenamento que variam.
+\item Replica toda API do ORM sem motivo.
+\item Não existe persistência.
+\item Ela oculta qualquer consulta.
+\end{enumerate}
+\textbf{Gabarito: }A. \emph{O contrato deve servir às operações do domínio e da aplicação.}
+\item \textbf{Adotar um padrão sem problema concreto pode:}
+\begin{enumerate}[label=\Alph*)]
+\item Aumentar estrutura e dificultar leitura sem benefício.
+\item Eliminar todo acoplamento.
+\item Garantir extensão futura.
+\item Substituir análise de requisitos.
+\end{enumerate}
+\textbf{Gabarito: }A. \emph{Padrões têm custo; sua adoção precisa responder a uma variação ou dependência real.}
+\item \textbf{Um adapter e uma estratégia podem aparecer juntos quando:}
+\begin{enumerate}[label=\Alph*)]
+\item Uma implementação externa precisa ser traduzida e selecionada por política.
+\item Não há contratos.
+\item Todos os objetos são imutáveis.
+\item A aplicação não tem interfaces.
+\end{enumerate}
+\textbf{Gabarito: }A. \emph{Cada padrão resolve uma responsabilidade diferente, e ambos podem cooperar.}
+\end{enumerate}
+\chapter{AULA 8 - POLIMORFISMO E HERANÇA}
+\section{Polimorfismo, herança e verificação integrada}
+\noindent\textbf{Videoaula:} Aula 8.\par\medskip
+\subsection{Subtipos, sobrescrita e substituição}
+Herança define uma relação de especialização entre um tipo derivado e um tipo base, permitindo compartilhar contrato e, em alguns casos, implementação. Ela não deve ser escolhida apenas para evitar duas linhas repetidas. Uma subclasse precisa preservar as promessas do tipo que especializa. Se `Retangulo` herda de `Quadrado`, mas mudar largura de forma independente da altura quebra o contrato esperado por clientes de retângulo, a relação talvez não seja válida para aquela API. Esse exemplo ilustra substituição: clientes que recebem uma instância do subtipo devem continuar funcionando sob as garantias do tipo base. Sobrescrita altera uma operação herdada com comportamento compatível; sobrecarga, em linguagens que a suportam, seleciona operações por assinaturas. Python usa despacho dinâmico por nome de método e normalmente não oferece sobrecarga tradicional por assinatura; métodos com o mesmo nome são substituídos, e decisões alternativas podem usar parâmetros, protocolos ou funções. Polimorfismo permite escrever um cliente que trabalha com diferentes implementações por meio de um contrato comum. Uma função que recebe um objeto com `calcular\_total` pode operar com diferentes estratégias sem conhecer a classe concreta, desde que cada implementação cumpra a mesma expectativa. Classes abstratas e protocolos podem declarar requisitos, mas a escolha depende da linguagem e da necessidade de verificação. Herança múltipla aumenta as possibilidades de composição de comportamento, porém também traz ordem de resolução de métodos, conflitos e relações difíceis de compreender. Composição é alternativa frequente: um objeto possui uma estratégia, política ou componente colaborador e delega a ele uma operação. Para cada relação, pergunte se o subtipo realmente é substituível, se a interface base é estável e se a composição oferece uma mudança mais simples. Testes de contrato podem executar a mesma bateria para implementações distintas. Eles verificam não apenas o resultado comum, mas também pré-condições, exceções, invariantes e efeitos colaterais. Polimorfismo bem usado reduz condicionais por tipo e permite extensão; mal usado esconde diferenças que deveriam aparecer no contrato ou cria subclasses que não conseguem cumprir o comportamento herdado.\par
+\subsection{Despacho dinâmico e integração comportamental}
+No despacho dinâmico, a implementação chamada depende do objeto concreto que recebe a mensagem, enquanto o cliente programa contra um contrato. A flexibilidade exige contratos precisos: o que o método aceita, qual resultado produz, quais exceções pode lançar e que estado modifica. Se as implementações divergem em unidades, efeitos ou políticas de erro, a interface comum é enganosa. Modelos comportamentais ajudam a verificar essa cooperação. Um diagrama de sequência registra a ordem de mensagens entre um cliente, uma política, um repositório e um serviço externo. Um diagrama de comunicação evidencia quais objetos estão ligados. Uma máquina de estados descreve transições permitidas de um objeto -- por exemplo, `novo` para `processando`, `concluído` ou `falhou` -- e os eventos que as ativam. Um diagrama de atividades organiza decisões, fluxos concorrentes e raias. Essas visões precisam corresponder aos métodos, testes e casos de uso. Em um processamento de documentos, `LeitorCSV` e `LeitorJSON` podem implementar um protocolo de leitura; um serviço escolhe o reader conforme o formato, valida os dados e encaminha objetos preparados a um repositório. O serviço não deveria conhecer detalhes binários dos dois leitores; cada implementação deve comunicar erros de forma compatível. Uma estratégia pode ser injetada para a regra de validação, enquanto composição reúne componentes menores. Testes de substituição executam cenários equivalentes para os dois formatos e confirmam que ambos respeitam o contrato. O projeto integrador deve apresentar o problema, os requisitos, o diagrama de classes, uma sequência principal e uma exceção, a implementação, a estratégia de persistência, os testes e os limites conhecidos. A revisão final compara o comportamento observado com os fluxos modelados e verifica se os nomes dos conceitos continuam consistentes. Guarde a distinção central: herança expressa uma relação de subtipo, polimorfismo expressa uso uniforme de implementações diferentes, e composição conecta colaboradores. Essas ferramentas podem aparecer juntas, mas cada uma deve responder a uma necessidade concreta do domínio ou da arquitetura.\par
+\section{Dinâmicas de aprendizagem}
+Percurso da aula: leitura orientada, carrossel de síntese, atividade interativa, checagem de estudo e reflexão aplicada. Use os materiais da unidade para registrar evidências e revisar suas decisões.\par
+\begin{enumerate}
+\item \textbf{Caso: leitores de arquivo intercambiáveis}. Caso: leitores de arquivo intercambiáveis
+\item \textbf{Ordene a verificação integrada}. Ordene a verificação integrada
+\end{enumerate}
+\section{Banco de questões da aula}
+\begin{enumerate}
+\item \textbf{Herança deve representar principalmente:}
+\begin{enumerate}[label=\Alph*)]
+\item Uma relação de subtipo com contrato compatível.
+\item Qualquer repetição de código.
+\item Composição de componentes sem vínculo.
+\item Uma ligação de banco.
+\end{enumerate}
+\textbf{Gabarito: }A. \emph{Herança expressa especialização e exige substituibilidade.}
+\item \textbf{Sobrescrita ocorre quando:}
+\begin{enumerate}[label=\Alph*)]
+\item Uma subclasse fornece comportamento para uma operação herdada.
+\item Uma tabela muda de nome.
+\item Duas funções têm nomes diferentes.
+\item Um objeto muda de identidade.
+\end{enumerate}
+\textbf{Gabarito: }A. \emph{A operação redefinida deve respeitar o contrato herdado.}
+\item \textbf{Python, por padrão, não oferece sobrecarga tradicional de métodos por assinatura porque:}
+\begin{enumerate}[label=\Alph*)]
+\item Uma definição posterior com o mesmo nome substitui a anterior.
+\item Métodos não têm nomes.
+\item Não há despacho dinâmico.
+\item Classes não podem ter argumentos.
+\end{enumerate}
+\textbf{Gabarito: }A. \emph{Python resolve atributos por nome; pode-se usar parâmetros, protocolos ou outras técnicas para variação.}
+\item \textbf{Polimorfismo permite:}
+\begin{enumerate}[label=\Alph*)]
+\item Um cliente usar implementações diferentes por meio de contrato comum.
+\item Ignorar o contrato.
+\item Acessar todos os campos internos.
+\item Eliminar todos os testes.
+\end{enumerate}
+\textbf{Gabarito: }A. \emph{O cliente depende da capacidade prometida, não necessariamente da classe concreta.}
+\item \textbf{Composição pode ser preferível à herança quando:}
+\begin{enumerate}[label=\Alph*)]
+\item O comportamento varia por colaborador e não existe relação de subtipo.
+\item A relação todo-parte não existe.
+\item A interface deve ser removida.
+\item O objeto precisa herdar sua identidade.
+\end{enumerate}
+\textbf{Gabarito: }A. \emph{Delegar a um colaborador permite combinar comportamentos sem alegar uma relação de subtipo.}
+\item \textbf{Uma classe abstrata ou protocolo pode:}
+\begin{enumerate}[label=\Alph*)]
+\item Declarar operações esperadas por implementações.
+\item Executar todos os bancos de dados.
+\item Garantir por si só correção sem testes.
+\item Substituir requisitos.
+\end{enumerate}
+\textbf{Gabarito: }A. \emph{Contratos ajudam a comunicar e verificar capacidades esperadas.}
+\item \textbf{Herança múltipla pode aumentar:}
+\begin{enumerate}[label=\Alph*)]
+\item Conflitos e dificuldade de compreender a resolução de métodos.
+\item A simplicidade de todo código.
+\item A imutabilidade automática.
+\item A validação de dados.
+\end{enumerate}
+\textbf{Gabarito: }A. \emph{A ordem de resolução e a combinação de comportamentos exigem análise.}
+\item \textbf{Um teste de substituição deve verificar:}
+\begin{enumerate}[label=\Alph*)]
+\item Se implementações preservam pré-condições, resultados e invariantes do contrato.
+\item Somente se os nomes coincidem.
+\item A cor dos diagramas.
+\item Se os objetos são da mesma classe concreta.
+\end{enumerate}
+\textbf{Gabarito: }A. \emph{Compatibilidade de contrato vai além de assinaturas iguais.}
+\item \textbf{Uma máquina de estados descreve:}
+\begin{enumerate}[label=\Alph*)]
+\item Estados, eventos e transições permitidas.
+\item Somente atributos públicos.
+\item Instalação de pacotes.
+\item Uma hierarquia de telas.
+\end{enumerate}
+\textbf{Gabarito: }A. \emph{Estados e transições modelam ciclos de vida e comportamentos permitidos.}
+\item \textbf{O despacho dinâmico escolhe a implementação com base:}
+\begin{enumerate}[label=\Alph*)]
+\item No objeto concreto que recebe a operação.
+\item No nome do arquivo PDF.
+\item Na posição da classe no banco.
+\item Na ordem alfabética do método.
+\end{enumerate}
+\textbf{Gabarito: }A. \emph{A implementação correspondente ao objeto concreto é chamada em tempo de execução.}
+\end{enumerate}
+\chapter{Prova final}
+Banco avaliativo integrado com 30 questões, quatro alternativas e gabarito comentado.\par\medskip
+\begin{enumerate}
+\item \textbf{Uma solução orientada a objetos deve começar por:}
+\begin{enumerate}[label=\Alph*)]
+\item Compreender regras, objetivos e mudanças relevantes.
+\item Criar uma classe por substantivo.
+\item Escolher o padrão mais famoso.
+\item Criar todas as tabelas.
+\end{enumerate}
+\textbf{Gabarito: }A. \emph{A modelagem nasce do problema e de suas responsabilidades.}
+\item \textbf{Um objeto de domínio deve manter:}
+\begin{enumerate}[label=\Alph*)]
+\item Invariantes ligadas ao seu estado.
+\item Toda regra da aplicação.
+\item A senha de todos os usuários.
+\item Dependências de todas as telas.
+\end{enumerate}
+\textbf{Gabarito: }A. \emph{A classe protege as condições de validade do estado que controla.}
+\item \textbf{Se duas referências apontam para a mesma instância, então:}
+\begin{enumerate}[label=\Alph*)]
+\item `is` retorna verdadeiro.
+\item `==` sempre retorna falso.
+\item As referências viram cópias.
+\item O objeto fica imutável.
+\end{enumerate}
+\textbf{Gabarito: }A. \emph{`is` compara identidade da instância.}
+\item \textbf{Uma relação `1..*` informa que:}
+\begin{enumerate}[label=\Alph*)]
+\item Existe pelo menos um participante do lado indicado.
+\item Não há participantes.
+\item Há exatamente um participante.
+\item O vínculo é opcional e único.
+\end{enumerate}
+\textbf{Gabarito: }A. \emph{A multiplicidade mínima é um e não há limite superior.}
+\item \textbf{Um fluxo alternativo num caso de uso descreve:}
+\begin{enumerate}[label=\Alph*)]
+\item Uma variação do caminho principal.
+\item O nome de um atributo.
+\item Uma classe abstrata.
+\item Uma transação do banco obrigatória.
+\end{enumerate}
+\textbf{Gabarito: }A. \emph{Fluxos alternativos registram caminhos válidos distintos do principal.}
+\item \textbf{O princípio de responsabilidade única pede:}
+\begin{enumerate}[label=\Alph*)]
+\item Coerência de motivos de mudança.
+\item Exatamente um método por classe.
+\item Uma tabela por atributo.
+\item Ausência de colaboradores.
+\end{enumerate}
+\textbf{Gabarito: }A. \emph{A unidade deve ter uma responsabilidade compreensível.}
+\item \textbf{Uma Strategy é escolhida quando:}
+\begin{enumerate}[label=\Alph*)]
+\item Uma família de algoritmos deve variar de modo controlado.
+\item É necessário traduzir uma API.
+\item É preciso armazenar senha.
+\item Não existe regra alternativa.
+\end{enumerate}
+\textbf{Gabarito: }A. \emph{Strategy separa algoritmos intercambiáveis do cliente.}
+\item \textbf{O papel principal de um adapter é:}
+\begin{enumerate}[label=\Alph*)]
+\item Traduzir uma interface para outra.
+\item Criar objetos sem regra.
+\item Fazer herança múltipla.
+\item Remover validações.
+\end{enumerate}
+\textbf{Gabarito: }A. \emph{O adapter protege o domínio de incompatibilidades externas.}
+\item \textbf{Um ORM não elimina a necessidade de:}
+\begin{enumerate}[label=\Alph*)]
+\item Projetar transações, identidade e consistência.
+\item Definir entidades.
+\item Consultar dados.
+\item Usar armazenamento.
+\end{enumerate}
+\textbf{Gabarito: }A. \emph{O mapeador não resolve sozinho as regras de persistência.}
+\item \textbf{Uma refatoração correta preserva:}
+\begin{enumerate}[label=\Alph*)]
+\item Comportamento observável.
+\item A posição exata de cada linha.
+\item Todos os nomes antigos.
+\item A duplicação original.
+\end{enumerate}
+\textbf{Gabarito: }A. \emph{Refatorar reorganiza a estrutura sem alterar o resultado externo.}
+\item \textbf{A composição é útil para:}
+\begin{enumerate}[label=\Alph*)]
+\item Delegar responsabilidades a colaboradores.
+\item Declarar subtipos obrigatoriamente.
+\item Remover objetos do modelo.
+\item Substituir toda associação.
+\end{enumerate}
+\textbf{Gabarito: }A. \emph{Composição combina objetos sem exigir uma relação de subtipo.}
+\item \textbf{Um objeto imutável pode facilitar:}
+\begin{enumerate}[label=\Alph*)]
+\item Compartilhamento previsível e redução de efeitos colaterais.
+\item Estados parcialmente atualizados.
+\item Modificação global invisível.
+\item Duplicação de dados.
+\end{enumerate}
+\textbf{Gabarito: }A. \emph{Sem mutação após a criação, fica mais fácil raciocinar sobre o valor.}
+\item \textbf{`include` em UML representa:}
+\begin{enumerate}[label=\Alph*)]
+\item Comportamento obrigatório reutilizado.
+\item Extensão condicional.
+\item Herança de tabela.
+\item Deploy de componente.
+\end{enumerate}
+\textbf{Gabarito: }A. \emph{A inclusão integra comportamento necessário ao caso de uso base.}
+\item \textbf{Um teste de limite deve examinar:}
+\begin{enumerate}[label=\Alph*)]
+\item Valores nas fronteiras aceitas e recusadas.
+\item Somente valores médios.
+\item A cor do botão.
+\item A rede de produção em toda execução.
+\end{enumerate}
+\textbf{Gabarito: }A. \emph{Fronteiras são pontos frequentes de erro de regra.}
+\item \textbf{Um framework normalmente:}
+\begin{enumerate}[label=\Alph*)]
+\item Chama pontos de extensão da aplicação dentro de seu ciclo.
+\item É sempre uma biblioteca de imagens.
+\item Não admite extensão.
+\item Substitui o domínio.
+\end{enumerate}
+\textbf{Gabarito: }A. \emph{Frameworks costumam controlar o fluxo e invocar código registrado.}
+\item \textbf{A relação de subtipo exige:}
+\begin{enumerate}[label=\Alph*)]
+\item Compatibilidade com o contrato do tipo base.
+\item Apenas nomes parecidos.
+\item A mesma tabela.
+\item A mesma implementação interna.
+\end{enumerate}
+\textbf{Gabarito: }A. \emph{Subtipos precisam ser substituíveis por clientes do tipo base.}
+\item \textbf{Uma classe associativa é indicada quando:}
+\begin{enumerate}[label=\Alph*)]
+\item A relação possui atributos próprios.
+\item Um atributo é privado.
+\item Há somente uma instância.
+\item O sistema é funcional.
+\end{enumerate}
+\textbf{Gabarito: }A. \emph{O vínculo pode precisar de identidade, atributos e operações próprias.}
+\item \textbf{Uma interface pequena reduz:}
+\begin{enumerate}[label=\Alph*)]
+\item Operações irrelevantes exigidas dos clientes.
+\item A coesão.
+\item A clareza.
+\item A testabilidade sempre.
+\end{enumerate}
+\textbf{Gabarito: }A. \emph{Contratos focados evitam dependência de métodos que o cliente não usa.}
+\item \textbf{Uma sequência UML registra principalmente:}
+\begin{enumerate}[label=\Alph*)]
+\item Mensagens e ordem temporal.
+\item Multiplicidade das tabelas.
+\item Custo de memória.
+\item A hierarquia do sistema operacional.
+\end{enumerate}
+\textbf{Gabarito: }A. \emph{O diagrama destaca cooperação ao longo do tempo.}
+\item \textbf{No padrão Factory Method, o cliente pode deixar de conhecer:}
+\begin{enumerate}[label=\Alph*)]
+\item Detalhes concretos de criação do produto.
+\item O contrato que usa.
+\item O resultado esperado.
+\item O domínio.
+\end{enumerate}
+\textbf{Gabarito: }A. \emph{A criação é separada do cliente quando essa decisão varia ou é complexa.}
+\item \textbf{Qual é a função de um diagrama de estados?}
+\begin{enumerate}[label=\Alph*)]
+\item Mostrar estados e transições ativadas por eventos.
+\item Definir cores da interface.
+\item Listar todos os arquivos.
+\item Substituir testes de integração.
+\end{enumerate}
+\textbf{Gabarito: }A. \emph{Ele explicita o ciclo de vida permitido de uma instância.}
+\item \textbf{Injeção de dependência torna explícito:}
+\begin{enumerate}[label=\Alph*)]
+\item Como colaboradores chegam ao objeto consumidor.
+\item O hash dos objetos.
+\item A quantidade de linhas.
+\item A identidade do usuário.
+\end{enumerate}
+\textbf{Gabarito: }A. \emph{Fornecer dependências facilita composição e teste.}
+\item \textbf{Um adapter pode proteger o domínio de:}
+\begin{enumerate}[label=\Alph*)]
+\item Nomes e formatos específicos de um serviço externo.
+\item Regras de validade próprias.
+\item Todos os testes.
+\item A linguagem de programação.
+\end{enumerate}
+\textbf{Gabarito: }A. \emph{A camada de tradução evita espalhar o protocolo externo pelo domínio.}
+\item \textbf{Uma exceção específica é preferível a retorno ambíguo quando:}
+\begin{enumerate}[label=\Alph*)]
+\item O contrato precisa comunicar uma falha distinguível.
+\item O método nunca falha.
+\item O dado é imutável.
+\item Há um diagrama de classes.
+\end{enumerate}
+\textbf{Gabarito: }A. \emph{O chamador pode tratar ou propagar a condição com contexto claro.}
+\item \textbf{Uma arquitetura em camadas é justificável quando:}
+\begin{enumerate}[label=\Alph*)]
+\item Os limites isolam mudanças ou responsabilidades concretas.
+\item Todo script exige quatro camadas.
+\item A equipe quer mais diretórios.
+\item Não há dependências.
+\end{enumerate}
+\textbf{Gabarito: }A. \emph{Camadas sem propósito criam custo sem proteger uma fronteira real.}
+\item \textbf{O padrão Observer pode desacoplar:}
+\begin{enumerate}[label=\Alph*)]
+\item Um emissor de eventos de seus consumidores.
+\item Uma tabela de sua chave.
+\item Um construtor do objeto.
+\item Uma propriedade de seu valor.
+\end{enumerate}
+\textbf{Gabarito: }A. \emph{Consumidores recebem notificações sem o emissor conhecer cada implementação.}
+\item \textbf{Um teste de contrato para duas implementações deve:}
+\begin{enumerate}[label=\Alph*)]
+\item Executar expectativas comuns para ambas.
+\item Usar apenas uma classe concreta.
+\item Ignorar exceções.
+\item Verificar a mesma linha de código.
+\end{enumerate}
+\textbf{Gabarito: }A. \emph{Contratos verificam o comportamento prometido por implementações diferentes.}
+\item \textbf{A sobrecarga tradicional de método por assinatura em Python:}
+\begin{enumerate}[label=\Alph*)]
+\item Não é o mecanismo padrão; nomes iguais são substituídos na classe.
+\item É obrigatória para polimorfismo.
+\item É igual a composição.
+\item Não pode ser simulada de outras formas.
+\end{enumerate}
+\textbf{Gabarito: }A. \emph{Parâmetros, protocolos e despacho podem expressar variações sem overload tradicional.}
+\item \textbf{A revisão integrada final deve comparar:}
+\begin{enumerate}[label=\Alph*)]
+\item Requisitos, modelos, implementação, persistência e testes.
+\item Somente o título do curso.
+\item Apenas a quantidade de classes.
+\item A cor das páginas.
+\end{enumerate}
+\textbf{Gabarito: }A. \emph{A coerência entre artefatos valida que o código atende aos cenários e contratos.}
+\item \textbf{A melhor razão para evitar herança numa relação inválida é:}
+\begin{enumerate}[label=\Alph*)]
+\item Não afirmar que um subtipo pode cumprir contrato que não consegue preservar.
+\item Reduzir o número de arquivos.
+\item Evitar toda reutilização.
+\item Proibir métodos abstratos.
+\end{enumerate}
+\textbf{Gabarito: }A. \emph{A relação deve refletir substituibilidade, não conveniência superficial.}
+\end{enumerate}
+\backmatter
+\chapter{Referências}
+\begin{enumerate}
+\item GAMMA, Erich; HELM, Richard; JOHNSON, Ralph; VLISSIDES, John. Design Patterns: Elements of Reusable Object-Oriented Software. Boston: Addison-Wesley, 1994.
+\item FOWLER, Martin. Refactoring: Improving the Design of Existing Code. 2. ed. Boston: Addison-Wesley, 2018.
+\item LARMAN, Craig. Applying UML and Patterns: An Introduction to Object-Oriented Analysis and Design and Iterative Development. 3. ed. Upper Saddle River: Prentice Hall, 2004.
+\item MARTIN, Robert C. Agile Software Development: Principles, Patterns, and Practices. Upper Saddle River: Prentice Hall, 2002.
+\item MEYER, Bertrand. Object-Oriented Software Construction. 2. ed. Upper Saddle River: Prentice Hall, 1997.
+\item PYTHON SOFTWARE FOUNDATION. Python documentation: classes, data model and testing. Documentação oficial da linguagem Python.
+\item SOMMERVILLE, Ian. Software Engineering. 10. ed. Boston: Pearson, 2015.
+\end{enumerate}
+\end{document}

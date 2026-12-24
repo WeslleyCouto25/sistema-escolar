@@ -137,9 +137,10 @@ def evaluate_course_access(status, confirmed_at, enrollment_date, now=None):
 
 def get_course_access(cursor, aluno_id, disciplina_id, now=None):
     cursor.execute("""
-        SELECT ad.id, d.data_inicio, sf.status, sf.pagamento_confirmado_em,
+        SELECT ad.id, a.ra, d.data_inicio, sf.status, sf.pagamento_confirmado_em,
                ac.estado AS controle_estado, ac.data_limite AS controle_limite
         FROM aluno_disciplina ad
+        JOIN alunos a ON a.id=ad.aluno_id
         LEFT JOIN aluno_disciplina_datas d
           ON d.aluno_id = ad.aluno_id AND d.disciplina_id = ad.disciplina_id
         LEFT JOIN LATERAL (
@@ -186,6 +187,31 @@ def get_course_access(cursor, aluno_id, disciplina_id, now=None):
                 "mensagem": "Acesso autorizado após conferência administrativa da matrícula.",
                 "prazo_horas": VALIDATION_HOURS, "aviso": NOTICE,
             }
+    # Perfil REVISOR: acesso somente a disciplinas com matrícula explícita.
+    # O bloqueio administrativo e o limite de acesso acima continuam valendo.
+    if str(row.get("ra") or "").strip().upper() == "REVISOR":
+        try:
+            start_date = datetime.strptime(row.get("data_inicio") or "", "%d/%m/%Y").date()
+        except (TypeError, ValueError):
+            return {
+                "acesso_permitido": False, "motivo": "matricula_invalida",
+                "titulo": "Matrícula em conferência",
+                "mensagem": "A secretaria precisa conferir a data da matrícula.",
+                "prazo_horas": VALIDATION_HOURS, "aviso": NOTICE,
+            }
+        if local_today < start_date:
+            return {
+                "acesso_permitido": False, "motivo": "matricula_futura",
+                "titulo": "Matrícula programada",
+                "mensagem": "O período letivo começa em " + start_date.strftime("%d/%m/%Y") + ".",
+                "prazo_horas": VALIDATION_HOURS, "aviso": NOTICE,
+            }
+        return {
+            "acesso_permitido": True, "motivo": "revisao_autorizada",
+            "titulo": "Disciplina disponível",
+            "mensagem": "Acesso de revisão autorizado para esta disciplina.",
+            "prazo_horas": VALIDATION_HOURS, "aviso": NOTICE,
+        }
     return evaluate_course_access(
         row.get("status"), row.get("pagamento_confirmado_em"),
         row.get("data_inicio"), now,

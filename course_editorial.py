@@ -34,13 +34,18 @@ def _catalogs():
     result = {}
     for path in sorted(BASE.glob("*/catalog.json")):
         catalog = json.loads(path.read_text(encoding="utf-8"))
-        if len(catalog["units"]) != 4:
-            raise ValueError("Uma disciplina editorial deve ter quatro unidades.")
+        policy = catalog.get("paragraph_policy", {})
+        unit_count = int(catalog.get("unit_count", 4))
+        min_count = int(policy.get("min_count", 15))
+        max_count = int(policy.get("max_count", 20))
+        min_words = int(policy.get("min_words", 250))
+        if unit_count < 1 or len(catalog["units"]) != unit_count:
+            raise ValueError("A quantidade de unidades editoriais não corresponde ao catálogo.")
         for i, unit in enumerate(catalog["units"], start=1):
             unit["paragraphs"] = json.loads((path.parent / f"unidade_{i}.json").read_text(encoding="utf-8"))
             unit["number"] = i
             texts = unit["paragraphs"]
-            if not 15 <= len(texts) <= 20 or any(len(x["body"].split()) < 250 for x in texts):
+            if not min_count <= len(texts) <= max_count or any(len(x["body"].split()) < min_words for x in texts):
                 raise ValueError(f"Conteúdo editorial inválido: {path.parent.name}, unidade {i}")
             ids = [b["id"] for b in unit["blocks"]]
             if len(ids) < 12 or len(ids) != len(set(ids)):

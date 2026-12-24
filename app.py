@@ -1683,14 +1683,16 @@ def _proteger_avaliacoes_por_calendario():
     args = request.view_args or {}
     disciplina_id = args.get("disciplina_id")
     numero = args.get("capitulo_numero")
-    if not isinstance(numero, int) or numero not in (1, 2, 3, 4):
+    if not isinstance(numero, int) or numero < 1:
         return render_template("acesso_bloqueado.html",
                                mensagem="Capítulo inválido."), 403
     conn = get_db_connection()
     try:
         cur = conn.cursor()
         cur.execute("""
-            SELECT addd.data_inicio
+            SELECT addd.data_inicio,
+                   (SELECT COUNT(*) FROM capitulos c
+                    WHERE c.disciplina_id=ad.disciplina_id) AS total_capitulos
             FROM aluno_disciplina ad
             JOIN aluno_disciplina_datas addd
               ON addd.aluno_id=ad.aluno_id AND addd.disciplina_id=ad.disciplina_id
@@ -1707,6 +1709,9 @@ def _proteger_avaliacoes_por_calendario():
     if not row or not row.get("data_inicio"):
         return render_template("acesso_bloqueado.html",
                                mensagem="Disciplina não matriculada."), 403
+    if numero > int(row.get("total_capitulos") or 0):
+        return render_template("acesso_bloqueado.html",
+                               mensagem="Capítulo inexistente."), 404
     try:
         allowed = chapter_is_released(row["data_inicio"], numero)
         available_on = chapter_release_date(row["data_inicio"], numero).strftime("%d/%m/%Y")
@@ -1749,7 +1754,7 @@ def _proteger_avaliacoes_editoriais():
     aluno_id = session.get("aluno_id")
     args = request.view_args or {}
     disciplina_id, numero = args.get("disciplina_id"), args.get("capitulo_numero")
-    if not aluno_id or not isinstance(numero, int) or numero not in (1, 2, 3, 4):
+    if not aluno_id or not isinstance(numero, int) or numero < 1:
         return None
     conn = get_db_connection()
     try:
@@ -1780,7 +1785,7 @@ def editorial_study(disciplina_id, capitulo_numero):
     supplied = request.headers.get("X-Editorial-Token", "")
     if not aluno_id or not token or not secrets.compare_digest(token, supplied):
         return jsonify({"erro": "Sessão inválida."}), 403
-    if capitulo_numero not in (1, 2, 3, 4) or not request.is_json:
+    if capitulo_numero < 1 or not request.is_json:
         return jsonify({"erro": "Requisição inválida."}), 400
     if request.content_length and request.content_length > 4096:
         return jsonify({"erro": "Requisição muito extensa."}), 413
@@ -1801,7 +1806,12 @@ def editorial_study(disciplina_id, capitulo_numero):
         except (ValueError, TypeError):
             return jsonify({"erro": "Calendário inválido."}), 403
         grades = _notas_logicas_disciplina(cur, aluno_id, disciplina_id, chapters)
-        if capitulo_numero not in course_editorial.open_units(calendar, grades, total=len(chapters)):
+        cur.execute("SELECT ra FROM alunos WHERE id=%s", (aluno_id,))
+        identity = cur.fetchone() or {}
+        is_revisor = str(identity.get("ra") or "").strip().upper() == "REVISOR"
+        open_units = (list(range(1, min(calendar, len(chapters)) + 1)) if is_revisor
+                      else course_editorial.open_units(calendar, grades, total=len(chapters)))
+        if capitulo_numero not in open_units:
             return jsonify({"erro": "Unidade ainda bloqueada."}), 403
         payload = request.get_json(silent=True)
         progress = course_editorial.save_event(cur, aluno_id, disciplina_id, chapters[capitulo_numero - 1]["id"],
@@ -1861,9 +1871,9 @@ def disciplina(disciplina_id):
         data_liberacao = calcular_data_liberacao_final(aluno_id, disciplina_id)
 
         if data_liberacao:
-            detalhes = f"Você completou todos os 4 capítulos. A prova final estará disponível em {data_liberacao}."
+            detalhes = f"Você completou todos os capítulos. A prova final estará disponível em {data_liberacao}."
         else:
-            detalhes = "Você completou todos os 4 capítulos. A prova final estará disponível em até 3 dias úteis."
+            detalhes = "Você completou todos os capítulos. A prova final estará disponível em até 3 dias úteis."
 
         return render_template("disciplina_concluida.html",
                              mensagem="📚 Disciplina com Capítulos Concluídos!",
@@ -1894,7 +1904,7 @@ def disciplina(disciplina_id):
         return render_template("acesso_bloqueado.html",
                              mensagem="Disciplina não configurada")
 
-    # Matrícula D+3 para o primeiro capítulo; D+6, D+9 e D+12 para os demais.
+    # O calendário libera capítulos a cada três dias após o início da matrícula.
     # Usa datas locais, evitando deslocamentos de um dia por UTC.
     try:
         capitulos_liberados = released_chapters(data_info["data_inicio"])
@@ -1924,12 +1934,19 @@ def disciplina(disciplina_id):
             # Materiais autorais versionados têm precedência sobre URLs legadas.
             for c, unit in zip(capitulos, editorial["units"]):
                 c["video_url"] = unit["video"]
-                c["pdf_url"] = url_for("editorial_book", disciplina_id=disciplina_id)
+                if not c.get("pdf_url"):
+                    c["pdf_url"] = url_for("editorial_book", disciplina_id=disciplina_id)
         grades = _notas_logicas_disciplina(cursor, aluno_id, disciplina_id, capitulos)
         editorial_graded = [g["ordem"] for g in grades if g["nota"] is not None]
         if concluida:
             capitulos_liberados = max(capitulos_liberados, len(capitulos))
-        editorial_open = course_editorial.open_units(capitulos_liberados, grades, total=len(capitulos))
+        cursor.execute("SELECT ra FROM alunos WHERE id=%s", (aluno_id,))
+        identity = cursor.fetchone() or {}
+        is_revisor = str(identity.get("ra") or "").strip().upper() == "REVISOR"
+        if is_revisor:
+            editorial_open = list(range(1, min(capitulos_liberados, len(capitulos)) + 1))
+        else:
+            editorial_open = course_editorial.open_units(capitulos_liberados, grades, total=len(capitulos))
         editorial_current = next((n for n in editorial_open if n not in editorial_graded), None)
         editorial_progress = course_editorial.read_progress(cursor, aluno_id, disciplina_id, capitulos, editorial["version"])
         editorial_token = session.setdefault("editorial_token", secrets.token_urlsafe(32))

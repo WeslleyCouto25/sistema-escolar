@@ -108,7 +108,19 @@ def resolve_course(name, chapters):
     if curated is None and is_positiva(name):
         curated = ce.get_course("Fundamentos da Psicologia Positiva")
     if curated and len(chapters) == len(curated["units"]):
-        return {**curated, "mode":"full"}
+        units = []
+        for source_unit, chapter in zip(curated["units"], chapters):
+            unit = {**source_unit}
+            unit["blocks"] = [{**item} for item in source_unit["blocks"]]
+            db_video, _ = media_info(chapter.get("video_url"))
+            if db_video:
+                unit["video"] = db_video
+            pdf_url = usable_url(chapter.get("pdf_url"))
+            for item in unit["blocks"]:
+                if item.get("type") == "book":
+                    item["url"] = pdf_url
+            units.append(unit)
+        return {**curated, "units": units, "mode":"full"}
     transit = is_transito(name) and len(chapters)==4
     source = transit_material() if transit else None
     units = []

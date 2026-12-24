@@ -408,6 +408,11 @@ def main():
     from planos_catalogo.publicar_criminologia import emitir as emitir_planos_criminologia
     emitir_planos_criminologia()
 
+    # Importação curricular autorizada para POO e Programação para Web.
+    if os.getenv("SIGEU_SEED_POO_WEB", "") == "1":
+        from scripts.seed_poo_programacao_web import executar as importar_poo_web
+        importar_poo_web()
+
     from course_editorial_smoke import smoke_editorial
     smoke_editorial()
     print("[MIGRATE] Banco conferido. DDL fora das requisições HTTP.", flush=True)
