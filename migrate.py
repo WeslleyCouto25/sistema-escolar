@@ -413,6 +413,11 @@ def main():
         from scripts.seed_poo_programacao_web import executar as importar_poo_web
         importar_poo_web()
 
+    release_ra = os.getenv("SIGEU_ADMIN_RELEASE_POO_WEB_RA", "").strip()
+    if release_ra:
+        from scripts.liberar_poo_web_matricula import executar as liberar_poo_web
+        liberar_poo_web(release_ra)
+
     from course_editorial_smoke import smoke_editorial
     smoke_editorial()
     print("[MIGRATE] Banco conferido. DDL fora das requisições HTTP.", flush=True)
