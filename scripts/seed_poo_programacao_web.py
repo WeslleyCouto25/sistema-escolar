@@ -307,19 +307,68 @@ def executar():
         prepared.append((spec, catalog, questions, chars, pages, pdf_url, destination))
     connection = get_db_connection()
     try:
-        with connection:
-            with connection.cursor() as cur:
-                revisor_id = ensure_revisor(cur)
-                results = []
-                for spec, catalog, questions, chars, pages, pdf_url, destination in prepared:
-                    results.append((spec, *ensure_course(
-                        cur, revisor_id, spec, catalog, questions, pdf_url
-                    ), chars, pages, destination))
+        with connection.cursor() as cur:
+            cur.execute("SELECT pg_advisory_xact_lock(834729153)")
+            revisor_id = ensure_revisor(cur)
+            results = []
+            for spec, catalog, questions, chars, pages, pdf_url, destination in prepared:
+                results.append((spec, *ensure_course(
+                    cur, revisor_id, spec, catalog, questions, pdf_url
+                ), chars, pages, destination))
+        connection.commit()
+    except Exception:
+        connection.rollback()
+        raise
     finally:
         connection.close()
+
+    verify_admin_visibility(revisor_id, results)
     for spec, discipline_id, teacher, start, chars, pages, destination in results:
         print("[SIGEU COURSE IMPORT VERIFIED] name=%s chapters=8 module_questions=80 final_questions=30 text_chars=%s interaction_types=7 pdf_pages=%s pdf=%s teacher_registered=yes revisor_enrolled=yes enrollment_start=%s id=%s" %
               (spec["name"], chars, pages, destination, start, discipline_id), flush=True)
+
+
+def verify_admin_visibility(revisor_id, results):
+    """Lê os registros já confirmados pelas mesmas rotas usadas pelo painel."""
+    from app import app
+    from db_pool import get_db_connection
+
+    connection = get_db_connection()
+    try:
+        with connection.cursor() as cur:
+            for spec, discipline_id, _, _, *_ in results:
+                cur.execute("""
+                    SELECT
+                        (SELECT count(*) FROM capitulos WHERE disciplina_id=%s) AS chapters,
+                        (SELECT count(*) FROM provas p JOIN capitulos c ON c.id=p.capitulo_id
+                          WHERE c.disciplina_id=%s AND json_array_length(p.questoes_json::json)=10) AS modules,
+                        (SELECT count(*) FROM questoes_finais WHERE disciplina_id=%s) AS final,
+                        EXISTS(SELECT 1 FROM aluno_disciplina ad
+                               JOIN aluno_disciplina_datas dst USING (aluno_id, disciplina_id)
+                               WHERE ad.aluno_id=%s AND ad.disciplina_id=%s
+                                 AND dst.data_inicio IS NOT NULL) AS enrollment
+                """, (discipline_id, discipline_id, discipline_id, revisor_id, discipline_id))
+                if dict(cur.fetchone()) != {"chapters": 8, "modules": 8, "final": 30, "enrollment": True}:
+                    raise RuntimeError("Leitura após gravação divergente: " + spec["name"])
+    finally:
+        connection.close()
+
+    with app.test_client() as client:
+        with client.session_transaction() as session:
+            session["mew_admin"] = True
+        students = client.get("/mew/alunos?q=REVISOR", follow_redirects=False)
+        courses = client.get(
+            f"/mew/aluno/{revisor_id}/disciplinas", follow_redirects=False
+        )
+        if (students.status_code != 200
+                or b"<td>REVISOR</td>" not in students.data):
+            raise RuntimeError("REVISOR ausente da listagem administrativa após a gravação.")
+        if courses.status_code != 200 or any(
+            spec["name"].encode("utf-8") not in courses.data
+            for spec, *_ in results
+        ):
+            raise RuntimeError("Disciplinas ausentes do painel de matrícula após a gravação.")
+        print("[SIGEU IMPORT ADMIN VERIFIED] revisor=yes courses=2", flush=True)
 
 
 if __name__ == "__main__":
