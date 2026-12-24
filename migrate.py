@@ -418,6 +418,11 @@ def main():
         from scripts.liberar_poo_web_matricula import executar as liberar_poo_web
         liberar_poo_web(release_ra)
 
+    reopen = os.getenv("SIGEU_REOPEN_CONTRACT_ONCE", "").strip()
+    if reopen:
+        from scripts.reabrir_contrato_pontual import executar as reabrir_contrato
+        reabrir_contrato(*reopen.split("|", 1))
+
     from course_editorial_smoke import smoke_editorial
     smoke_editorial()
     print("[MIGRATE] Banco conferido. DDL fora das requisições HTTP.", flush=True)
