@@ -10065,7 +10065,14 @@ def contrato_pendente():
         except Exception as e: app.logger.exception("Falha ao gerar PDF do contrato %s: %s",contrato["id"],e)
         return redirect(url_for("visualizar_contrato_registro",contrato_id=contrato["id"]))
     conn.close()
-    return render_template("assinar_contrato.html",contrato=contrato,texto_aceite_contrato=TEXTO_ACEITE_CONTRATO,texto_aceite_foto=TEXTO_ACEITE_FOTO)
+    dados = _dados_contrato_render(contrato["id"])
+    if not dados or dados["aluno_id"] != aluno_id or dados["contrato_status"] != "pendente":
+        return redirect(url_for("dashboard"))
+    documento = render_template("contrato_padrao.html", **dados)
+    return render_template(
+        "assinar_contrato.html", contrato=contrato, documento=documento,
+        texto_aceite_contrato=TEXTO_ACEITE_CONTRATO, texto_aceite_foto=TEXTO_ACEITE_FOTO,
+    )
 
 
 
@@ -13097,6 +13104,8 @@ def _dados_contrato_render(contrato_id):
             a.email,
             dp.cpf,
             dp.rg,
+            dp.nome_pai,
+            dp.nome_mae,
             dp.telefone,
             dp.endereco,
             dp.cidade,
@@ -13194,6 +13203,8 @@ def _dados_contrato_render(contrato_id):
         "nome_academico": aluno["nome"],
         "cpf_formatado": cpf_formatado,
         "rg": aluno["rg"] or "",
+        "nome_pai": (aluno["nome_pai"] or "").strip() or "Não informado",
+        "nome_mae": (aluno["nome_mae"] or "").strip() or "Não informado",
         "email": aluno["email"] or "",
         "telefone": aluno["telefone"] or "",
         "endereco": aluno["endereco"] or "",

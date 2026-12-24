@@ -602,6 +602,8 @@
                     <strong>{{ nome_contratante }}</strong><br>
                     <strong>Matrícula / RA:</strong> {{ ra }}<br>
                     <strong>CPF:</strong> {{ cpf_formatado }}<br>
+                    <strong>Pai:</strong> {{ nome_pai|default('Não informado', true) }}<br>
+                    <strong>Mãe:</strong> {{ nome_mae|default('Não informado', true) }}<br>
                     <strong>Endereço:</strong> {{ endereco }}<br>
                     <strong>Bairro:</strong> {{ bairro }}<br>
                     <strong>Cidade:</strong> {{ cidade }} <strong>UF:</strong> {{ uf }} <strong>CEP:</strong> {{ cep_formatado }}<br>

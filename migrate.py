@@ -265,6 +265,32 @@ def ensure_extra_schema():
         conn.close()
 
 
+def verificar_leitura_contrato(ra):
+    from html import unescape
+    conn = get_db_connection()
+    try:
+        with conn.cursor() as cur:
+            cur.execute("SELECT id FROM alunos WHERE ra=%s", (ra,))
+            alunos = cur.fetchall()
+            if len(alunos) != 1:
+                raise RuntimeError("Matrícula de verificação não identificada.")
+            aluno_id = alunos[0]["id"]
+    finally:
+        conn.close()
+    with app.test_client() as client:
+        with client.session_transaction() as sess:
+            sess["aluno_id"] = aluno_id
+        page = client.get("/contrato-pendente")
+        html = unescape(page.get_data(as_text=True))
+        if (page.status_code != 200 or 'srcdoc="' not in html
+                or any(item not in html for item in (
+                    "Pai:", "Mãe:", "Programação para Web",
+                    "Programação Orientada a Objetos", "CLÁUSULA 12",
+                ))):
+            raise RuntimeError("Leitura do contrato individualizado não confirmada.")
+    print("[SIGEU CONTRACT READER VERIFIED] inline=yes disciplines=2 clauses=yes", flush=True)
+
+
 def main():
     # Snapshot imutavel antes de qualquer atualizacao estrutural no banco.
     # Quando o backup esta habilitado, uma falha interrompe o novo deploy:
@@ -422,6 +448,10 @@ def main():
     if reopen:
         from scripts.reabrir_contrato_pontual import executar as reabrir_contrato
         reabrir_contrato(*reopen.split("|", 1))
+
+    review_ra = os.getenv("SIGEU_VERIFY_CONTRACT_READER_RA", "").strip()
+    if review_ra:
+        verificar_leitura_contrato(review_ra)
 
     from course_editorial_smoke import smoke_editorial
     smoke_editorial()
