@@ -286,6 +286,7 @@ body.portal07.admin-page .menu-card p{color:#586169!important}
         <canvas id="assinaturaCanvas"></canvas>
 
         <form method="POST" id="formAssinatura" onsubmit="return prepararEnvio()">
+            <input type="hidden" name="contrato_id" value="{{ contrato.id }}">
             <input type="hidden" name="assinatura" id="assinatura">
             <input type="hidden" name="foto_assinatura" id="fotoAssinatura">
             <input type="hidden" name="aceite_contrato" id="aceiteContratoHidden" value="0">

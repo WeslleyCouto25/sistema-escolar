@@ -785,6 +785,10 @@ def init_contratos_db():
     cursor.execute("ALTER TABLE contratos_alunos ADD COLUMN IF NOT EXISTS versao_contrato TEXT DEFAULT '3.0'")
     cursor.execute("ALTER TABLE contratos_alunos ADD COLUMN IF NOT EXISTS hash_assinado TEXT")
     cursor.execute("ALTER TABLE contratos_alunos ADD COLUMN IF NOT EXISTS pdf_assinado BYTEA")
+    cursor.execute("""
+        ALTER TABLE contratos_alunos ADD COLUMN IF NOT EXISTS contrato_anterior_id
+        INTEGER REFERENCES contratos_alunos(id)
+    """)
 
     conn.commit()
     conn.close()
@@ -10012,13 +10016,17 @@ def contrato_pendente():
     conn=get_db_connection(); cursor=conn.cursor()
     cursor.execute("SELECT status FROM situacao_financeira WHERE aluno_id=%s ORDER BY id DESC LIMIT 1",(aluno_id,)); financeiro=cursor.fetchone()
     if financeiro and financeiro.get("status")!="pago": conn.close(); return redirect(url_for("aguardando_pagamento"))
-    cursor.execute("""SELECT c.id,c.status,c.data_envio,a.nome,a.ra,a.email,dp.cpf
+    cursor.execute("""SELECT c.id,c.status,c.data_envio,c.contrato_anterior_id,a.nome,a.ra,a.email,dp.cpf
                       FROM contratos_alunos c JOIN alunos a ON a.id=c.aluno_id
                       LEFT JOIN dados_pessoais dp ON dp.aluno_id=a.id
                       WHERE c.aluno_id=%s AND c.status='pendente' ORDER BY c.id DESC LIMIT 1""",(aluno_id,))
     contrato=cursor.fetchone()
     if not contrato: conn.close(); return redirect(url_for("dashboard"))
     if request.method=="POST":
+        contrato_exibido = request.form.get("contrato_id", type=int)
+        if contrato_exibido != contrato["id"] and (contrato_exibido or contrato["contrato_anterior_id"]):
+            conn.close()
+            return "O contrato foi atualizado. Recarregue a página e leia a via vigente antes de assinar.", 409
         if not r2_is_configured(): conn.close(); return "Cloudflare R2 ainda não foi configurado no Render.",503
         assinatura=request.form.get("assinatura",""); foto=request.form.get("foto_assinatura","")
         if request.form.get("aceite_contrato")!="1": conn.close(); return "É obrigatório declarar a leitura e o aceite do contrato.",400
@@ -13085,6 +13093,11 @@ def _dados_contrato_render(contrato_id):
         SELECT
             c.id AS contrato_id,
             c.status AS contrato_status,
+            c.contrato_anterior_id,
+            EXISTS (
+                SELECT 1 FROM contratos_alunos posterior
+                WHERE posterior.contrato_anterior_id = c.id
+            ) AS tem_via_substituta,
             c.assinatura_base64,
             c.foto_assinatura_base64,
             c.assinatura_r2_key, c.assinatura_mime,
@@ -13196,9 +13209,14 @@ def _dados_contrato_render(contrato_id):
     meses = ["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"]
     data_extenso = f"{agora.day} de {meses[agora.month-1]} de {agora.year}"
 
+    nascimento = (aluno["data_nascimento"] or "").strip()
+    if aluno["contrato_anterior_id"] and re.fullmatch(r"\d{4}-\d{2}-\d{2}", nascimento):
+        nascimento = "/".join(reversed(nascimento.split("-")))
     return {
         "contrato_id": contrato_id,
         "aluno_id": aluno["id"],
+        "nascimento_contrato": nascimento if aluno["contrato_anterior_id"] else "",
+        "tem_via_substituta": aluno["tem_via_substituta"],
         "nome_contratante": aluno["nome"],
         "nome_academico": aluno["nome"],
         "cpf_formatado": cpf_formatado,
@@ -13254,6 +13272,10 @@ def visualizar_contrato_registro(contrato_id):
     if not session.get("mew_admin") and session.get("aluno_id") != dados["aluno_id"]:
         return "Acesso não autorizado.", 403
 
+    if dados["tem_via_substituta"]:
+        if dados["assinado"]:
+            return redirect(url_for("contrato_pdf_assinado", contrato_id=contrato_id))
+        return redirect(url_for("visualizar_contrato_aluno", aluno_id=dados["aluno_id"]))
     return render_template("contrato_padrao.html", **dados)
 
 

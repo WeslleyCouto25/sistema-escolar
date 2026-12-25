@@ -495,6 +495,11 @@ def main():
         finally:
             connection.close()
 
+    reemissao = os.getenv("SIGEU_REEMISSAO_CONTRATO_JSON", "").strip()
+    if reemissao:
+        from scripts.reemitir_contrato import executar
+        executar(reemissao)
+
 
 if __name__ == "__main__":
     main()

@@ -602,6 +602,7 @@
                     <strong>{{ nome_contratante }}</strong><br>
                     <strong>Matrícula / RA:</strong> {{ ra }}<br>
                     <strong>CPF:</strong> {{ cpf_formatado }}<br>
+                    {% if nascimento_contrato|default('') %}<strong>Data de nascimento:</strong> {{ nascimento_contrato }}<br>{% endif %}
                     <strong>Pai:</strong> {{ nome_pai|default('Não informado', true) }}<br>
                     <strong>Mãe:</strong> {{ nome_mae|default('Não informado', true) }}<br>
                     <strong>Endereço:</strong> {{ endereco }}<br>
