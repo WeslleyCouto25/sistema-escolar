@@ -314,16 +314,20 @@ body.portal07.admin-page .menu-card p{color:#586169!important}
                 
                 <div style="margin-top: 20px;">
                     <div class="calculo-item">
-                        <span>Nota da Prova Final (30 questões):</span>
+                        <span>Nota da Prova Final:</span>
                         <strong>{{ "%.1f"|format(resultado.nota_final) }}/10</strong>
                     </div>
                     <div class="calculo-item">
-                        <span>Média das 4 Provas da Disciplina:</span>
+                        <span>Média das Provas da Disciplina:</span>
                         <strong>{{ "%.1f"|format(resultado.media_disciplina) }}/10</strong>
                     </div>
                     <div class="calculo-item">
                         <span>Acertos na Prova Final:</span>
-                        <strong>{{ resultado.get('acertos', '?') }}/30 questões</strong>
+                        {% if resultado.questoes %}
+                        <strong>{{ resultado.acertos }}/{{ resultado.questoes|length }} questões</strong>
+                        {% else %}
+                        <strong>Indisponível para esta nota</strong>
+                        {% endif %}
                     </div>
                     <div class="calculo-final">
                         <span>MÉDIA FINAL:</span>
@@ -351,6 +355,30 @@ body.portal07.admin-page .menu-card p{color:#586169!important}
                 </div>
             </div>
         </div>
+        
+        {% if resultado.questoes %}
+        <div class="resultado-box">
+            <h2>Detalhes das questões</h2>
+            <ol>
+                {% for questao in resultado.questoes %}
+                <li>
+                    <p>{{ questao.pergunta }}</p>
+                    <p><strong>Sua resposta:</strong>
+                        {% if questao.resposta_aluno %}
+                        {{ questao.resposta_aluno }}) {{ questao.opcoes.get(questao.resposta_aluno, '') }}
+                        {% else %}Questão sem resposta.{% endif %}
+                    </p>
+                    <p><strong>Resposta correta:</strong>
+                        {{ questao.resposta_correta }}) {{ questao.opcoes.get(questao.resposta_correta, '') }}
+                    </p>
+                    {% if questao.resposta_aluno %}
+                    <p>{{ 'Correta' if questao.acertou else 'Incorreta' }}</p>
+                    {% endif %}
+                </li>
+                {% endfor %}
+            </ol>
+        </div>
+        {% endif %}
         
         <!-- Botões de Ação -->
         <div class="btn-group">

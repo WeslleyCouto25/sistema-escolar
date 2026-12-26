@@ -339,6 +339,7 @@ body.portal07.admin-page .menu-card p{color:#586169!important}
                 <p>Aluno: {{ aluno_nome }}</p>
             </div>
 
+            {% if resultados %}
             <div class="status-box">
                 <div class="status-item">
                     <h4>🎯 Acertos</h4>
@@ -387,6 +388,9 @@ body.portal07.admin-page .menu-card p{color:#586169!important}
                             <span style="color: var(--success-color); font-weight: bold; display: flex; align-items: center; gap: 10px;">
                                 <i class="fas fa-check-circle"></i> Você acertou esta questão!
                             </span>
+                        {% elif not resultado.resposta_aluno %}
+                            <p>Questão sem resposta.</p>
+                            <p><strong>Resposta correta:</strong> {{ resultado.resposta_correta }}</p>
                         {% else %}
                             <span style="color: var(--danger-color); font-weight: bold; display: flex; align-items: center; gap: 10px;">
                                 <i class="fas fa-times-circle"></i> Você errou esta questão.
@@ -400,6 +404,10 @@ body.portal07.admin-page .menu-card p{color:#586169!important}
                 </div>
                 {% endfor %}
             </div>
+
+            {% else %}
+            <p>O detalhamento por questão não está disponível para esta nota registrada.</p>
+            {% endif %}
 
             <div class="botoes-container">
                 <a href="/disciplina/{{ disciplina_id }}" class="btn btn-primary">

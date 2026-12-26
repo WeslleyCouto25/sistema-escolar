@@ -18,6 +18,9 @@ def ensure_extra_schema():
         # Um processo por vez faz a parte complementar da migração.
         cur.execute("SELECT pg_advisory_lock(834729151)")
 
+        cur.execute("ALTER TABLE notas ADD COLUMN IF NOT EXISTS detalhes_prova TEXT")
+        cur.execute("ALTER TABLE notas_finais ADD COLUMN IF NOT EXISTS detalhes_prova TEXT")
+
         # Tabelas de disciplinas alternativas: algumas instalações antigas já as possuem,
         # mas uma instalação limpa precisa nascer completa antes das rotas serem acessadas.
         # CREATE IF NOT EXISTS não altera nem apaga estruturas já existentes.

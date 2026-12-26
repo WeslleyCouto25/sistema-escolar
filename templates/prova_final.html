@@ -240,6 +240,7 @@ body.portal07.admin-page .menu-card p{color:#586169!important}
                 </div>
 
                 <form method="post" action="/avaliacao-final/correcao/{{ disciplina_id }}" id="formProva">
+                    <input type="hidden" name="prova_token" value="{{ prova_token }}">
                     {% for q in questoes %}
                     <div class="questao">
                         <h3>Questão {{ loop.index }}</h3>

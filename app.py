@@ -42,6 +42,7 @@ from flask import (
 from werkzeug.utils import secure_filename
 from werkzeug.security import generate_password_hash, check_password_hash
 from markupsafe import escape
+from itsdangerous import BadData, URLSafeTimedSerializer
 from dotenv import load_dotenv
 from openpyxl import Workbook, load_workbook
 
@@ -996,7 +997,7 @@ def _media_notas_logicas(cursor, aluno_id, disciplina_id, capitulos=None):
     return (sum(valores) / len(valores)) if valores else 0.0
 
 
-def _salvar_nota_logica(cursor, aluno_id, disciplina_id, capitulo_recebido, nota):
+def _salvar_nota_logica(cursor, aluno_id, disciplina_id, capitulo_recebido, nota, detalhes=None):
     """Salva uma unidade usando o ID real do capítulo e absorve eventual registro legado."""
     capitulos = _capitulos_ordenados(cursor, disciplina_id)
     if not capitulos:
@@ -1028,16 +1029,16 @@ def _salvar_nota_logica(cursor, aluno_id, disciplina_id, capitulo_recebido, nota
     if existentes:
         manter = existentes[0]["id"]
         cursor.execute(
-            "UPDATE notas SET capitulo = %s, nota = %s WHERE id = %s",
-            (capitulo_id, nota, manter),
+            "UPDATE notas SET capitulo = %s, nota = %s, detalhes_prova = %s WHERE id = %s",
+            (capitulo_id, nota, detalhes, manter),
         )
         extras = [r["id"] for r in existentes[1:]]
         if extras:
             cursor.execute("DELETE FROM notas WHERE id = ANY(%s)", (extras,))
     else:
         cursor.execute(
-            "INSERT INTO notas (aluno_id, disciplina_id, capitulo, nota) VALUES (%s, %s, %s, %s)",
-            (aluno_id, disciplina_id, capitulo_id, nota),
+            "INSERT INTO notas (aluno_id, disciplina_id, capitulo, nota, detalhes_prova) VALUES (%s, %s, %s, %s, %s)",
+            (aluno_id, disciplina_id, capitulo_id, nota, detalhes),
         )
     return capitulo_id, ordem
 
@@ -2345,12 +2346,12 @@ def prova(disciplina_id, capitulo_numero):
 
     questoes = json.loads(prova["questoes_json"])
 
-    if request.method == "POST":
+    if request.method == "POST" and questoes:
         acertos = 0
         resultados = []
 
         for i, q in enumerate(questoes, start=1):
-            resposta_aluno = request.form.get(f"resposta_{i}")
+            resposta_aluno = request.form.get(f"resposta_{i}", request.form.get(f"q{i}", ""))
             resposta_correta = str(q["resposta_certa"]).strip().upper()
             resposta_aluno = resposta_aluno.strip().upper() if resposta_aluno else ""
             acertou = resposta_aluno == resposta_correta
@@ -2361,27 +2362,27 @@ def prova(disciplina_id, capitulo_numero):
             resultados.append({
                 "pergunta": q["pergunta"],
                 "opcoes": q["opcoes"],
-                "resposta_correta": q["resposta_certa"],
+                "resposta_correta": resposta_correta,
                 "resposta_aluno": resposta_aluno,
                 "acertou": acertou
             })
 
         nota = round(10 * (acertos / len(questoes)))
 
-        # Salvar nota no banco (SEM tempo)
+        detalhes = json.dumps({"resultados": resultados, "acertos": acertos}, ensure_ascii=False)
         conn = get_db_connection()
-        cursor = conn.cursor()
-        _salvar_nota_logica(cursor, aluno_id, disciplina_id, capitulo_id, nota)
-        conn.commit()
-        conn.close()
-
-        # Guardar resultados na sessão para mostrar depois
-        session['ultimos_resultados'] = json.dumps({
-            'resultados': resultados,
-            'nota': nota,
-            'acertos': acertos,
-            'total': len(questoes)
-        })
+        try:
+            cursor = conn.cursor()
+            cursor.execute("SELECT pg_advisory_xact_lock(%s, %s)", (aluno_id, disciplina_id))
+            cursor.execute("""
+                SELECT id FROM notas WHERE aluno_id = %s AND disciplina_id = %s
+                AND capitulo IN (%s, %s) LIMIT 1
+            """, (aluno_id, disciplina_id, capitulo_id, capitulo_numero))
+            if not cursor.fetchone():
+                _salvar_nota_logica(cursor, aluno_id, disciplina_id, capitulo_id, nota, detalhes)
+            conn.commit()
+        finally:
+            conn.close()
 
         return redirect(url_for("resultado_prova",
                                disciplina_id=disciplina_id,
@@ -2440,52 +2441,12 @@ def resultado_prova(disciplina_id, capitulo_numero):
     if not aluno_id:
         return redirect(url_for("login"))
 
-    # Verificar se tem resultados na sessão
-    resultados_sessao = session.get('ultimos_resultados')
-
-    if resultados_sessao:
-        dados = json.loads(resultados_sessao)
-        session.pop('ultimos_resultados', None)
-
-        # Buscar informações do aluno e disciplina
-        conn = get_db_connection()
-        cursor = conn.cursor()
-
-        cursor.execute("""
-            SELECT a.nome AS aluno_nome, d.nome AS disciplina_nome,
-                   (SELECT titulo FROM capitulos WHERE disciplina_id = %s
-                    ORDER BY id LIMIT 1 OFFSET %s) AS capitulo_titulo
-            FROM alunos a, disciplinas d
-            WHERE a.id = %s AND d.id = %s
-        """, (disciplina_id, capitulo_numero - 1, aluno_id, disciplina_id))
-
-        info = cursor.fetchone()
-        conn.close()
-
-        if info and info["capitulo_titulo"]:
-            percentual = round((dados['acertos'] / dados['total']) * 100)
-
-            return render_template(
-                "resultado_prova.html",
-                aluno_nome=info["aluno_nome"],
-                disciplina_nome=info["disciplina_nome"],
-                disciplina_id=disciplina_id,
-                capitulo_numero=capitulo_numero,
-                capitulo_titulo=info["capitulo_titulo"],
-                nota_final=dados['nota'],
-                acertos=dados['acertos'],
-                total_questoes=dados['total'],
-                percentual=percentual,
-                resultados=dados['resultados']
-            )
-
-    # Se não tiver resultados na sessão, buscar do banco
     conn = get_db_connection()
     cursor = conn.cursor()
 
     # Buscar nota
     cursor.execute("""
-        SELECT n.nota, a.nome AS aluno_nome,
+        SELECT n.nota, n.detalhes_prova, a.nome AS aluno_nome,
                d.nome AS disciplina_nome
         FROM notas n
         JOIN alunos a ON n.aluno_id = a.id
@@ -2499,10 +2460,11 @@ def resultado_prova(disciplina_id, capitulo_numero):
               )
               OR n.capitulo = %s
           )
-        ORDER BY CASE WHEN n.capitulo = %s THEN 0 ELSE 1 END, n.id DESC
+        ORDER BY CASE WHEN n.capitulo = (SELECT id FROM capitulos WHERE disciplina_id = %s
+                                            ORDER BY id LIMIT 1 OFFSET %s) THEN 0 ELSE 1 END, n.id DESC
         LIMIT 1
     """, (aluno_id, disciplina_id, disciplina_id, capitulo_numero - 1,
-          capitulo_numero, capitulo_numero))
+          capitulo_numero, disciplina_id, capitulo_numero - 1))
 
     nota_info = cursor.fetchone()
 
@@ -2559,72 +2521,14 @@ def resultado_prova(disciplina_id, capitulo_numero):
 
     capitulo = cursor.fetchone()
 
-    # Buscar questões para calcular acertos
-    cursor.execute("""
-        SELECT p.questoes_json
-        FROM provas p
-        JOIN capitulos c ON p.capitulo_id = c.id
-        WHERE c.disciplina_id = %s
-        ORDER BY c.id
-        LIMIT 1 OFFSET %s
-    """, (disciplina_id, capitulo_numero - 1))
-
-    prova = cursor.fetchone()
     conn.close()
 
-    if not prova:
-        return '''
-        <!DOCTYPE html>
-        <html>
-        <head>
-            <title>Prova não encontrada</title>
-            <style>
-                body {{ font-family: Arial, sans-serif; text-align: center; padding: 50px; }}
-                .error-box {{
-                    background: #f8d7da;
-                    color: #721c24;
-                    padding: 20px;
-                    border-radius: 10px;
-                    margin: 20px auto;
-                    max-width: 500px;
-                    border: 1px solid #f5c6cb;
-                }}
-                .btn {{
-                    display: inline-block;
-                    background: #343a40;
-                    color: white;
-                    padding: 10px 20px;
-                    text-decoration: none;
-                    border-radius: 5px;
-                    margin-top: 20px;
-                }}
-            </style>
-        </head>
-        <body>
-            <div class="error-box">
-                <h2>❌ Prova não encontrada</h2>
-                <p>As questões da prova não foram encontradas no banco de dados.</p>
-                <a href="/dashboard" class="btn">🏠 Voltar para o Dashboard</a>
-            </div>
-        </body>
-        </html>
-        '''
-
-    questoes = json.loads(prova["questoes_json"])
-    total_questoes = len(questoes)
-    acertos = round((nota_info["nota"] / 10) * total_questoes)
-    percentual = round((acertos / total_questoes) * 100)
-
-    # Não temos detalhes das respostas se veio do banco
-    resultados_simples = []
-    for q in questoes:
-        resultados_simples.append({
-            "pergunta": q["pergunta"],
-            "opcoes": q["opcoes"],
-            "resposta_correta": q["resposta_certa"],
-            "resposta_aluno": "?",  # Não sabemos a resposta do aluno
-            "acertou": None  # Não sabemos se acertou
-        })
+    detalhes = nota_info["detalhes_prova"]
+    dados = json.loads(detalhes) if detalhes else {}
+    resultados = dados.get("resultados", [])
+    total_questoes = len(resultados)
+    acertos = dados.get("acertos")
+    percentual = round(100 * acertos / total_questoes) if total_questoes else None
 
     return render_template(
         "resultado_prova.html",
@@ -2637,7 +2541,7 @@ def resultado_prova(disciplina_id, capitulo_numero):
         acertos=acertos,
         total_questoes=total_questoes,
         percentual=percentual,
-        resultados=resultados_simples
+        resultados=resultados
     )
 
 
@@ -4453,7 +4357,10 @@ def prova_final(disciplina_id):
         disciplina=disciplina,
         disciplina_id=disciplina_id,
         questoes=questoes,
-        total_questoes=len(questoes)
+        total_questoes=len(questoes),
+        prova_token=URLSafeTimedSerializer(app.secret_key, salt="prova-final").dumps(
+            [aluno_id, disciplina_id, [q["id"] for q in questoes]]
+        )
     )
 
 @app.route("/avaliacao-final/correcao/<int:disciplina_id>", methods=["POST"])
@@ -4479,22 +4386,47 @@ def correcao_final(disciplina_id):
         conn.close()
         return redirect("/projeto-final?erro=Esta+disciplina+está+em+modalidade+Projeto+Final")
 
-    # Buscar questões
-    cursor.execute("SELECT * FROM questoes_finais WHERE disciplina_id = %s", (disciplina_id,))
-    todas_questoes = cursor.fetchall()
+    cursor.execute("SELECT pg_advisory_xact_lock(%s, %s)", (aluno_id, disciplina_id))
+    cursor.execute("SELECT id FROM notas_finais WHERE aluno_id = %s AND disciplina_id = %s",
+                   (aluno_id, disciplina_id))
+    if cursor.fetchone():
+        conn.close()
+        return redirect(url_for("resultado_final", disciplina_id=disciplina_id))
 
-    # Contar acertos
-    acertos = 0
-    for questao in todas_questoes:
-        resposta_aluno = request.form.get(f"q_{questao['id']}")
+    try:
+        dono, disciplina_token, ids = URLSafeTimedSerializer(
+            app.secret_key, salt="prova-final"
+        ).loads(request.form.get("prova_token", ""), max_age=3 * 60 * 60)
+    except BadData:
+        conn.close()
+        return "Abra novamente a prova final para enviar uma tentativa válida.", 400
+    if dono != aluno_id or disciplina_token != disciplina_id:
+        conn.close()
+        return "A tentativa não corresponde a esta disciplina ou aluno.", 400
 
-        if resposta_aluno is not None:
-            if resposta_aluno.strip().upper() == str(questao["resposta_correta"]).strip().upper():
-                acertos += 1
+    cursor.execute("""
+        SELECT * FROM questoes_finais WHERE disciplina_id = %s AND id = ANY(%s)
+    """, (disciplina_id, ids))
+    questoes = {q["id"]: q for q in cursor.fetchall()}
+    if not ids or len(questoes) != len(ids):
+        conn.close()
+        return "O banco de questões foi atualizado. Abra novamente a prova final.", 409
 
-    # Calcular nota da prova final (0-10) com denominador da turma.
-    minimo_final = _minimo_questoes_final(cursor, disciplina_id)
-    nota_final = round((acertos / minimo_final) * 10, 2)
+    resultados = []
+    for questao_id in ids:
+        questao = questoes[questao_id]
+        resposta = request.form.get(f"q_{questao_id}", "").strip().upper()
+        correta = str(questao["resposta_correta"]).strip().upper()
+        resultados.append({
+            "pergunta": questao["pergunta"],
+            "opcoes": {letra: questao[f"opcao_{letra.lower()}"] for letra in "ABCD"},
+            "resposta_aluno": resposta,
+            "resposta_correta": correta,
+            "acertou": resposta == correta,
+        })
+    acertos = sum(item["acertou"] for item in resultados)
+    nota_final = round(acertos * 10 / len(resultados), 2)
+    detalhes = json.dumps({"resultados": resultados, "acertos": acertos}, ensure_ascii=False)
 
     # Calcular média das unidades sem duplicar registros legado/canônico.
     media_disciplina = round(_media_notas_logicas(cursor, aluno_id, disciplina_id), 2)
@@ -4505,64 +4437,49 @@ def correcao_final(disciplina_id):
     # Determinar status
     status = "aprovado" if media_final >= 7.0 else "reprovado"
 
-    # Salvar resultado
     data_realizacao = datetime.now().strftime("%d/%m/%Y %H:%M")
-    cursor.execute("""
-        INSERT INTO notas_finais
-        (aluno_id, disciplina_id, nota_final, media_disciplina, media_final, status, data_realizacao)
-        VALUES (%s, %s, %s, %s, %s, %s, %s)
-        ON CONFLICT (aluno_id, disciplina_id) DO UPDATE SET
-            nota_final=EXCLUDED.nota_final,
-            media_disciplina=EXCLUDED.media_disciplina,
-            media_final=EXCLUDED.media_final,
-            status=EXCLUDED.status,
-            data_realizacao=EXCLUDED.data_realizacao
-    """, (aluno_id, disciplina_id, nota_final, media_disciplina, media_final, status, data_realizacao))
+    try:
+        cursor.execute("""
+            INSERT INTO notas_finais
+            (aluno_id, disciplina_id, nota_final, media_disciplina, media_final, status,
+             data_realizacao, detalhes_prova)
+            VALUES (%s, %s, %s, %s, %s, %s, %s, %s)
+            ON CONFLICT (aluno_id, disciplina_id) DO NOTHING
+        """, (aluno_id, disciplina_id, nota_final, media_disciplina, media_final,
+              status, data_realizacao, detalhes))
+        conn.commit()
+    finally:
+        conn.close()
+    return redirect(url_for("resultado_final", disciplina_id=disciplina_id))
 
-    conn.commit()
-    conn.close()
-
-    # Guardar resultado na sessão para mostrar
-    session['resultado_final'] = {
-        'disciplina_id': disciplina_id,
-        'nota_final': nota_final,
-        'media_disciplina': media_disciplina,
-        'media_final': media_final,
-        'status': status,
-        'acertos': acertos,
-        'total': minimo_final
-    }
-
-    return redirect(f"/avaliacao-final/resultado/{disciplina_id}")
 
 @app.route("/avaliacao-final/resultado/<int:disciplina_id>")
 def resultado_final(disciplina_id):
-    """Mostra resultado da avaliação final"""
+    """Mostra resultado persistido da avaliação final."""
     aluno_id = session.get("aluno_id")
     if not aluno_id:
         return redirect(url_for("login"))
 
-    resultado = session.get('resultado_final', {})
-
-    if not resultado or resultado.get('disciplina_id') != disciplina_id:
-        # Buscar do banco se não tiver na sessão
-        conn = get_db_connection()
+    conn = get_db_connection()
+    try:
         cursor = conn.cursor()
-
         cursor.execute("""
-            SELECT nf.*, d.nome as disciplina_nome
+            SELECT nf.*, d.nome AS disciplina_nome
             FROM notas_finais nf
             JOIN disciplinas d ON nf.disciplina_id = d.id
             WHERE nf.aluno_id = %s AND nf.disciplina_id = %s
         """, (aluno_id, disciplina_id))
-
         resultado_db = cursor.fetchone()
+    finally:
         conn.close()
+    if not resultado_db:
+        return redirect("/avaliacao-final")
 
-        if not resultado_db:
-            return redirect("/avaliacao-final")
-
-        resultado = dict(resultado_db)
+    resultado = dict(resultado_db)
+    detalhes = resultado.get("detalhes_prova")
+    dados = json.loads(detalhes) if detalhes else {}
+    resultado["questoes"] = dados.get("resultados", [])
+    resultado["acertos"] = dados.get("acertos")
 
     return render_template(
         "resultado_final.html",
