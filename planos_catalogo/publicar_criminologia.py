@@ -1341,10 +1341,664 @@ PLANOS = json.loads(r'''[
   ]
 ]''')
 
+# Planos independentes de Direito, sem vínculo com os cadastros acadêmicos.
+PLANOS_DIREITO = json.loads(r'''[
+  [
+    "PE-EXECUCAO-CIVIL-80H-20261228",
+    {
+      "nome": "Direito Processual Civil – Execução e Cumprimento de Sentença",
+      "carga_horaria": 80,
+      "docente": "",
+      "pre_requisitos": "Sem pré-requisito formal. Recomenda-se familiaridade com a Constituição Federal.",
+      "enquadramento_curricular": "Ciências Sociais Aplicadas • Direito • Direito Processual",
+      "ementa": "Tutela executiva no Código de Processo Civil. Títulos judiciais e extrajudiciais. Liquidação, responsabilidade patrimonial e técnicas de satisfação do crédito. Cumprimento provisório e definitivo. Execução de obrigações pecuniárias e específicas. Alimentos e Fazenda Pública. Defesas, expropriação e encerramento da execução.",
+      "objetivo_geral": "Planejar a satisfação de uma obrigação a partir do título, dos bens disponíveis e das garantias processuais das partes.",
+      "objetivos_especificos": "Distinguir liquidação e cumprimento. Elaborar memória discriminada do débito. Justificar medidas de constrição e avaliar alternativas menos gravosas. Selecionar a defesa adequada e delimitar seu efeito sobre os atos executivos.",
+      "habilidades": "Examinar a exigibilidade do título, conferir cálculos, identificar bens protegidos e redigir pedidos executivos e impugnações com suporte documental.",
+      "metodologia": "Leitura orientada de normas e julgados, discussão de casos e oficina de cálculo e penhora em autos simulados. Cada módulo prevê 2h de estudo teórico, 2h de análise de casos e 4h de prática com revisão.",
+      "avaliacao": "Exercícios dos módulos (30%), análise fundamentada de caso (30%) e requerimento de cumprimento com memória de cálculo (40%). Critérios de correção incluem precisão jurídica, coerência dos argumentos e clareza da redação.",
+      "unidades": [
+        {
+          "titulo": "Fundamentos da tutela executiva",
+          "topicos": [
+            "Efetividade e contraditório",
+            "Menor onerosidade",
+            "Competência e legitimidade",
+            "Cooperação processual",
+            "Escolha da via executiva"
+          ],
+          "carga_horaria": 8
+        },
+        {
+          "titulo": "Títulos e patrimônio",
+          "topicos": [
+            "Certeza, liquidez e exigibilidade",
+            "Títulos judiciais e extrajudiciais",
+            "Responsabilidade de terceiros",
+            "Fraude à execução",
+            "Desconsideração da personalidade jurídica"
+          ],
+          "carga_horaria": 8
+        },
+        {
+          "titulo": "Liquidação de sentença",
+          "topicos": [
+            "Limites da coisa julgada",
+            "Arbitramento",
+            "Procedimento comum",
+            "Cálculo aritmético",
+            "Memória de atualização do débito"
+          ],
+          "carga_horaria": 8
+        },
+        {
+          "titulo": "Cumprimento de sentença",
+          "topicos": [
+            "Iniciativa do credor e intimação",
+            "Pagamento voluntário",
+            "Multa e honorários",
+            "Cumprimento provisório e caução",
+            "Levantamento de valores"
+          ],
+          "carga_horaria": 8
+        },
+        {
+          "titulo": "Execução por quantia certa",
+          "topicos": [
+            "Petição inicial e documentos",
+            "Citação do executado",
+            "Arresto executivo",
+            "Parcelamento e seus limites",
+            "Averbação premonitória"
+          ],
+          "carga_horaria": 8
+        },
+        {
+          "titulo": "Penhora e avaliação",
+          "topicos": [
+            "Pesquisa patrimonial",
+            "Ordem de preferência",
+            "Impenhorabilidades",
+            "Bloqueio de ativos financeiros",
+            "Substituição e avaliação do bem"
+          ],
+          "carga_horaria": 8
+        },
+        {
+          "titulo": "Defesas na execução",
+          "topicos": [
+            "Impugnação ao cumprimento",
+            "Embargos à execução",
+            "Excesso de execução",
+            "Exceção de pré-executividade",
+            "Embargos de terceiro"
+          ],
+          "carga_horaria": 8
+        },
+        {
+          "titulo": "Expropriação e pagamento",
+          "topicos": [
+            "Adjudicação",
+            "Alienação por iniciativa particular",
+            "Leilão eletrônico",
+            "Concurso de credores",
+            "Satisfação parcial do crédito"
+          ],
+          "carga_horaria": 8
+        },
+        {
+          "titulo": "Obrigações específicas e regimes especiais",
+          "topicos": [
+            "Entrega de coisa",
+            "Fazer e não fazer",
+            "Multa coercitiva",
+            "Execução de alimentos",
+            "Fazenda Pública, RPV e precatório"
+          ],
+          "carga_horaria": 8
+        },
+        {
+          "titulo": "Suspensão e encerramento",
+          "topicos": [
+            "Ausência de bens penhoráveis",
+            "Prescrição intercorrente",
+            "Acordo e suspensão",
+            "Extinção por satisfação",
+            "Revisão de autos executivos"
+          ],
+          "carga_horaria": 8
+        }
+      ],
+      "bibliografia_basica": "ASSIS, Araken de. **Manual da execução**. Revista dos Tribunais.\nTHEODORO JÚNIOR, Humberto. **Curso de direito processual civil, v. III**. Forense.\nDIDIER JR., Fredie et al. **Curso de direito processual civil, v. 5, Execução**. JusPodivm.\nNEVES, Daniel Amorim Assumpção. **Manual de direito processual civil**. JusPodivm.\nBUENO, Cassio Scarpinella. **Manual de direito processual civil**. SaraivaJur.",
+      "bibliografia_complementar": "CÂMARA, Alexandre Freitas. **O novo processo civil brasileiro**. Atlas.\nGONÇALVES, Marcus Vinicius Rios. **Direito processual civil esquematizado**. Saraiva.\nWAMBIER, Luiz Rodrigues e TALAMINI, Eduardo. **Curso avançado de processo civil, v. 3**. Revista dos Tribunais.\nMARINONI, Luiz Guilherme, ARENHART, Sérgio Cruz e MITIDIERO, Daniel. **Código de Processo Civil comentado**. Revista dos Tribunais.\nMEDINA, José Miguel Garcia. **Novo Código de Processo Civil comentado**. Revista dos Tribunais."
+    }
+  ],
+  [
+    "PE-PROCESSO-TRABALHO-80H-20261228",
+    {
+      "nome": "Direito Processual do Trabalho",
+      "carga_horaria": 80,
+      "docente": "",
+      "pre_requisitos": "Sem pré-requisito formal. Recomenda-se familiaridade com a Constituição Federal.",
+      "enquadramento_curricular": "Ciências Sociais Aplicadas • Direito • Direito Processual",
+      "ementa": "Organização da Justiça do Trabalho. Jurisdição, competência e sujeitos do processo. Dissídios individuais e coletivos. Procedimentos, audiências, conciliação e prova. Sentença, sistema recursal, liquidação e execução trabalhista. Aplicação das normas da CLT e integração com o processo civil.",
+      "objetivo_geral": "Conduzir a análise de um conflito trabalhista desde a definição da competência até a satisfação do crédito reconhecido em juízo.",
+      "objetivos_especificos": "Relacionar fatos, pedidos e provas. Comparar os ritos trabalhistas. Preparar audiência e formular proposta de acordo. Examinar pressupostos recursais e conferir a liquidação de parcelas deferidas.",
+      "habilidades": "Organizar documentos de jornada e remuneração, construir roteiro de perguntas, confrontar depoimentos e impugnar cálculos à luz do título judicial.",
+      "metodologia": "Leitura orientada de normas e julgados, discussão de casos e simulação de audiência sobre horas extras com cartões de ponto e recibos. Cada módulo prevê 2h de estudo teórico, 2h de análise de casos e 4h de prática com revisão.",
+      "avaliacao": "Exercícios dos módulos (30%), análise fundamentada de caso (30%) e dossiê de audiência com cálculo das parcelas deferidas (40%). Critérios de correção incluem precisão jurídica, coerência dos argumentos e clareza da redação.",
+      "unidades": [
+        {
+          "titulo": "Justiça do Trabalho",
+          "topicos": [
+            "Órgãos e funções",
+            "Princípios processuais",
+            "Fontes e integração com o CPC",
+            "Competência material",
+            "Competência territorial"
+          ],
+          "carga_horaria": 8
+        },
+        {
+          "titulo": "Sujeitos e atos processuais",
+          "topicos": [
+            "Representação e assistência",
+            "Jus postulandi e limites",
+            "Preposto e procuradores",
+            "Prazos e comunicações no PJe",
+            "Gratuidade e honorários"
+          ],
+          "carga_horaria": 8
+        },
+        {
+          "titulo": "Reclamação e procedimentos",
+          "topicos": [
+            "Causa de pedir e pedidos",
+            "Indicação dos valores",
+            "Rito ordinário",
+            "Ritos sumário e sumaríssimo",
+            "Distribuição e notificação"
+          ],
+          "carga_horaria": 8
+        },
+        {
+          "titulo": "Resposta e audiência",
+          "topicos": [
+            "Tentativas de conciliação",
+            "Contestação e reconvenção",
+            "Incompetência territorial",
+            "Ausência das partes",
+            "Revelia e confissão"
+          ],
+          "carga_horaria": 8
+        },
+        {
+          "titulo": "Instrução probatória",
+          "topicos": [
+            "Distribuição do ônus da prova",
+            "Documentos de jornada",
+            "Depoimento pessoal",
+            "Testemunhas e contradita",
+            "Perícia e quesitos"
+          ],
+          "carga_horaria": 8
+        },
+        {
+          "titulo": "Decisão e coisa julgada",
+          "topicos": [
+            "Razões finais",
+            "Fundamentação da sentença",
+            "Limites da condenação",
+            "Custas e sucumbência",
+            "Acordo homologado"
+          ],
+          "carga_horaria": 8
+        },
+        {
+          "titulo": "Recursos trabalhistas",
+          "topicos": [
+            "Admissibilidade e preparo",
+            "Embargos de declaração",
+            "Recurso ordinário",
+            "Recurso de revista e transcendência",
+            "Agravo de instrumento"
+          ],
+          "carga_horaria": 8
+        },
+        {
+          "titulo": "Tutelas e conflitos coletivos",
+          "topicos": [
+            "Tutela de urgência",
+            "Substituição processual sindical",
+            "Ação civil pública",
+            "Dissídios coletivos",
+            "Sentença normativa"
+          ],
+          "carga_horaria": 8
+        },
+        {
+          "titulo": "Liquidação trabalhista",
+          "topicos": [
+            "Leitura do dispositivo",
+            "Bases de cálculo e reflexos",
+            "Dedução de valores pagos",
+            "Contribuições e tributos",
+            "Impugnação dos cálculos"
+          ],
+          "carga_horaria": 8
+        },
+        {
+          "titulo": "Execução trabalhista",
+          "topicos": [
+            "Iniciativa e citação",
+            "Garantia do juízo e penhora",
+            "Embargos à execução",
+            "Agravo de petição",
+            "Expropriação e quitação"
+          ],
+          "carga_horaria": 8
+        }
+      ],
+      "bibliografia_basica": "LEITE, Carlos Henrique Bezerra. **Curso de direito processual do trabalho**. SaraivaJur.\nSCHIAVI, Mauro. **Manual de direito processual do trabalho**. LTr.\nMARTINS, Sergio Pinto. **Direito processual do trabalho**. SaraivaJur.\nNASCIMENTO, Amauri Mascaro. **Curso de direito processual do trabalho**. Saraiva.\nTEIXEIRA FILHO, Manoel Antonio. **Curso de direito processual do trabalho**. LTr.",
+      "bibliografia_complementar": "SCHIAVI, Mauro. **Provas no processo do trabalho**. LTr.\nTEIXEIRA FILHO, Manoel Antonio. **A prova no processo do trabalho**. LTr.\nTEIXEIRA FILHO, Manoel Antonio. **Sistema dos recursos trabalhistas**. LTr.\nCARRION, Valentin. **Comentários à Consolidação das Leis do Trabalho**. Saraiva.\nDELGADO, Mauricio Godinho. **Curso de direito do trabalho**. LTr."
+    }
+  ],
+  [
+    "PE-PENAL-RITOS-80H-20261228",
+    {
+      "nome": "Direito Processual Penal – Procedimentos e Recursos",
+      "carga_horaria": 80,
+      "docente": "",
+      "pre_requisitos": "Sem pré-requisito formal. Recomenda-se familiaridade com a Constituição Federal.",
+      "enquadramento_curricular": "Ciências Sociais Aplicadas • Direito • Direito Processual",
+      "ementa": "Critérios de escolha do procedimento penal. Ritos comuns, Juizados Especiais Criminais, Tribunal do Júri e procedimentos especiais. Audiência de instrução, decisões e sentença. Teoria geral dos recursos, impugnações ordinárias e excepcionais e ações autônomas.",
+      "objetivo_geral": "Reconstruir o percurso de uma causa penal e fundamentar a escolha do meio de impugnação adequado à decisão proferida.",
+      "objetivos_especificos": "Comparar atos e prazos dos procedimentos. Ordenar a produção de prova oral. Distinguir decisões do júri. Delimitar o alcance da devolução da matéria ao tribunal e formular pedidos recursais compatíveis com a decisão.",
+      "habilidades": "Elaborar fluxos de tramitação, interpretar decisões judiciais, selecionar precedentes e redigir razões e contrarrazões a partir dos autos.",
+      "metodologia": "Leitura orientada de normas e julgados, discussão de casos e comparação de autos simulados dos ritos comum e do júri. Cada módulo prevê 2h de estudo teórico, 2h de análise de casos e 4h de prática com revisão.",
+      "avaliacao": "Exercícios dos módulos (30%), análise fundamentada de caso (30%) e apelação com quadro de admissibilidade (40%). Critérios de correção incluem precisão jurídica, coerência dos argumentos e clareza da redação.",
+      "unidades": [
+        {
+          "titulo": "Escolha do procedimento",
+          "topicos": [
+            "Competência e distribuição",
+            "Pena cominada e rito aplicável",
+            "Procedimentos comuns e especiais",
+            "Conexão e continência",
+            "Mapa de tramitação"
+          ],
+          "carga_horaria": 8
+        },
+        {
+          "titulo": "Procedimento ordinário",
+          "topicos": [
+            "Exame inicial da acusação",
+            "Citação e resposta",
+            "Absolvição sumária",
+            "Preparação da audiência",
+            "Intimação das testemunhas"
+          ],
+          "carga_horaria": 8
+        },
+        {
+          "titulo": "Instrução e julgamento",
+          "topicos": [
+            "Declarações do ofendido",
+            "Inquirição e esclarecimentos periciais",
+            "Interrogatório",
+            "Diligências e alegações finais",
+            "Correlação entre acusação e sentença"
+          ],
+          "carga_horaria": 8
+        },
+        {
+          "titulo": "Ritos sumário e sumaríssimo",
+          "topicos": [
+            "Concentração dos atos",
+            "Limites da prova testemunhal",
+            "Termo circunstanciado",
+            "Audiência preliminar",
+            "Recursos nas turmas recursais"
+          ],
+          "carga_horaria": 8
+        },
+        {
+          "titulo": "Júri e formação da acusação",
+          "topicos": [
+            "Competência constitucional",
+            "Instrução da primeira fase",
+            "Pronúncia e impronúncia",
+            "Desclassificação",
+            "Absolvição sumária no júri"
+          ],
+          "carga_horaria": 8
+        },
+        {
+          "titulo": "Júri em plenário",
+          "topicos": [
+            "Preparação e desaforamento",
+            "Seleção dos jurados",
+            "Instrução e debates",
+            "Formulação de quesitos",
+            "Votação e sentença"
+          ],
+          "carga_horaria": 8
+        },
+        {
+          "titulo": "Procedimentos especiais",
+          "topicos": [
+            "Crimes funcionais",
+            "Crimes contra a honra",
+            "Lei de Drogas",
+            "Violência doméstica e familiar",
+            "Comparação das defesas preliminares"
+          ],
+          "carga_horaria": 8
+        },
+        {
+          "titulo": "Teoria geral dos recursos",
+          "topicos": [
+            "Taxatividade e fungibilidade",
+            "Legitimidade e interesse",
+            "Tempestividade",
+            "Efeitos dos recursos",
+            "Vedação à reforma prejudicial"
+          ],
+          "carga_horaria": 8
+        },
+        {
+          "titulo": "Recursos em espécie",
+          "topicos": [
+            "Recurso em sentido estrito",
+            "Apelação no rito comum",
+            "Apelação das decisões do júri",
+            "Embargos de declaração",
+            "Embargos infringentes e de nulidade"
+          ],
+          "carga_horaria": 8
+        },
+        {
+          "titulo": "Tribunais superiores e ações autônomas",
+          "topicos": [
+            "Recurso especial",
+            "Recurso extraordinário",
+            "Prequestionamento",
+            "Habeas corpus",
+            "Revisão criminal"
+          ],
+          "carga_horaria": 8
+        }
+      ],
+      "bibliografia_basica": "GRINOVER, Ada Pellegrini, GOMES FILHO, Antonio Magalhães e FERNANDES, Antonio Scarance. **Recursos no processo penal**. Revista dos Tribunais.\nLOPES JR., Aury. **Direito processual penal**. SaraivaJur.\nLIMA, Renato Brasileiro de. **Manual de processo penal**. JusPodivm.\nBADARÓ, Gustavo Henrique. **Processo penal**. Thomson Reuters Brasil.\nNUCCI, Guilherme de Souza. **Código de Processo Penal comentado**. Forense.",
+      "bibliografia_complementar": "PACELLI, Eugênio. **Curso de processo penal**. Atlas.\nGRINOVER, Ada Pellegrini, GOMES FILHO, Antonio Magalhães e FERNANDES, Antonio Scarance. **As nulidades no processo penal**. Revista dos Tribunais.\nBADARÓ, Gustavo Henrique. **Ônus da prova no processo penal**. Revista dos Tribunais.\nRANGEL, Paulo. **Direito processual penal**. Atlas.\nTÁVORA, Nestor e ALENCAR, Rosmar Rodrigues. **Curso de direito processual penal**. JusPodivm."
+    }
+  ],
+  [
+    "PE-ACAO-PENAL-80H-20261228",
+    {
+      "nome": "Ação Penal e Procedimentos + Nulidades e Recursos",
+      "carga_horaria": 80,
+      "docente": "",
+      "pre_requisitos": "Sem pré-requisito formal. Recomenda-se familiaridade com a Constituição Federal.",
+      "enquadramento_curricular": "Ciências Sociais Aplicadas • Direito • Direito Processual",
+      "ementa": "Titularidade da ação penal, condições de exercício e justa causa. Representação, requisição, denúncia e queixa. Soluções consensuais e controle da acusação. Validade dos atos de citação, defesa, prova e julgamento. Prejuízo, preclusão, saneamento e extensão das nulidades. Estratégias de impugnação.",
+      "objetivo_geral": "Avaliar a viabilidade da acusação e identificar, em autos simulados, o ato viciado, o prejuízo causado e a providência cabível.",
+      "objetivos_especificos": "Verificar legitimidade e condições de procedibilidade. Revisar a descrição da imputação. Diferenciar irregularidade, ilicitude probatória e nulidade. Delimitar atos dependentes e fundamentar pedidos de renovação ou reforma.",
+      "habilidades": "Montar cronologia de atos, analisar a justa causa, registrar objeções em audiência e construir uma tese de nulidade com referência concreta aos autos.",
+      "metodologia": "Leitura orientada de normas e julgados, discussão de casos e oficina de revisão de denúncia e de reconstrução de audiência com falhas de intimação. Cada módulo prevê 2h de estudo teórico, 2h de análise de casos e 4h de prática com revisão.",
+      "avaliacao": "Exercícios dos módulos (30%), análise fundamentada de caso (30%) e parecer sobre validade dos atos com pedido de reparação do vício (40%). Critérios de correção incluem precisão jurídica, coerência dos argumentos e clareza da redação.",
+      "unidades": [
+        {
+          "titulo": "Bases da ação penal",
+          "topicos": [
+            "Sistema acusatório",
+            "Direito de ação e defesa",
+            "Legitimidade ativa e passiva",
+            "Interesse de agir",
+            "Justa causa e suporte probatório"
+          ],
+          "carga_horaria": 8
+        },
+        {
+          "titulo": "Ação penal pública",
+          "topicos": [
+            "Titularidade do Ministério Público",
+            "Ação incondicionada",
+            "Representação do ofendido",
+            "Retratação e limites",
+            "Requisição do Ministro da Justiça"
+          ],
+          "carga_horaria": 8
+        },
+        {
+          "titulo": "Ação penal privada",
+          "topicos": [
+            "Queixa e procuração especial",
+            "Indivisibilidade",
+            "Decadência e renúncia",
+            "Perdão e perempção",
+            "Ação subsidiária da pública"
+          ],
+          "carga_horaria": 8
+        },
+        {
+          "titulo": "Alternativas à persecução",
+          "topicos": [
+            "Arquivamento e revisão",
+            "Acordo de não persecução penal",
+            "Composição dos danos civis",
+            "Transação penal",
+            "Suspensão condicional do processo"
+          ],
+          "carga_horaria": 8
+        },
+        {
+          "titulo": "Controle da imputação",
+          "topicos": [
+            "Requisitos da denúncia e da queixa",
+            "Individualização da conduta",
+            "Inépcia e rejeição",
+            "Recebimento e resposta",
+            "Aditamento da acusação"
+          ],
+          "carga_horaria": 8
+        },
+        {
+          "titulo": "Validade dos atos processuais",
+          "topicos": [
+            "Formas e garantias",
+            "Mera irregularidade",
+            "Nulidades absolutas e relativas",
+            "Instrumentalidade das formas",
+            "Demonstração de prejuízo"
+          ],
+          "carga_horaria": 8
+        },
+        {
+          "titulo": "Vícios de comunicação e defesa",
+          "topicos": [
+            "Citação inválida",
+            "Intimação da defesa",
+            "Ausência e deficiência de defesa",
+            "Conflito entre corréus",
+            "Registro de objeção em ata"
+          ],
+          "carga_horaria": 8
+        },
+        {
+          "titulo": "Prova e decisão",
+          "topicos": [
+            "Prova ilícita e derivada",
+            "Cadeia de custódia",
+            "Restrição à prova defensiva",
+            "Fundamentação insuficiente",
+            "Sentença fora dos limites da acusação"
+          ],
+          "carga_horaria": 8
+        },
+        {
+          "titulo": "Arguição e saneamento",
+          "topicos": [
+            "Momento da alegação",
+            "Preclusão e convalidação",
+            "Dependência entre atos",
+            "Renovação e retificação",
+            "Extensão da invalidação"
+          ],
+          "carga_horaria": 8
+        },
+        {
+          "titulo": "Impugnação do ato viciado",
+          "topicos": [
+            "Preliminar de apelação",
+            "Recurso contra rejeição da denúncia",
+            "Embargos por omissão",
+            "Habeas corpus e constrangimento ilegal",
+            "Pedidos principal e subsidiário"
+          ],
+          "carga_horaria": 8
+        }
+      ],
+      "bibliografia_basica": "GRINOVER, Ada Pellegrini, GOMES FILHO, Antonio Magalhães e FERNANDES, Antonio Scarance. **As nulidades no processo penal**. Revista dos Tribunais.\nBADARÓ, Gustavo Henrique. **Ônus da prova no processo penal**. Revista dos Tribunais.\nPACELLI, Eugênio. **Curso de processo penal**. Atlas.\nLOPES JR., Aury. **Direito processual penal**. SaraivaJur.\nLIMA, Renato Brasileiro de. **Manual de processo penal**. JusPodivm.",
+      "bibliografia_complementar": "BADARÓ, Gustavo Henrique. **Processo penal**. Thomson Reuters Brasil.\nNUCCI, Guilherme de Souza. **Código de Processo Penal comentado**. Forense.\nGRINOVER, Ada Pellegrini, GOMES FILHO, Antonio Magalhães e FERNANDES, Antonio Scarance. **Recursos no processo penal**. Revista dos Tribunais.\nRANGEL, Paulo. **Direito processual penal**. Atlas.\nTÁVORA, Nestor e ALENCAR, Rosmar Rodrigues. **Curso de direito processual penal**. JusPodivm."
+    }
+  ],
+  [
+    "PE-MULTIPORTAS-80H-20261228",
+    {
+      "nome": "Meios Alternativos de Solução de Conflitos e Deontologia Jurídica (Modelo Multiportas + Ética Profissional)",
+      "carga_horaria": 80,
+      "docente": "",
+      "pre_requisitos": "Sem pré-requisito formal. Recomenda-se familiaridade com a Constituição Federal.",
+      "enquadramento_curricular": "Ciências Sociais Aplicadas • Direito • Ética e resolução de conflitos",
+      "ementa": "Acesso à justiça e escolha do método de tratamento de conflitos. Negociação, conciliação, mediação, arbitragem e práticas restaurativas. Política judiciária de solução consensual. Estatuto da Advocacia e Código de Ética e Disciplina da OAB. Sigilo, independência, honorários e responsabilidade profissional.",
+      "objetivo_geral": "Recomendar um método de resolução adequado aos interesses e limites jurídicos das partes, com respeito aos deveres éticos de cada profissional.",
+      "objetivos_especificos": "Mapear interesses e assimetrias. Distinguir as funções de advogado, mediador, conciliador e árbitro. Avaliar conflitos de interesses. Redigir cláusulas e termos de acordo com obrigações verificáveis.",
+      "habilidades": "Conduzir escuta ativa, testar alternativas ao acordo, registrar consentimento informado, preservar informações confidenciais e justificar a recusa de atuação em caso de impedimento.",
+      "metodologia": "Leitura orientada de normas e julgados, discussão de casos e simulação de negociação entre sócios com alternância de papéis e análise de dilemas éticos. Cada módulo prevê 2h de estudo teórico, 2h de análise de casos e 4h de prática com revisão.",
+      "avaliacao": "Exercícios dos módulos (30%), análise fundamentada de caso (30%) e termo de acordo acompanhado de justificativa ética (40%). Critérios de correção incluem precisão jurídica, coerência dos argumentos e clareza da redação.",
+      "unidades": [
+        {
+          "titulo": "Justiça multiportas",
+          "topicos": [
+            "Acesso à justiça",
+            "Autocomposição e heterocomposição",
+            "Resolução CNJ nº 125/2010",
+            "CEJUSCs e atendimento inicial",
+            "Critérios de escolha do método"
+          ],
+          "carga_horaria": 8
+        },
+        {
+          "titulo": "Diagnóstico do conflito",
+          "topicos": [
+            "Partes e terceiros afetados",
+            "Posições e interesses",
+            "Assimetrias de poder",
+            "Riscos e limites do consenso",
+            "Encaminhamento responsável"
+          ],
+          "carga_horaria": 8
+        },
+        {
+          "titulo": "Negociação por interesses",
+          "topicos": [
+            "Preparação e agenda",
+            "Alternativa à falta de acordo",
+            "Escuta ativa e reformulação",
+            "Critérios objetivos",
+            "Construção de opções"
+          ],
+          "carga_horaria": 8
+        },
+        {
+          "titulo": "Conciliação",
+          "topicos": [
+            "Papel do conciliador",
+            "Audiência judicial",
+            "Propostas sem constrangimento",
+            "Autonomia das partes",
+            "Formalização e homologação"
+          ],
+          "carga_horaria": 8
+        },
+        {
+          "titulo": "Mediação",
+          "topicos": [
+            "Lei nº 13.140/2015",
+            "Imparcialidade e autonomia",
+            "Sessões conjuntas e privadas",
+            "Confidencialidade e exceções",
+            "Termo final de mediação"
+          ],
+          "carga_horaria": 8
+        },
+        {
+          "titulo": "Arbitragem",
+          "topicos": [
+            "Arbitrabilidade",
+            "Cláusula e compromisso arbitral",
+            "Escolha e revelação do árbitro",
+            "Tutelas de urgência",
+            "Sentença arbitral e controle judicial"
+          ],
+          "carga_horaria": 8
+        },
+        {
+          "titulo": "Outras práticas de resolução",
+          "topicos": [
+            "Círculos restaurativos",
+            "Participação voluntária",
+            "Resolução de disputas on-line",
+            "Acessibilidade e inclusão",
+            "Proteção de dados nas sessões"
+          ],
+          "carga_horaria": 8
+        },
+        {
+          "titulo": "Deontologia da advocacia",
+          "topicos": [
+            "Estatuto e Código de Ética",
+            "Independência técnica",
+            "Informação ao cliente",
+            "Sigilo profissional",
+            "Conflitos de interesses"
+          ],
+          "carga_horaria": 8
+        },
+        {
+          "titulo": "Exercício e responsabilidade profissional",
+          "topicos": [
+            "Contratação de honorários",
+            "Prestação de contas",
+            "Publicidade e captação de clientela",
+            "Infrações e sanções",
+            "Processo ético-disciplinar"
+          ],
+          "carga_horaria": 8
+        },
+        {
+          "titulo": "Oficina de acordo",
+          "topicos": [
+            "Verificação dos poderes para transigir",
+            "Objeto e limites do ajuste",
+            "Prazos e critérios de cumprimento",
+            "Consequências do inadimplemento",
+            "Revisão ética da minuta"
+          ],
+          "carga_horaria": 8
+        }
+      ],
+      "bibliografia_basica": "TARTUCE, Fernanda. **Mediação nos conflitos civis**. Método.\nSALLES, Carlos Alberto de, LORENCINI, Marco Antônio Garcia Lopes e SILVA, Paulo Eduardo Alves da (orgs.). **Negociação, mediação, conciliação e arbitragem**. Forense.\nCARMONA, Carlos Alberto. **Arbitragem e processo**. Atlas.\nNALINI, José Renato. **Ética geral e profissional**. Revista dos Tribunais.\nLÔBO, Paulo. **Comentários ao Estatuto da Advocacia e da OAB**. Saraiva.",
+      "bibliografia_complementar": "FISHER, Roger, URY, William e PATTON, Bruce. **Como chegar ao sim**. Sextante.\nVASCONCELOS, Carlos Eduardo de. **Mediação de conflitos e práticas restaurativas**. Método.\nSCAVONE JUNIOR, Luiz Antonio. **Arbitragem, mediação, conciliação e negociação**. Forense.\nAZEVEDO, André Gomma de (org.). **Manual de mediação judicial**. Conselho Nacional de Justiça.\nMAMEDE, Gladston. **A advocacia e a Ordem dos Advogados do Brasil**. Atlas."
+    }
+  ]
+]''')
+
 def emitir():
     import app as servico
     from disciplina_plano import validar, publicar
-    for codigo, dados in PLANOS:
+    for codigo, dados in PLANOS + PLANOS_DIREITO:
         try:
             nome, carga, valor, docente, campos = validar(dados)
             conn = servico.get_db_connection()
@@ -1356,6 +2010,8 @@ def emitir():
                 cur.execute("SELECT status,nome,carga_horaria,conteudo FROM disciplina_plano WHERE codigo=%s",(codigo,))
                 row = cur.fetchone()
                 if row["nome"] != nome or row["carga_horaria"] != carga or row["conteudo"] != campos:
+                    if codigo not in dict(PLANOS_ANTERIORES):
+                        raise ValueError("Código ocupado por conteúdo diferente.")
                     anterior = dict(PLANOS_ANTERIORES)[codigo]
                     nome_ant, carga_ant, _, _, campos_ant = validar(anterior)
                     if row["status"] != "rascunho" or row["nome"] != nome_ant or row["carga_horaria"] != carga_ant or row["conteudo"] != campos_ant:
